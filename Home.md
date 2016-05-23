@@ -2,7 +2,9 @@
 
 This repository houses the code that we use to reduce Halpha imaging data that was taken with the Mosaic and HDI cameras at the KPNO 0.9-m telescope.
 
-Code
+** Code **
 
 * program 1: description
 * program 2: description
+
+** Requirements **
