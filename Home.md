@@ -8,3 +8,5 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 * program 2: description
 
 ## Requirements
+
+The reduction process relies on astropy and iraf.
