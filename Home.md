@@ -16,9 +16,9 @@ This repository houses the code that we use to reduce Halpha imaging data that w
   * This program moved test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 * Program 6: uat_astr_mosaic.py
   * This program has Scamp compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run Program 1 first because the header needs to convert some header keywords to standard values and a rough WCS solution.
-  *  --s runs SExtractor
-  * --c runs Scamp
-  * --w--l runs Swarp
+  *  --s runs SExtractor which outlines all galaxies in the image
+  * --c runs Scamp which detects galaxies and references them to catalogues with diagnostic plots. By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image.
+  * --w--l runs Swarp which stacks the flattened images with coordinates that can be prepared to make cutouts and run profiles on individual galaxies.
 
 ## Requirements
 
