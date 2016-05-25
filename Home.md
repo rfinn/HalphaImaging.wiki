@@ -4,7 +4,9 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 ## Code
 
-* program 1: description
+* Program 1: uat_HDIgroupflatfiles.py
+
+  * g 
 * program 2: description
 
 ## Requirements
