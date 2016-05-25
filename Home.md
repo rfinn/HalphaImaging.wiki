@@ -4,10 +4,10 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 ## Code
 
-* Program 1: uat_HDIgroupflatfiles.py
-
-  * g 
-* program 2: description
+* Program 1: uat_HDIfixheader.py
+  *  This program changes the headers of each .fits file so that we could use the new files as inputs for programs like Scamp & Swarp that required different headers. These new headers included basic WCS information. We also translated non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
+* Program 2: description
+uat_HDIgroupflatfiles.py
 
 ## Requirements
 
