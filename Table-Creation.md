@@ -26,4 +26,4 @@ We recommend creating a subdirectory containing all the files below to avoid clu
 
 ## Final Outputs
 
-The files needed for FindSurroundings.py and FindSurroundingsV2.py will be created once all four codes have been run. They will be titled: YangDR7ModelToNSA.fits, YangDR7PetroToNSA.fits, Simard1ToNSA.fits, Simard2ToNSA.fits, Simard3ToNSA,fits. Note that all end in "ToNSA.fits" which makes copying and moving them easy.
+The files needed for FindSurroundings.py and FindSurroundingsV2.py will be created in the current directory once all four codes have been run. They will be titled: YangDR7ModelToNSA.fits, YangDR7PetroToNSA.fits, Simard1ToNSA.fits, Simard2ToNSA.fits, Simard3ToNSA,fits. Note that all end in "ToNSA.fits" which makes copying and moving them easy.
