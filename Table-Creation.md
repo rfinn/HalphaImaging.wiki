@@ -7,6 +7,8 @@
 
 ## Required Files
 
+* SDSS7 (Yang Galaxy Data)
+   * http://gax.shao.ac.cn/data/Group.html
 * asu.fit (Simard Data)
    1. http://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/196/11
    2. Check all boxes and click "Join selected tables"
