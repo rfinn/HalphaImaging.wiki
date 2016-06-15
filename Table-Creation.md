@@ -1,5 +1,7 @@
 ## Code
 
+These codes don't require any input but must be run in the same directory as the required files
+
 * Program 1: CombineGroupYang.py
 * Program 2: CompleteYang.py
 * Program 3: MatchYangToNSA.py
