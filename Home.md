@@ -15,7 +15,9 @@ This repository houses the code that we use to reduce Halpha imaging data that w
   * This program moved test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 * Program 5: uat_HDIfixheader.py
   *  This program changes the headers of each .fits file so that we could use the new files as inputs for programs like Scamp & Swarp that required different headers. These new headers included basic WCS information. We also translated non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
-* Program 6: uat_astr_mosaic.py
+* Program 6: uat_zapcosmicrays.py
+  * This program removes any cosmic rays in images to ensure that the image is cleaned up before we carry on with the data reduction. This code replaces the cosmic rays with dark pixels.
+* Program 7: uat_astr_mosaic.py
   * This program has Scamp compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run Program 1 first because the header needs to convert some header keywords to standard values and a rough WCS solution.
   *  --s runs SExtractor which outlines all galaxies in the image
   * --c runs Scamp which detects galaxies and references them to catalogues with diagnostic plots. By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image.
