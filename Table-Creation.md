@@ -7,8 +7,14 @@
 
 ## Required Files
 
-* SDSS7 (Yang Galaxy Data)
+We recommend creating a subdirectory containing all the files below to avoid clutter.
+
+* SDSS7 (Yang Galaxy DR7 Data)
    * http://gax.shao.ac.cn/data/Group.html
+* All "C" files in group_DR7 (Yang Group DR7 Data)
+   * http://gax.shao.ac.cn/data/Group.html
+* nsa_v0_1_2.fits (NSA Data)
+   * http://www.nsatlas.org/data
 * asu.fit (Simard Data)
    1. http://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/196/11
    2. Check all boxes and click "Join selected tables"
