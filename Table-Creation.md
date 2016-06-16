@@ -1,11 +1,12 @@
 ## Code
 
-These codes don't require any input but must be run in the same directory as the required files
+These codes don't require any input but must be run in the same directory as the required files. By default the codes to match to NSA use the entire NSA catalog, this can be changed to only use the shortened catalog made by ShrinkNSA.py by typing "--s" after the command (ex. "MatchYangToNSA.py --s")
 
 * Program 1: CombineGroupYang.py
 * Program 2: CompleteYang.py
-* Program 3: MatchYangToNSA.py
-* Program 4: MatchSimardToNSA.py
+* Program 3: ShrinkNSA.py
+* Program 4: MatchYangToNSA.py
+* Program 5: MatchSimardToNSA.py
 
 ## Required Files
 
