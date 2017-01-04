@@ -3,7 +3,7 @@
 This repository houses the code that we use to reduce Halpha imaging data that was taken with the Mosaic and HDI cameras at the KPNO 0.9-m telescope.
 
 
-## Code
+## Creating Image Mosaics
 
 * Program 1: uat_HDIgroupflatfiles.py
   * This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
@@ -22,6 +22,34 @@ This repository houses the code that we use to reduce Halpha imaging data that w
   * --s runs SExtractor which detects sources on the image
   * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
   * --w--l runs Swarp which stacks the flattened images with WCS solutions.  The mosaics are then used to make cutouts and run profiles on individual galaxies.
+
+## Creating Cutouts
+
+* uat_convolve_images.py
+
+* uat_make_cutouts.py
+
+* uat_mask.py
+
+* uat_mask_all.py
+
+* uat_subtract_continuum.py
+
+* uat_review_contsub.py
+
+* uat_runellipse.py
+
+* uat_rungalfit.py
+
+## Work in progress
+
+* uat_read_cats.py
+
+
+## Not Used 
+
+* uat_reduceHDI.py
+
 
 ## Requirements
 
