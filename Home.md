@@ -27,7 +27,7 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 * uat_convolve_images.py - under development
 
-* **uat_make_cutouts.py**
+* **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
 
 >     usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
 >                            [--filter FILTER] [--nhalpha NHALPHA]
