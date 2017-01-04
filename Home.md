@@ -39,6 +39,8 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 * uat_runellipse.py
 
+* uat_cutouts_with_ellipse_profiles.py
+
 * uat_rungalfit.py
 
 ## Work in progress
