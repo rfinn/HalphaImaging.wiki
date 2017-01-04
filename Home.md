@@ -37,16 +37,23 @@ of designated H-alpha filter
 
 optional arguments:
   -h, --help         show this help message and exit
+
   --image IMAGE      mosaic/HDI image to make cutouts from
+
   --catalog CATALOG  full path to the NSA catalog
+
   --filter FILTER    Filter for the input mosaic image (e.g. r, R, Ha).
                      Default value is R.
+
   --nhalpha NHALPHA  H-alpha filter number (e.g. 4, 8, 12 or 16). Default
                      value is 12.
+
   --scale SCALE      cutout size = (scale x Re, scale x Re) - increase scale
                      to increase size of cutout. Default value is 15.
+
   --cluster CLUSTER  cluster name to preprend to cutout image names (no
                      spaces!). Default value is A1367.
+
   --plot             plot cutouts and position wrt mosaic. Default value is
                      False.
 
