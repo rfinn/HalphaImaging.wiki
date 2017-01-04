@@ -28,6 +28,7 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 * uat_convolve_images.py - under development
 
 * uat_make_cutouts.py 
+
 usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
                            [--filter FILTER] [--nhalpha NHALPHA]
                            [--scale SCALE] [--cluster CLUSTER] [--plot]
@@ -36,6 +37,7 @@ Get cutouts for NSA galaxies within field of view of mosaic and redshift range
 of designated H-alpha filter
 
 optional arguments:
+
   -h, --help         show this help message and exit
 
   --image IMAGE      mosaic/HDI image to make cutouts from
