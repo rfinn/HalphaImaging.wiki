@@ -34,8 +34,8 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 >                            [--scale SCALE] [--cluster CLUSTER] [--plot]
 
 >     Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
-
 >     optional arguments:
+
 >       -h, --help         show this help message and exit
 >       --image IMAGE      mosaic/HDI image to make cutouts from
 >       --catalog CATALOG  full path to the NSA catalog
@@ -52,25 +52,20 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 * uat_mask.py
 
-> usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD]
->                    [--snr SNR]
+>     usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD] [--snr SNR]
 
-> Create a mask for extraneous objects in field
+>     Create a mask for extraneous objects in field
 
-> optional arguments:
+>     optional arguments:
+>       -h, --help            show this help message and exit
+>       --image IMAGE         image to mask
+>       --d D                 Locates path of default config files
+>       --threshold THRESHOLD
+>                             sextractor DEBLEND_MINCONT: 0=lots of deblending;
+>                             1=none (default = .005)
 
->   -h, --help            show this help message and exit
-
->   --image IMAGE         image to mask
-
->   --d D                 Locates path of default config files
-
->   --threshold THRESHOLD
->                         sextractor DEBLEND_MINCONT: 0=lots of deblending;
->                         1=none (default = .005)
-
->   --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
->                         1=none (default = .005)
+>       --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
+>                             1=none (default = .005)
 
 * uat_mask_all.py
 
