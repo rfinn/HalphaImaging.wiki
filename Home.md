@@ -27,35 +27,27 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 * uat_convolve_images.py - under development
 
-* ##uat_make_cutouts.py## 
+* **uat_make_cutouts.py**
 
-    usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
-                           [--filter FILTER] [--nhalpha NHALPHA]
-                           [--scale SCALE] [--cluster CLUSTER] [--plot]
+>     usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
+>                            [--filter FILTER] [--nhalpha NHALPHA]
+>                            [--scale SCALE] [--cluster CLUSTER] [--plot]
 
-    Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
+>     Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
 
-    optional arguments:
-
-      -h, --help         show this help message and exit
-
-      --image IMAGE      mosaic/HDI image to make cutouts from
-
-      --catalog CATALOG  full path to the NSA catalog
-
-      --filter FILTER    Filter for the input mosaic image (e.g. r, R, Ha). Default value is R.
-
-      --nhalpha NHALPHA  H-alpha filter number (e.g. 4, 8, 12 or 16). Default
-                         value is 12.
-
-      --scale SCALE      cutout size = (scale x Re, scale x Re) - increase scale
-                         to increase size of cutout. Default value is 15.
-
-      --cluster CLUSTER  cluster name to preprend to cutout image names (no
-                         spaces!). Default value is A1367.
-
-      --plot             plot cutouts and position wrt mosaic. Default value is
-                         False.
+>     optional arguments:
+>       -h, --help         show this help message and exit
+>       --image IMAGE      mosaic/HDI image to make cutouts from
+>       --catalog CATALOG  full path to the NSA catalog
+>       --filter FILTER    Filter for the input mosaic image (e.g. r, R, Ha). Default value is R.
+>       --nhalpha NHALPHA  H-alpha filter number (e.g. 4, 8, 12 or 16). Default
+>                          value is 12.
+>       --scale SCALE      cutout size = (scale x Re, scale x Re) - increase scale
+>                          to increase size of cutout. Default value is 15.
+>       --cluster CLUSTER  cluster name to preprend to cutout image names (no
+>                          spaces!). Default value is A1367.
+>       --plot             plot cutouts and position wrt mosaic. Default value is
+>                          False.
 
 
 * uat_mask.py
