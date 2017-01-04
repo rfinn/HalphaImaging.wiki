@@ -51,7 +51,20 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 
 
 * uat_mask.py
+> usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD]
+>                    [--snr SNR]
 
+> Create a mask for extraneous objects in field
+
+> optional arguments:
+>   -h, --help            show this help message and exit
+>   --image IMAGE         image to mask
+>   --d D                 Locates path of default config files
+>   --threshold THRESHOLD
+>                         sextractor DEBLEND_MINCONT: 0=lots of deblending;
+>                         1=none (default = .005)
+>   --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
+>                         1=none (default = .005)
 * uat_mask_all.py
 
 * uat_subtract_continuum.py
