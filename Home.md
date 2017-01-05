@@ -101,7 +101,6 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 >                          the mosaics better.
 
 
-* uat_review_contsub.py
 
 * uat_runellipse.py
 
@@ -118,6 +117,8 @@ This repository houses the code that we use to reduce Halpha imaging data that w
 ## Not Used 
 
 * uat_reduceHDI.py
+
+* uat_review_contsub.py
 
 
 ## Requirements
