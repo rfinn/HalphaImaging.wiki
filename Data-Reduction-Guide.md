@@ -234,7 +234,7 @@ Output: _phot.dat
 
 ![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.02%20PM.png)
 
-Note that the final ellipse Semi-Major Axis is considerably larger than that of the centered galaxy. Because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is where the galaxy-space division is, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked.
+Note that the final ellipse Semi-Major Axis might be considerably larger than that of the centered galaxy, such as above. Because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is where the galaxy-space division is, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked.
 
 
 
