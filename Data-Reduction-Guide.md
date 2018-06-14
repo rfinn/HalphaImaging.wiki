@@ -1,3 +1,5 @@
+### Table of Contents
+
 Written by
 * Natasha Collova
 
@@ -6,7 +8,7 @@ Edited by
 * Kim Conger
 * Tyler King
 
-Table of Contents
+
 
 ### Getting Set Up
  
