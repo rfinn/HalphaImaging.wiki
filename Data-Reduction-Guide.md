@@ -230,6 +230,14 @@ Output: check.fits and .cat
 ```
 Output: _phot.dat
 
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.26%20PM.png)
+
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.02%20PM.png)
+
+Note that the final ellipse Semi-Major Axis is considerably larger than that of the centered galaxy. Because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is where the galaxy-space division is, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked.
+
+
+
 ### Plot radial profiles and fit sizes
 
 19) Make profiles: This code will take the measured fluxes from each ellipse from the previous code to compile radial profiles of each galaxy cutout. Run the program titled: uat_fit_profile.py. Type in the following for example (Type show() to pull up the created profile):
