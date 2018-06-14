@@ -1,6 +1,8 @@
 ### Getting Set Up
  
-If need be, add python codes to path by using:  export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
+If need be, add python codes to path by using:  
+
+> export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
 
 If you don’t want to add to path, just have to specify the path to the codes when running from working directory with the fits files you want to reduce.
 
@@ -16,12 +18,14 @@ NOTE: Use hedit in pyraf OR edhead (from gethead package - noniraf way) if you n
 The first step of the reduction process is to trim the overscan region of the CCD. 
 
 Start pyraf → If need be, activate astroconda by doing the following (may need to type: ur_setup before this also): 
-* conda create -n iraf27 python=2.7 stsci pyraf iraf
-* source activate iraf27
-* pyraf
-* (To deactivate iraf27 environment: type source deactivate)
-* imred
-* ccdred
+
+>conda create -n iraf27 python=2.7 stsci pyraf iraf
+>source activate iraf27
+>pyraf
+
+(To deactivate iraf27 environment: type source deactivate)
+>imred
+>ccdred
 
 epar ccdproc and enter in the following parameters:
 * Images: c*.fits[1]
