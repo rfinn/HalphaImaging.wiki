@@ -2,7 +2,9 @@
  
 If need be, add python codes to path by using:  
 
-> export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
+```
+export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
+```
 
 If you don’t want to add to path, just have to specify the path to the codes when running from working directory with the fits files you want to reduce.
 
@@ -19,15 +21,17 @@ The first step of the reduction process is to trim the overscan region of the CC
 
 Start pyraf → If need be, activate astroconda by doing the following (may need to type: ur_setup before this also): 
 
->conda create -n iraf27 python=2.7 stsci pyraf iraf
-
->source activate iraf27 
-
->pyraf 
+```linux
+conda create -n iraf27 python=2.7 stsci pyraf iraf
+source activate iraf27 
+pyraf 
+```
 
 (To deactivate iraf27 environment: type source deactivate)
->imred
->ccdred
+```linux
+imred
+ccdred
+```
 
 epar ccdproc and enter in the following parameters:
 * Images: c*.fits[1]
@@ -48,15 +52,27 @@ Output: cftr*.fits or cdtr*.fits depending on whether you used sky flats or dome
 ### Group Flat Files
 
 This program combines and normalizes both the dome flats and sky flats.   Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. The code that groups flat files is called uat_HDIgroupflatfiles.py
+
 To run a code through terminal example:
+```linux
  python ~/path/to/directory/containing/code --help 
+```
 --help allows you to see the possible argument parameters that may be needed to run the code on certain fits files/do different things depending on what code it is.
 
 *NOTE: Periodically, you have have to enable Ureka by typing ur_setup and if there are module errors, you may have to disable Ureka by typing ur_forget (this happens quite often). *
 
 ### Flatten Images
 
-5) Flatten Images: There are two routines that flatten the images, one titled uat_HDIflattenwithdome.py and uat_HDIflattenwithsky.py. Run both and determine which type of flat (either dome flats or sky flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9. The “flattest” looking vector plot for either flat type should be the flat that’s used to flatten the images. 
+5) Flatten Images: There are two routines that flatten the images, one titled 
+```linux
+uat_HDIflattenwithdome.py 
+```
+and 
+```linux
+uat_HDIflattenwithsky.py. 
+```
+Run both and determine which type of flat (either dome flats or sky 
+flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9. The “flattest” looking vector plot for either flat type should be the flat that’s used to flatten the images. 
 
 Input for both: tr*.fits
 
