@@ -120,16 +120,15 @@ Output: hcftr*.head
 12) Run SWarp: This program lines up each pointing for each filter. The arguments you give it to run SWarp on is created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): 
 
 **Be sure to use R-band as the refimage** (The refimage is the reference image that the other filters should be centered on).
-
+```python
 uat_astr_mosaic.py --swarp --l pointing-1_R 
-
+```
 This creates pointing-1_R.coadd.fits
-
+```python
 uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
-
 uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
-
-Be sure to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. 
+```
+*Be sure to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. *
 
 ### Convolve images so R and Halpha have the same FWHM
 
@@ -143,32 +142,33 @@ NOTE: Depending on your preference, you can either subtract the continuum first,
 13.5) Quantitatively find Subtraction Scale: If you don’t want to quantitatively find the scale and want to eyeball it, skip this step. Run uat_sextractor_2image.py, and this will output a figure that displays the average ratio to scale the R-band image. 
 
 From within ipython:
-
+```python
 %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-16_R.coadd.fits --image2 pointing-16_ha4.coadd.fits --plot --imagedir './'
-
+```
 Then type:
-
+```python
 show()
-
+```
 ### Make Cutouts
 
 14) Make Cutouts: Since we just subtracted and extracted the pure Ha, when you feed in the Ha image feed in the CS.fits file not Ha.fits. The default for catalog is specified in the header of this code. Run the following program as such, uat_make_cutouts.py, for example:
-
+```python
 %run ~/github/HalphaImaging/uat_make_cutouts.py --image pointing-1_ha4.coadd.fits --filter Ha --nhalpha 4 --prefix pointing-1 --catalog ~/Research/SummerResearch2017/nsa_v0_1_2.fits  
-
+```
 (even if doing R band cutouts still need to include the nhalpha flag or else an error about a wrong local variable assignment, because nhalpha is a flag that will only make cutouts for galaxies at a certain redshift)
 
 Output: pointing-1-NSAID-Ha.fits or pointing-1-NSAID-R.fits
 
 OR: You can make both Ha and R cutouts at the same time, using the uat_make_both_cutouts code *Be sure to type ur_forget before running*:
-
+```python
 %run ~/github/HalphaImaging/uat_make_both_cutouts.py --Rimage pointing-1_r.coadd.fits --Haimage pointing-1_ha4.coadd.fits --nhalpha 4 --prefix pointing-1
-
+```
 ### Subtract the Continuum from the H-alpha Image
 
 15) Subtract Continuum: In order to get the pure Ha, you need to scale the R-band image up to the Ha image so that when you subtract R from Ha, you don’t over subtract the image and get completely nothing. To subtract the continuum, run the following code for example, uat_subtract_continuum.py: (The default scale is .0445 but you will be prompted the option to change this, a display should pop up and if it doesn’t go into ipython and ur_setup or ur_forget, play around with it) SCALE WITH RATIO NUMBER FOUND IN PREVIOUS STEP!
-
-uat_subtract_continuum.py --id idnumber_foundusingls --scale .0415 --pointing pointing-1
+```python
+%run ~/github/HalphaImaging/uat_subtract_continuum.py --id idnumber_foundusingls --scale .0415 --pointing pointing-1
+```
 
 Output: pointing-1-CS.fits 
 
@@ -179,37 +179,40 @@ IMPORTANT NOTE: If the cutout is made but the sizes aren’t the same when you g
 ### Create a mask to eliminate other objects
        
 16) Mask non-galaxies in R-band: We only do this for R-band because R-band will pick up way more unnecessary things that we need to mask. Need to do this in ipython in order for display to show. This code will mask the things that we don’t want in our cutout because it may greatly affect our future profiles. Need to feed in cutouts from each pointing using the following code, uat_mask_all.py. Type in the following for example:
-
+```python
 %run /github/HalphaImaging/uat_mask_all.py --pointing pointing-1-
+```
 
 The above will grab all the R-band cutouts for each pointing and loop through all of them.
 
 Output: pointing-1-NSAID-mask.fits 
 
 17) Run SExtractor on cutouts: We need to get .cat files for cutouts so that we can use the   SExtractor output information regarding effective radii as inputs for our starting/ending places for measuring the morphology of a given galaxy. Run the code: uat_sextractor_2image.py like so:
-
- %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-R.fits (then need to run again to create the CS.cat file)
-
+```python
+ %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-R.fits 
+```
+(then need to run again to create the CS.cat file)
+```python
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-CS.fits
-
+```
 Output: check.fits and .cat 
 
 ### Measure photometry
 
 18) Measure photometry: We want to place down ellipses over R and Ha cutouts as to measure the surface brightness of both by calculating the flux/Area of each ellipse to quantify the surface brightness and make radial profiles later on; this code will use the SExtractor catalog info from the last code to place these ellipses down over the galaxy in each filter. This code will fit an ellipse to the image, measure the flux in concentric circular apertures, and write out flux vs. semi-major axis. Run the following code: uat_measure_ellip_phot.py. Type in the following for example:
-
+```python
 %run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-R --mask pointing-1-118647-mask.fits --plot
 
 %run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-CS --mask pointing-1-118647-mask.fits --plot
-
+```
 Output: _phot.dat
 
 ### Plot radial profiles and fit sizes
 
 19) Make profiles: This code will take the measured fluxes from each ellipse from the previous code to compile radial profiles of each galaxy cutout. Run the program titled: uat_fit_profile.py. Type in the following for example (Type show() to pull up the created profile):
-
+```python
 %run ~/github/HalphaImaging/uat_fit_profile.py --cluster pointing-1 --id 118647 
-
+```
 Output ex.: pointing-1-118647-radial-profile.png
 
 
