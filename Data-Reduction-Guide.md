@@ -187,12 +187,14 @@ The above will grab all the R-band cutouts for each pointing and loop through al
 
 Output: pointing-1-NSAID-mask.fits 
 
+### Run SExtractor on cutouts
+
 17) Run SExtractor on cutouts: We need to get .cat files for cutouts so that we can use the   SExtractor output information regarding effective radii as inputs for our starting/ending places for measuring the morphology of a given galaxy. Run the code: uat_sextractor_2image.py like so:
-```python
+```
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-R.fits 
 ```
 (then need to run again to create the CS.cat file)
-```python
+```
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-CS.fits
 ```
 Output: check.fits and .cat 
@@ -200,7 +202,7 @@ Output: check.fits and .cat
 ### Measure photometry
 
 18) Measure photometry: We want to place down ellipses over R and Ha cutouts as to measure the surface brightness of both by calculating the flux/Area of each ellipse to quantify the surface brightness and make radial profiles later on; this code will use the SExtractor catalog info from the last code to place these ellipses down over the galaxy in each filter. This code will fit an ellipse to the image, measure the flux in concentric circular apertures, and write out flux vs. semi-major axis. Run the following code: uat_measure_ellip_phot.py. Type in the following for example:
-```python
+```
 %run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-R --mask pointing-1-118647-mask.fits --plot
 
 %run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-CS --mask pointing-1-118647-mask.fits --plot
@@ -210,7 +212,7 @@ Output: _phot.dat
 ### Plot radial profiles and fit sizes
 
 19) Make profiles: This code will take the measured fluxes from each ellipse from the previous code to compile radial profiles of each galaxy cutout. Run the program titled: uat_fit_profile.py. Type in the following for example (Type show() to pull up the created profile):
-```python
+```
 %run ~/github/HalphaImaging/uat_fit_profile.py --cluster pointing-1 --id 118647 
 ```
 Output ex.: pointing-1-118647-radial-profile.png
