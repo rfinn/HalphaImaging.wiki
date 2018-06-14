@@ -1,23 +1,40 @@
-# HDI Camera Data Reduction Process
+## Getting Set Up
  
 If need be, add python codes to path by using:  export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
+
 If you don’t want to add to path, just have to specify the path to the codes when running from working directory with the fits files you want to reduce.
+
 Also if need be, pull the codes from the following github repository: rfinn/HalphaImaging/*
+
 In working directory, make a junk directory to put pointing tests, focus frames, and bad exposures that you want to eliminate from the reduction process. 
 
 NOTE: Use hedit in pyraf OR edhead (from gethead package - noniraf way) if you need to edit the header for some reason (don’t use fits.writeto, etc.) Doing so will rearrange the header info and the codes won’t be able to read in the file because the header will become truncated. Here’s a link on how to use hedit: http://stsdas.stsci.edu/cgi-bin/gethelp.cgi?hedit 
 
-Trim exposures: This code trims the edges of the images as to get rid of the edge of the CCD camera discrepancies. Start pyraf → If need be, activate astroconda by doing the following (may need to type: ur_setup before this also): 
-conda create -n iraf27 python=2.7 stsci pyraf iraf
-source activate iraf27
-pyraf
-(To deactivate iraf27 environment: type source deactivate)
-imred
-ccdred
+
+## Trim exposures
+
+The first step of the reduction process is to trim the overscan region of the CCD. 
+
+Start pyraf → If need be, activate astroconda by doing the following (may need to type: ur_setup before this also): 
+* conda create -n iraf27 python=2.7 stsci pyraf iraf
+* source activate iraf27
+* pyraf
+* (To deactivate iraf27 environment: type source deactivate)
+* imred
+* ccdred
+
 epar ccdproc and enter in the following parameters:
-Images: c*.fits[1]
-%c%tr%*.fits ccdtype: leave blank biasec: [4100:4150,1:4150] trimsec: [1:4095,1:4109] Set everything to be no except 'trim' and 'overscan' Press 'Execute' To exit pyraf and return to terminal, type '.exit
-4) Group Flat Files: This program combines and normalizes both the dome flats and sky flats.   Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. The code that groups flat files is called uat_HDIgroupflatfiles.py
+* Images: c*.fits[1]
+* %c%tr%*.fits 
+* ccdtype: leave blank 
+* biasec: [4100:4150,1:4150] 
+* trimsec: [1:4095,1:4109] 
+* Set everything to be no except 'trim' and 'overscan' 
+* Press 'Execute' To exit pyraf and return to terminal, type '.exit
+
+## Group Flat Files
+
+This program combines and normalizes both the dome flats and sky flats.   Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. The code that groups flat files is called uat_HDIgroupflatfiles.py
 To run a code through terminal example:
  python ~/path/to/directory/containing/code --help 
 --help allows you to see the possible argument parameters that may be needed to run the code on certain fits files/do different things depending on what code it is.
@@ -25,16 +42,25 @@ To run a code through terminal example:
 *NOTE: Periodically, you have have to enable Ureka by typing ur_setup and if there are module errors, you may have to disable Ureka by typing ur_forget (this happens quite often). *
 
 5) Flatten Images: There are two routines that flatten the images, one titled uat_HDIflattenwithdome.py and uat_HDIflattenwithsky.py. Run both and determine which type of flat (either dome flats or sky flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9. The “flattest” looking vector plot for either flat type should be the flat that’s used to flatten the images. 
+
 Input for both: tr*.fits
+
 Output for dome: dtr*.fits
+
 Output for sky: ftr*.fits
+
 6) Move Short Exposure Times: Run uat_mvshortexptime.py to eliminate short and useless exposure times that you don’t want to include in the reduction process. The code is set to eliminate exposures that are less than 61 seconds. ( You don’t always have to run this because sometimes you might wanna include the short exposures..so this one is up to you). The majority of these exposures are bias frames, focus frames, pointing frames, standard frames, and dark frames, which we usually do not want to include in our analysis.
 
 7) Eliminate Cosmic Rays: Run uat_zapcosmicrays.py. (Type ur_forget or ccdproc error will arise). This program removes any cosmic rays in images to ensure that the image is cleaned up before we carry on with the data reduction. This code replaces the cosmic rays with dark pixels. 
+
 Note: the default input is ftr*.fits but if you used dome flats, you have to change the argument so type --help to see exactly what the code can take in. 
+
 Output: cftr*.fits or cdtr*.fits depending on whether you used sky flats or dome flats. (Puts another c in front of fits file name).
+
 8) Fix Headers: The HDI camera at the Kitt Peak 0.9m doesn’t include essential information to be read by SCamp and SWarp later on, so this code cleans up the headers so that the fits files can be read into those programs. The new headers contain WCS information and change some things like CMMTOBS → FILTER, etc (more standard). Run uat_HDIfixheader.py to do this.
+
 Input: cftr*.fits or cdtr*.fits
+
 Output: hcftr*.fits (puts an h in front of file name)
 
 NOTE: The default files for SCamp and SWarp on our COMA server are in HalphaImaging/astromatic as of now, but if you have them someplace else, you have to specify with the argument when running the code.
@@ -42,18 +68,29 @@ NOTE: The default files for SCamp and SWarp on our COMA server are in HalphaImag
 NOTE: Before running the next program, make sure to install Xcode and SExtractor. We need to install Xcode because SExtractor needs the C compiler from it. Also, make sure that the CATALOG_TYPE is ’FITS_1.0’ in ’default.sex.hdi’ and ’default.sex.sdss’. Type sex -d to see the default for sextractor in terminal.
 
 9) Run Sextractor: (In xterm window if need be if running locally). This program outlines every object in the images by using the WCS information along with the Sextractor program. It runs on fits files that have an exposure of more than 30 seconds. Run the code: uat_astr_mosaic.py --s --d ‘ (wherever directory is, default is specified in the first note above)’.
+
 Input: hcftr*fits
+
 Output: hctfr*check.fits and hcftr*.cat
+
 10) Run SCamp: This program stacks images of the same pointing. Run the program: uat_astr_mosaic.py --scamp. 
+
 Output: hcftr*.head
 
 11) Sort fits files by pointing: This program creates folders of pointings that will be used as inputs for SWarp to create outputs such that the filters align with one another for each pointing. Run the program: uat_HDIsortobjects.py. You need to enable ureka for this code so type: ur_setup. 
 
-12) Run SWarp: This program lines up each pointing for each filter. The arguments you give it to run SWarp on is created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): **Be sure to use R-band as the refimage** (The refimage is the reference image that the other filters should be centered on).
+12) Run SWarp: This program lines up each pointing for each filter. The arguments you give it to run SWarp on is created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): 
+
+**Be sure to use R-band as the refimage** (The refimage is the reference image that the other filters should be centered on).
+
 uat_astr_mosaic.py --swarp --l pointing-1_R 
+
 This creates pointing-1_R.coadd.fits
+
 uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
+
 uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
+
 -Be sure to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. 
 
 13) Convolve: *Supposed to run uat_convolve.py to account for poor seeing but this is still under construction :))*
