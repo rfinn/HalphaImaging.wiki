@@ -19,9 +19,9 @@ The first step of the reduction process is to trim the overscan region of the CC
 
 Start pyraf → If need be, activate astroconda by doing the following (may need to type: ur_setup before this also): 
 
->conda create -n iraf27 python=2.7 stsci pyraf iraf
->source activate iraf27
->pyraf
+>conda create -n iraf27 python=2.7 stsci pyraf iraf ..
+>source activate iraf27 ..
+>pyraf 
 
 (To deactivate iraf27 environment: type source deactivate)
 >imred
