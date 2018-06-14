@@ -1,3 +1,11 @@
+Written by
+* Natasha Collova
+
+Edited by
+* Rose Finn
+* Kim Conger
+* Tyler King
+
 ### Getting Set Up
  
 If need be, add python codes to path by using:  
@@ -179,11 +187,16 @@ IMPORTANT NOTE: If the cutout is made but the sizes aren’t the same when you g
 ### Create a mask to eliminate other objects
        
 16) Mask non-galaxies in R-band: We only do this for R-band because R-band will pick up way more unnecessary things that we need to mask. Need to do this in ipython in order for display to show. This code will mask the things that we don’t want in our cutout because it may greatly affect our future profiles. Need to feed in cutouts from each pointing using the following code, uat_mask_all.py. Type in the following for example:
-```python
+```
 %run /github/HalphaImaging/uat_mask_all.py --pointing pointing-1-
 ```
-
+or, to create a mask for one image only:
+```
+ %run ~/github/HalphaImaging/uat_mask.py --image pointing4-88353-R.fits
+```
 The above will grab all the R-band cutouts for each pointing and loop through all of them.
+
+Make sure that the galaxy itself is not masked out.  You can move the cursor over the mask image to identify a object that you want to remove from the mask.
 
 Output: pointing-1-NSAID-mask.fits 
 
