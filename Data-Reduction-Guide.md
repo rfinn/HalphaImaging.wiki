@@ -1,5 +1,6 @@
 ### Table of Contents
 
+### Authors
 Written by
 * Natasha Collova
 
