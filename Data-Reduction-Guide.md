@@ -162,6 +162,9 @@ Then type:
 ```
 show()
 ```
+![what does this do?](https://github.com/rfinn/HalphaImaging/raw/master/wiki_images/pointing-4_ha4-filter-ratio.png)
+
+
 ### Make Cutouts
 
 14) Make Cutouts: Since we just subtracted and extracted the pure Ha, when you feed in the Ha image feed in the CS.fits file not Ha.fits. The default for catalog is specified in the header of this code. Run the following program as such, uat_make_cutouts.py, for example:
