@@ -6,6 +6,8 @@ Edited by
 * Kim Conger
 * Tyler King
 
+Table of Contents
+
 ### Getting Set Up
  
 If need be, add python codes to path by using:  
