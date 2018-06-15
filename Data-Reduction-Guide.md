@@ -20,6 +20,7 @@
 #### Measure photometry
 #### Plot radial profiles and fit sizes
 
+
 ### Authors
 Written by
 * Natasha Collova
@@ -28,6 +29,7 @@ Edited by
 * Rose Finn
 * Kim Conger
 * Tyler King
+
 
 ### Getting Set Up
  
@@ -41,9 +43,9 @@ If you don’t want to add to path, specify the path to the codes when running f
 
 Alternatively, you can pull the codes from the following github repository: rfinn/HalphaImaging/*
 
-In working directory, make a junk directory to put pointing tests, focus frames, and bad exposures that you want to eliminate from the reduction process. 
+In working directory containing .fits files, make a junk directory to put pointing tests, focus frames, and bad exposures that you want to eliminate from the reduction process. 
 
-NOTE: Use hedit in pyraf OR edhead (from gethead package - noniraf way) if you need to edit the header for some reason (don’t use fits.writeto, etc.) Doing so will rearrange the header info and the codes won’t be able to read in the file because the header will become truncated. Here’s a link on how to use hedit: http://stsdas.stsci.edu/cgi-bin/gethelp.cgi?hedit 
+NOTE: Use hedit in pyraf OR edhead (from gethead package - does not use iraf) if you need to edit the header (don’t use fits.writeto, etc., as doing so will rearrange the header info and the codes won’t be able to read in the file). Here’s a link on how to use hedit: http://stsdas.stsci.edu/cgi-bin/gethelp.cgi?hedit 
 
 
 ### Trim exposures
@@ -59,22 +61,28 @@ pyraf
 ```
 
 (To deactivate iraf27 environment: type source deactivate)
+
+
 ```linux
 imred
 ccdred
+epar ccdproc
 ```
 
-epar ccdproc and enter in the following parameters:
+Enter the following parameters:
 * Images: c*.fits[1]
 * %c%tr%*.fits 
 * ccdtype: leave blank 
 * biasec: [4100:4150,1:4150] 
 * trimsec: [1:4095,1:4109] 
 * Set everything to be no except 'trim' and 'overscan' 
-* Press 'Execute' To exit pyraf and return to terminal, type '.exit
+* Press 'Execute' 
+
+To exit pyraf and return to terminal, type .exit
 
 ### Remove Cosmic Rays
-7) Eliminate Cosmic Rays: Run uat_zapcosmicrays.py. (Type ur_forget or ccdproc error will arise). This program removes any cosmic rays in images to ensure that the image is cleaned up before we carry on with the data reduction. This code replaces the cosmic rays with dark pixels. 
+
+Run uat_zapcosmicrays.py (Type ur_forget or ccdproc error will occur). This program removes any cosmic rays in images to ensure that the image is cleaned up before we carry on with the data reduction. This code replaces the cosmic rays with dark pixels. 
 
 Note: the default input is ftr*.fits but if you used dome flats, you have to change the argument so type --help to see exactly what the code can take in. 
 
