@@ -110,21 +110,24 @@ Output: ztr*.fits
 
 ### Group Flat Files
 
-This program combines and normalizes both the dome flats and sky flats. Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. The code that groups flat files is called uat_HDIgroupflatfiles.py
+This program combines and normalizes both the dome flats and sky flats. Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. 
+
+```linux
+uat_HDIgroupflatfiles.py
+```
 
 ### Flatten Images
 
-There are two routines that flatten the images, one titled 
+There are two routines that flatten the images:
 
 ```linux
 uat_HDIflattenwithdome.py 
 ```
-and 
 
 ```linux
 uat_HDIflattenwithsky.py. 
 ```
-Run both and determine which type of flat (either dome flats or sky flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9 (open in ipython by typing !ds9&). The “flattest” looking vector plot for either flat type should be the flat used to flatten the images. 
+Run both and determine which type (either dome flats or sky flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9 (open in ipython by typing !ds9&). The “flattest” looking vector plot for either flat type should be the flat used to flatten the images. 
 
 Input for both: ztr*.fits
 
