@@ -29,8 +29,6 @@ Edited by
 * Kim Conger
 * Tyler King
 
-
-
 ### Getting Set Up
  
 If need be, add python codes to path by using:  
@@ -39,9 +37,9 @@ If need be, add python codes to path by using:
 export PATH=$PATH:~/Users/NatashaCollova/Research/Github/H-alpha_cutouts/HalphaImaging (for example)
 ```
 
-If you don’t want to add to path, just have to specify the path to the codes when running from working directory with the fits files you want to reduce.
+If you don’t want to add to path, specify the path to the codes when running from working directory with the fits files you want to reduce.
 
-Also if need be, pull the codes from the following github repository: rfinn/HalphaImaging/*
+Alternatively, you can pull the codes from the following github repository: rfinn/HalphaImaging/*
 
 In working directory, make a junk directory to put pointing tests, focus frames, and bad exposures that you want to eliminate from the reduction process. 
 
