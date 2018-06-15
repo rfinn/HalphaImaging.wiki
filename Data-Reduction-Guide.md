@@ -1,4 +1,24 @@
 ### Table of Contents
+#### Authors
+#### Getting Set Up
+#### Trim exposures
+#### Remove Cosmic Rays
+#### Group Flat Files
+#### Flatten Images
+#### Move Short Exposure Time Images
+#### Fix Headers
+#### Run SExtractor to detect sources in the image
+#### Run scamp to solve for WCS
+#### Group Files by pointing
+#### Run swarp to create the mosaic images
+#### Convolve images so R and Halpha have the same FWHM
+#### Determine the scale factor for the R-band image
+#### Make Cutouts
+#### Subtract the Continuum from the H-alpha Image
+#### Create a mask to eliminate other objects
+#### Run SExtractor on cutouts
+#### Measure photometry
+#### Plot radial profiles and fit sizes
 
 ### Authors
 Written by
