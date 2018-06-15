@@ -89,13 +89,13 @@ To exit pyraf and return to terminal, type .exit
 
 NOTE: The following programs will require ipython. To exit this feature at any time, hold ctrl d
 
-To run a code through terminal example:
+To run a code through ipython example:
 ```linux
- python ~/path/to/directory/containing/code --help 
+ %run ~/path/to/directory/containing/code --help 
 ```
---help allows you to see the possible argument parameters that may be needed to run the code on certain fits files/do different things depending on what code it is.
+--help allows you to see the possible argument parameters for running or changing the output of the code.
 
-*NOTE: Periodically, you have have to enable Ureka by typing ur_setup and if there are module errors, you may have to disable Ureka by typing ur_forget (this happens quite often). *
+*NOTE: Periodically, you have have to enable Ureka by typing ur_setup and if there are module errors, you may have to disable Ureka by typing ur_forget (this happens quite often); the programs below should specify which use and which do not use Ureka. *
 
 ### Remove Cosmic Rays
 
@@ -109,7 +109,7 @@ This program removes any cosmic rays in images to ensure that the image is clean
 Output: ztr*.fits
 
 ### Group Flat Files
-
+(ur_setup not necessary)
 This program combines and normalizes both the dome flats and sky flats. Specifically, this program takes trimmed flat files, normalizes them and stores the output file name as ndomeflat*.fits or nskyflat*.fits. 
 
 ```linux
@@ -117,6 +117,8 @@ uat_HDIgroupflatfiles.py
 ```
 
 ### Flatten Images
+
+(ur_setup not necessary for uat_HDIflattenwithdome.py)
 
 There are two routines that flatten the images:
 
@@ -127,7 +129,9 @@ uat_HDIflattenwithdome.py
 ```linux
 uat_HDIflattenwithsky.py. 
 ```
-Run both and determine which type (either dome flats or sky flats) flatten the images the best. This can be determined by running a vector plot on the flattened images and comparing one to the other. You can do this by pressing the pressing the “v” key across the image in two different spots in ds9 (open in ipython by typing !ds9&). The “flattest” looking vector plot for either flat type should be the flat used to flatten the images. 
+Presently, uat_flattenwithdome.py has been most successful - defer to this program if able, else you may not be able to proceed to following steps. If you are hoping to reduce data from a night (evening X) not including dome flats, try copying another evening's dome flats into evening X's directory, as these flats effectively represent the pixel variance affecting evening X's images.
+
+Once both programs are functioning, it is ideal to run both and determine which type (either dome flats or sky flats) best flattens the image. Do so by running a vector plot on the flattened images and comparing them (press the “v” key across the image in two different spots in ds9 (open in ipython by typing !ds9&)). The “flattest” looking vector plot for either flat type should be the flat used to flatten the images. 
 
 Input for both: ztr*.fits
 
@@ -135,16 +139,20 @@ Output for dome: dztr*.fits
 
 Output for sky: fztr*.fits
 
-Presently, uat_flattenwithdome.py has been most successful - defer to this program if able, else you may not be able to proceed to following steps. If you are hoping to reduce data from a night not including dome flats, try copying another evening's dome flats into the non-domeflat evening, as these flats will effectively represent the flats you would have captured.
-
 ### Move Short Exposure Time Images
 
-Move Short Exposure Times: Run uat_mvshortexptime.py to eliminate short and useless exposure times that you don’t want to include in the reduction process. The code is set to eliminate exposures that are less than 61 seconds. ( You don’t always have to run this because sometimes you might wanna include the short exposures..so this one is up to you). The majority of these exposures are bias frames, focus frames, pointing frames, standard frames, and dark frames, which we usually do not want to include in our analysis.
+(ur_setup is necessary) 
+
+```linux
+uat_mvshortexptime.py
+```
+
+The code is set to eliminate exposures (i.e. move them to a new folder that are less than 61 seconds. (This step is not necessary, as for your purposes you may prefer to include the short exposures). The majority of these exposures are bias frames, focus frames, pointing frames, standard frames, and dark frames, which we usually do not want to include in our analysis.
 
 
 ### Fix Headers
 
-8) Fix Headers: The HDI camera at the Kitt Peak 0.9m doesn’t include essential information to be read by SCamp and SWarp later on, so this code cleans up the headers so that the fits files can be read into those programs. The new headers contain WCS information and change some things like CMMTOBS → FILTER, etc (more standard). Run uat_HDIfixheader.py to do this.
+The HDI camera at the Kitt Peak 0.9m doesn’t include essential information to be read by SCamp and SWarp later on, so this code cleans up the headers so that the fits files can be read into those programs. The new headers contain WCS information and change some things like CMMTOBS → FILTER, etc (more standard). Run uat_HDIfixheader.py to do this.
 
 Input: cftr*.fits or cdtr*.fits
 
