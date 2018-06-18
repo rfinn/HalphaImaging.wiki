@@ -10,7 +10,7 @@
 ###### [Run SExtractor to detect sources in the Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-sextractor-to-detect-sources-in-the-image-1)
 ###### [Run Scamp to solve for WCS](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-scamp-to-solve-for-wcs-1)
 ###### [Group Files by Pointing](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-files-by-pointing-1)
-###### Run swarp to create the mosaic images
+###### [Run Swarp to create the mosaic images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-swarp-to-create-the-mosaic-images-1)
 ###### Convolve images so R and Halpha have the same FWHM
 ###### Determine the scale factor for the R-band image
 ###### Make Cutouts
