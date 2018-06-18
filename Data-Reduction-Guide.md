@@ -1,5 +1,5 @@
 ### Table of Contents 
-###### Authors
+###### [Authors](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#authors-1)
 ###### Getting Set Up
 ###### Trim exposures
 ###### Remove Cosmic Rays
