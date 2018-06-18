@@ -12,7 +12,7 @@
 ###### [Group Files by Pointing](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-files-by-pointing-1)
 ###### [Run Swarp to create the mosaic images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-swarp-to-create-the-mosaic-images-1)
 ###### [Convolve images so r and halpha have the same fwhm](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#convolve-images-so-r-and-halpha-have-the-same-fwhm-1)
-###### Determine the scale factor for the R-band image
+###### [Determine the scale for the R-band Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#determine-the-scale-factor-for-the-r-band-image-1)
 ###### Make Cutouts
 ###### Subtract the Continuum from the H-alpha Image
 ###### Create a mask to eliminate other objects
