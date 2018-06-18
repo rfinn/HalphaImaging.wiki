@@ -162,9 +162,9 @@ Input: dztr*.fits or dftr*.fits
 
 Output: hdztr*.fits (puts an h in front of file name)
 
-#####The default files for SCamp and SWarp on our COMA server are in HalphaImaging/astromatic as of now, but if you have them someplace else, you have to specify with the argument when running the code. (/home/share/research/astromatic/)
+The default files for SCamp and SWarp on our COMA server are in HalphaImaging/astromatic as of now, but if you have them someplace else, you have to specify with the argument when running the code. (/home/share/research/astromatic/)
 
-#####Before running the next program, install Xcode and SExtractor. We need to install Xcode because SExtractor needs the C compiler. Also, make sure that the CATALOG_TYPE is ’FITS_1.0’ in ’default.sex.hdi’ and ’default.sex.sdss’. Type sex -d to see the default for SExtractor in terminal. (Note for Coma users: these programs should already be installed.)
+Before running the next program, install Xcode and SExtractor. We need to install Xcode because SExtractor needs the C compiler. Also, make sure that the CATALOG_TYPE is ’FITS_1.0’ in ’default.sex.hdi’ and ’default.sex.sdss’. Type sex -d to see the default for SExtractor in terminal. (Note for Coma users: these programs should already be installed.)
 
 ### Run SExtractor to detect sources in the image
 
@@ -297,7 +297,7 @@ We need to get .cat files for cutouts so that we can use the SExtractor output i
 ```
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-R.fits 
 ```
-(then need to run again to create the CS.cat file)
+(Run again to create the CS.cat file)
 ```
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-CS.fits
 ```
@@ -305,11 +305,11 @@ Output: check.fits and .cat
 
 ### Measure photometry
 
-18) Measure photometry: We want to place down ellipses over R and Ha cutouts as to measure the surface brightness of both by calculating the flux/Area of each ellipse to quantify the surface brightness and make radial profiles later on; this code will use the SExtractor catalog info from the last code to place these ellipses down over the galaxy in each filter. This code will fit an ellipse to the image, measure the flux in concentric circular apertures, and write out flux vs. semi-major axis. Run the following code: uat_measure_ellip_phot.py. Type in the following for example:
+We want to place down ellipses over R and Ha cutouts as to measure the surface brightness of both by calculating the flux/Area of each ellipse to quantify the surface brightness and make radial profiles later on; this code will use the SExtractor catalog info from the last code to fit an ellipse to the image, measure the flux in concentric circular apertures, and plot the flux vs. semi-major axis. Type in the following for example:
 ```
-%run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-R --mask pointing-1-118647-mask.fits --plot
+%run ~/github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-R --mask pointing-1-118647-mask.fits --plot
 
-%run /github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-CS --mask pointing-1-118647-mask.fits --plot
+%run ~/github/HalphaImaging/uat_measure_ellip_phot.py --imfile pointing-1-118647-CS --mask pointing-1-118647-mask.fits --plot
 ```
 Output: _phot.dat
 
