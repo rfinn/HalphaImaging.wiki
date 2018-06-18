@@ -1,6 +1,6 @@
 ### Table of Contents 
 ###### Authors
-###### Getting Set Up <project URL#getting set up>
+###### Getting Set Up
 ###### Trim exposures
 ###### Remove Cosmic Rays
 ###### Group Flat Files
