@@ -1,5 +1,5 @@
 ### Table of Contents 
-###### Authors <project URL#authors>
+###### Authors <project URL# authors>
 ###### Getting Set Up
 ###### Trim exposures
 ###### Remove Cosmic Rays
