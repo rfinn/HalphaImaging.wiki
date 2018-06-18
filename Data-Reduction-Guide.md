@@ -4,7 +4,7 @@
 ###### [Trim Exposures](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#trim-exposures-1)
 ###### [Remove Cosmic Rays](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#remove-cosmic-rays-1)
 ###### [Group Flat Files](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-flat-files-1)
-###### [Flatten Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#flatten-images-1)
+###### [Flatten Images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#flatten-images)
 ###### Move Short Exposure Time Images
 ###### Fix Headers
 ###### Run SExtractor to detect sources in the image
