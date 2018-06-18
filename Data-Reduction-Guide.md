@@ -276,21 +276,21 @@ If the cutout is made but the sizes aren’t the same when you go to subtract, t
 Only includes R-band because this filter will detect many sources of noise (e.g. foreground stars). This code will mask unwanted objects in our cutout because it may greatly affect our future profiles. Input cutouts from each pointing using the following code (in ipython):
 
 ```
-%run /github/HalphaImaging/uat_mask_all.py --pointing pointing-1-
+%run ~/github/HalphaImaging/uat_mask_all.py --pointing pointing-1-
 ```
 Or, to create a mask for one image only:
 ```
  %run ~/github/HalphaImaging/uat_mask.py --image pointing4-88353-R.fits
 ```
-The above will grab all the R-band cutouts for each pointing and loop through all of them.
+uat_mask_all.py grabs all R-band cutouts for each pointing and loops through.
 
-Make sure that the galaxy itself is not masked out.  You can move the cursor over the mask image to identify a object that you want to remove from the mask.
+Make sure that the galaxy itself is not masked out. You can move the cursor over the masked image to identify a object that you want to remove from the mask.
 
 Output: pointing-1-NSAID-mask.fits 
 
 ### Run SExtractor on cutouts
 
-17) Run SExtractor on cutouts: We need to get .cat files for cutouts so that we can use the   SExtractor output information regarding effective radii as inputs for our starting/ending places for measuring the morphology of a given galaxy. Run the code: uat_sextractor_2image.py like so:
+We need to get .cat files for cutouts so that we can use the SExtractor output information regarding effective radii as inputs for our starting/ending places for measuring the morphology of a given galaxy. Run the code: uat_sextractor_2image.py like so:
 
 *Since we just subtracted and extracted the pure Ha, when you feed in the Ha image be sure to type CS.fits file (CS represents "Continuum Subtracted").*
 
