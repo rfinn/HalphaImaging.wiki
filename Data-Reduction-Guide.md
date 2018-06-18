@@ -2,7 +2,7 @@
 ###### [Authors](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#authors-1)
 ###### [Getting Set Up](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#getting-set-up-1)
 ###### [Trim Exposures](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#trim-exposures-1)
-###### Remove Cosmic Rays
+###### [Remove Cosmic Rays](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#remove-cosmic-rays-1)
 ###### Group Flat Files
 ###### Flatten Images
 ###### Move Short Exposure Time Images
