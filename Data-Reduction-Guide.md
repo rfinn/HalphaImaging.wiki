@@ -6,7 +6,7 @@
 ###### [Group Flat Files](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-flat-files-1)
 ###### [Flatten Images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#flatten-images-1)
 ###### [Move Short Exposure Time](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#move-short-exposure-time-images-1)
-###### [Fix Headers](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#fix-headers)
+###### [Fix Headers](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#fix-headers-1)
 ###### Run SExtractor to detect sources in the image
 ###### Run scamp to solve for WCS
 ###### Group Files by pointing
