@@ -11,7 +11,7 @@
 ###### [Run Scamp to solve for WCS](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-scamp-to-solve-for-wcs-1)
 ###### [Group Files by Pointing](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-files-by-pointing-1)
 ###### [Run Swarp to create the mosaic images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-swarp-to-create-the-mosaic-images-1)
-###### Convolve images so R and Halpha have the same FWHM
+###### [Convolve images so r and halpha have the same fwhm](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#convolve-images-so-r-and-halpha-have-the-same-fwhm-1)
 ###### Determine the scale factor for the R-band image
 ###### Make Cutouts
 ###### Subtract the Continuum from the H-alpha Image
