@@ -127,9 +127,9 @@ uat_HDIflattenwithdome.py
 ```
 
 ```linux
-uat_HDIflattenwithsky.py. 
+uat_HDIflattenwithsky.py 
 ```
-Presently, uat_flattenwithdome.py has been most successful - defer to this program if able, else you may not be able to proceed to following steps. If you are hoping to reduce data from a night (evening X) not including dome flats, try copying another evening's dome flats into evening X's directory, as these flats effectively represent the pixel variance affecting evening X's images.
+Presently, uat_flattenwithdome.py has been most successful - defer to this program if able, else you may not be able to proceed to following steps. As such, the programs below are tailored to dome flats. If you are hoping to reduce data from a night (evening X) not including dome flats, try copying another evening's dome flats into evening X's directory, as these flats effectively represent the pixel variance affecting evening X's images.
 
 Once both programs are functioning, it is ideal to run both and determine which type (either dome flats or sky flats) best flattens the image. Do so by running a vector plot on the flattened images and comparing them (press the “v” key across the image in two different spots in ds9 (open in ipython by typing !ds9&)). The “flattest” looking vector plot for either flat type should be the flat used to flatten the images. 
 
@@ -144,63 +144,84 @@ Output for sky: fztr*.fits
 (ur_setup is necessary) 
 
 ```linux
-uat_mvshortexptime.py
+uat_mvshortexptime.py --filestring "dztr"
 ```
 
-The code is set to eliminate exposures (i.e. move them to a new folder that are less than 61 seconds. (This step is not necessary, as for your purposes you may prefer to include the short exposures). The majority of these exposures are bias frames, focus frames, pointing frames, standard frames, and dark frames, which we usually do not want to include in our analysis.
+The code is set to eliminate exposures, i.e. move them to a new folder that are less than 61 seconds. (This step is not necessary, as for your purposes you may prefer to include the short exposures). The majority of these exposures are bias frames, focus frames, pointing frames, standard frames, and dark frames, which we usually do not want to include in our analysis.
 
 
 ### Fix Headers
 
-The HDI camera at the Kitt Peak 0.9m doesn’t include essential information to be read by SCamp and SWarp later on, so this code cleans up the headers so that the fits files can be read into those programs. The new headers contain WCS information and change some things like CMMTOBS → FILTER, etc (more standard). Run uat_HDIfixheader.py to do this.
+(ur_setup is necessary)
+```linux
+uat_HDIfixheader.py --filestring "dztr"
+```
+The HDI camera at the Kitt Peak 0.9m doesn’t include essential information to be read by SCamp and SWarp later on, so this prepares the fits headers for those programs. The new headers contain WCS information and change some things like CMMTOBS → FILTER, etc. (more standard).
 
-Input: cftr*.fits or cdtr*.fits
+Input: dztr*.fits or dftr*.fits
 
-Output: hcftr*.fits (puts an h in front of file name)
+Output: hdztr*.fits (puts an h in front of file name)
 
-NOTE: The default files for SCamp and SWarp on our COMA server are in HalphaImaging/astromatic as of now, but if you have them someplace else, you have to specify with the argument when running the code.
+#####The default files for SCamp and SWarp on our COMA server are in HalphaImaging/astromatic as of now, but if you have them someplace else, you have to specify with the argument when running the code. (/home/share/research/astromatic/)
 
-NOTE: Before running the next program, make sure to install Xcode and SExtractor. We need to install Xcode because SExtractor needs the C compiler from it. Also, make sure that the CATALOG_TYPE is ’FITS_1.0’ in ’default.sex.hdi’ and ’default.sex.sdss’. Type sex -d to see the default for sextractor in terminal.
+#####Before running the next program, install Xcode and SExtractor. We need to install Xcode because SExtractor needs the C compiler. Also, make sure that the CATALOG_TYPE is ’FITS_1.0’ in ’default.sex.hdi’ and ’default.sex.sdss’. Type sex -d to see the default for SExtractor in terminal. (Note for Coma users: these programs should already be installed.)
 
 ### Run SExtractor to detect sources in the image
 
-9) Run Sextractor: (In xterm window if need be if running locally). This program outlines every object in the images by using the WCS information along with the Sextractor program. It runs on fits files that have an exposure of more than 30 seconds. Run the code: uat_astr_mosaic.py --s --d ‘ (wherever directory is, default is specified in the first note above)’.
+```linux
+uat_astro_mosaic.py --s --filestring "hdztr"
+```
 
-Input: hcftr*fits
+(If running locally, use xterm window.) This program outlines every object in the images by using the WCS information along with the Sextractor program. It runs on fits files that have an exposure of more than 30 seconds.
 
-Output: hctfr*check.fits and hcftr*.cat
+Input: hdztr*fits
 
-### Run scamp to solve for WCS
+Output: hdztr*check.fits and hdztr*.cat
 
-10) Run SCamp: This program stacks images of the same pointing. Run the program: uat_astr_mosaic.py --scamp. 
+### Run SCamp to solve for WCS
 
-Output: hcftr*.head
+```linux
+uat_astr_mosaic.py --scamp --filestring "hdztr"
+```
+
+This program stacks images of the same pointing and corrects for geometric distortion.
+
+Output: hdztr*.head
 
 ### Group Files by pointing
 
-11) Sort fits files by pointing: This program creates folders of pointings that will be used as inputs for SWarp to create outputs such that the filters align with one another for each pointing. Run the program: uat_HDIsortobjects.py. You need to enable ureka for this code so type: ur_setup. 
+(ur_setup is necessary)
 
-### Run swarp to create the mosaic images
+```linux
+uat_HDIsortobjects.py --filestring "hdztr"
+```
 
-12) Run SWarp: This program lines up each pointing for each filter. The arguments you give it to run SWarp on is created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): 
+Sort fits files by pointing: this program creates folders of pointings that will be used as inputs for SWarp to create outputs such that the filters align with one another for each pointing.
+
+### Run SWarp to create the mosaic images
+
+SWarp aligns each pointing for each filter. The arguments to run this program are created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): 
 
 **Be sure to use R-band as the refimage** (The refimage is the reference image that the other filters should be centered on).
-```
+
+```linux
 uat_astr_mosaic.py --swarp --l pointing-1_R 
 ```
+
 This creates pointing-1_R.coadd.fits
-```
+
+```linux
 uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
 uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
 ```
-*Be sure to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. *
+
+*Before proceeding, it is beneficial to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another.*
 
 ### Convolve images so R and Halpha have the same FWHM
 
-13) Convolve: *Supposed to run uat_convolve.py to account for poor seeing but this is still under construction :))*
+uat_convolve.py is under construction. 
 
 NOTE: Depending on your preference, you can either subtract the continuum first, then make cutouts, or vice versa. The following is for if you make cutouts from the mosaics, and then subtract the continuum. 
-
 
 ### Determine the scale factor for the R-band image
 
