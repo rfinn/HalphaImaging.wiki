@@ -18,7 +18,7 @@
 ###### [Create a mask to eliminate other objects](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#create-a-mask-to-eliminate-other-objects-1)
 ###### [Run SExtractor on cutouts](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-sextractor-on-cutouts-1)
 ###### [Measure Photometry](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#measure-photometry-1)
-###### [Plot radial profiles and fits sizes](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#plot-radial-profiles-and-fit-sizes-1)
+###### [Plot radial profiles and fits sizes](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#plot-radial-profiles-and-fit-sizes)
 
 
 ### Authors
