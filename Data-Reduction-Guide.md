@@ -7,7 +7,7 @@
 ###### [Flatten Images](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#flatten-images-1)
 ###### [Move Short Exposure Time](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#move-short-exposure-time-images-1)
 ###### [Fix Headers](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#fix-headers-1)
-###### Run SExtractor to detect sources in the image
+###### [Run SExtractor to detect sources in the Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-sextractor-to-detect-sources-in-the-image-1)
 ###### Run scamp to solve for WCS
 ###### Group Files by pointing
 ###### Run swarp to create the mosaic images
