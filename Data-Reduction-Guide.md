@@ -17,7 +17,7 @@
 ###### [Subtract the continuum from the Halpha Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#subtract-the-continuum-from-the-h-alpha-image-1)
 ###### [Create a mask to eliminate other objects](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#create-a-mask-to-eliminate-other-objects-1)
 ###### [Run SExtractor on cutouts](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#run-sextractor-on-cutouts-1)
-###### Measure photometry
+###### [Measure Photometry](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#measure-photometry-1)
 ###### Plot radial profiles and fit sizes
 
 
