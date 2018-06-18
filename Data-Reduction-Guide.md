@@ -200,34 +200,36 @@ Sort fits files by pointing: this program creates folders of pointings that will
 
 ### Run SWarp to create the mosaic images
 
-SWarp aligns each pointing for each filter. The arguments to run this program are created from the previous uat_HDIsortobjects.py code. Run the following program as such (an example): 
+SWarp aligns each pointing for each filter. The arguments to run this program are created from the previous uat_HDIsortobjects.py code. Run the following program as such (we use pointing-1 as an example)...
 
 **Be sure to use R-band as the refimage** (The refimage is the reference image that the other filters should be centered on).
 
-```linux
+```
 uat_astr_mosaic.py --swarp --l pointing-1_R 
 ```
 
 This creates pointing-1_R.coadd.fits
 
-```linux
+```
 uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
 uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
 ```
 
-*Before proceeding, it is beneficial to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another.*
+*Before proceeding, it is beneficial to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. Z-scale is quickest.*
 
 ### Convolve images so R and Halpha have the same FWHM
 
-uat_convolve.py is under construction. 
+UNDER CONSTRUCTION
 
 NOTE: Depending on your preference, you can either subtract the continuum first, then make cutouts, or vice versa. The following is for if you make cutouts from the mosaics, and then subtract the continuum. 
 
 ### Determine the scale factor for the R-band image
 
-13.5) Quantitatively find Subtraction Scale: If you don’t want to quantitatively find the scale and want to eyeball it, skip this step. Run uat_sextractor_2image.py, and this will output a figure that displays the average ratio to scale the R-band image. 
+Quantitatively find subtraction Scale. Alternatively, you can eyeball it and skip this step. The output consists of a figure that displays the average ratio to scale the R-band image. 
 
-From within ipython:
+The example features pointing-16, but of course you can insert your own pointing number.
+
+In ipython:
 ```
 %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-16_R.coadd.fits --image2 pointing-16_ha4.coadd.fits --plot --imagedir './'
 ```
@@ -235,39 +237,43 @@ Then type:
 ```
 show()
 ```
-![what does this do?](https://github.com/rfinn/HalphaImaging/raw/master/wiki_images/pointing-4_ha4-filter-ratio.png)
+![](https://github.com/rfinn/HalphaImaging/raw/master/wiki_images/pointing-4_ha4-filter-ratio.png)
 
 
 ### Make Cutouts
 
-14) Make Cutouts: Since we just subtracted and extracted the pure Ha, when you feed in the Ha image feed in the CS.fits file not Ha.fits. The default for catalog is specified in the header of this code. Run the following program as such, uat_make_cutouts.py, for example:
+The default for catalog is specified in the header of this code. Run the following program as such (pointing-1 as example):
 ```
 %run ~/github/HalphaImaging/uat_make_cutouts.py --image pointing-1_ha4.coadd.fits --filter Ha --nhalpha 4 --prefix pointing-1 --catalog ~/Research/SummerResearch2017/nsa_v0_1_2.fits  
 ```
-(even if doing R band cutouts still need to include the nhalpha flag or else an error about a wrong local variable assignment, because nhalpha is a flag that will only make cutouts for galaxies at a certain redshift)
+(Because nhalpha is a flag that will only make cutouts for galaxies at a certain redshift, do not skip this step when completing R-band cutouts.)
 
 Output: pointing-1-NSAID-Ha.fits or pointing-1-NSAID-R.fits
 
-OR: You can make both Ha and R cutouts at the same time, using the uat_make_both_cutouts code *Be sure to type ur_forget before running*:
+OR: You can simultaneously create both Ha and R cutouts using the uat_make_both_cutouts code. 
+
+*Exit ipython and type ur_forget before running!*
+
 ```
-%run ~/github/HalphaImaging/uat_make_both_cutouts.py --Rimage pointing-1_r.coadd.fits --Haimage pointing-1_ha4.coadd.fits --nhalpha 4 --prefix pointing-1
+%run ~/github/HalphaImaging/uat_make_both_cutouts.py --Rimage pointing-1_R.coadd.fits --Haimage pointing-1_ha4.coadd.fits --nhalpha 4 --prefix pointing-1
 ```
 ### Subtract the Continuum from the H-alpha Image
 
-15) Subtract Continuum: In order to get the pure Ha, you need to scale the R-band image up to the Ha image so that when you subtract R from Ha, you don’t over subtract the image and get completely nothing. To subtract the continuum, run the following code for example, uat_subtract_continuum.py: (The default scale is .0445 but you will be prompted the option to change this, a display should pop up and if it doesn’t go into ipython and ur_setup or ur_forget, play around with it) SCALE WITH RATIO NUMBER FOUND IN PREVIOUS STEP!
+In order to get the pure Ha, you need to scale the R-band image with the Ha image so that when you subtract R from Ha, you don’t over subtract the image. To subtract the continuum (SCALE WITH RATIO NUMBER FOUND IN PREVIOUS STEP!):
+
 ```
-%run ~/github/HalphaImaging/uat_subtract_continuum.py --id idnumber_foundusingls --scale .0415 --pointing pointing-1
+%run ~/github/HalphaImaging/uat_subtract_continuum.py --id idnumber --scale .0415 --pointing pointing-1
 ```
 
 Output: pointing-1-CS.fits 
 
-NOTE: For Summer 2017 we had 3 filters, r, R, and ha so I only included R and ha and ditched r because for one the subtraction looked a little funky everytime I tried doing it.
+If the cutout is made but the sizes aren’t the same when you go to subtract, try make cutouts for both filters.
 
-IMPORTANT NOTE: If the cutout is made but the sizes aren’t the same when you go to subtract, redo make cutouts for both filters at the same time to make sure that both cutout sizes are the exact same size.
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/reduction_panels.png)
 
 ### Create a mask to eliminate other objects
        
-16) Mask non-galaxies in R-band: We only do this for R-band because R-band will pick up way more unnecessary things that we need to mask. Need to do this in ipython in order for display to show. This code will mask the things that we don’t want in our cutout because it may greatly affect our future profiles. Need to feed in cutouts from each pointing using the following code, uat_mask_all.py. Type in the following for example:
+We only do this for R-band because R-band will pick up way more unnecessary things that we need to mask. Need to do this in ipython in order for display to show. This code will mask the things that we don’t want in our cutout because it may greatly affect our future profiles. Need to feed in cutouts from each pointing using the following code, uat_mask_all.py. Type in the following for example:
 ```
 %run /github/HalphaImaging/uat_mask_all.py --pointing pointing-1-
 ```
@@ -284,6 +290,9 @@ Output: pointing-1-NSAID-mask.fits
 ### Run SExtractor on cutouts
 
 17) Run SExtractor on cutouts: We need to get .cat files for cutouts so that we can use the   SExtractor output information regarding effective radii as inputs for our starting/ending places for measuring the morphology of a given galaxy. Run the code: uat_sextractor_2image.py like so:
+
+*Since we just subtracted and extracted the pure Ha, when you feed in the Ha image be sure to type CS.fits file (CS represents "Continuum Subtracted").*
+
 ```
  %run ~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-1-118647-R.fits --image2 pointing-1-118647-R.fits 
 ```
