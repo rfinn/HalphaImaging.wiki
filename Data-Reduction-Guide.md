@@ -14,7 +14,7 @@
 ###### [Convolve images so r and halpha have the same fwhm](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#convolve-images-so-r-and-halpha-have-the-same-fwhm-1)
 ###### [Determine the scale for the R-band Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#determine-the-scale-factor-for-the-r-band-image-1)
 ###### [Make Cutouts](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#make-cutouts-1)
-###### Subtract the Continuum from the H-alpha Image
+###### [Subtract the continuum from the Halpha Image](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#subtract-the-continuum-from-the-h-alpha-image-1)
 ###### Create a mask to eliminate other objects
 ###### Run SExtractor on cutouts
 ###### Measure photometry
