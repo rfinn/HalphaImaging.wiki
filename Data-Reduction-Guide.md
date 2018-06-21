@@ -169,7 +169,7 @@ Before running the next program, install Xcode and SExtractor. We need to instal
 ### Run SExtractor to detect sources in the image
 
 ```linux
-uat_astro_mosaic.py --s --filestring "hdztr"
+uat_astr_mosaic.py --s --filestring "hdztr"
 ```
 
 (If running locally, use xterm window.) This program outlines every object in the images by using the WCS information along with the Sextractor program. It runs on fits files that have an exposure of more than 30 seconds.
