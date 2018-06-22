@@ -280,11 +280,11 @@ Only includes R-band because this filter will detect many sources of noise (e.g.
 ```
 Or, to create a mask for one image only:
 ```
- %run ~/github/HalphaImaging/uat_mask.py --image pointing4-88353-R.fits
+ %run ~/github/HalphaImaging/uat_mask.py --image pointing-4-88353-R.fits
 ```
 uat_mask_all.py grabs all R-band cutouts for each pointing and loops through.
 
-Make sure that the galaxy itself is not masked out. You can move the cursor over the masked image to identify a object that you want to remove from the mask.
+Make sure that the galaxy itself is not masked out. You can move the cursor over the masked image to identify an object that you want to remove from the mask.
 
 Output: pointing-1-NSAID-mask.fits 
 
