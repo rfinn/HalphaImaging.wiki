@@ -4,7 +4,15 @@ This repository houses the code that we use to reduce H-alpha imaging data that 
 
 This page give the programs in the order they are used, with a VERY brief description on how to use them.  See the [Data Reduction Guide](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide) for details on how to use these programs.
 
-## Creating Image Mosaics
+## Requirements
+* python 2.7
+* astropy
+* ccdproc
+* sextractor
+* scamp
+* swarp
+
+## Reducing CCD Data
 0. **uat_myjunk.py** <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
 ```
 usage: uat_mvjunk.py [-h] [--filename FILENAME]
@@ -41,7 +49,7 @@ optional arguments:
                         biassec in iraf notation. default is [4100:4150,
                         1:4150], which applies to HDI camera
 ```
-2. **uat_zapcosmicrays.py** <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
+2. **uat_zapcosmicrays.py** <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.  This will take a few minutes, so you have time to get a cup of coffee.
 
 ```
 usage: uat_zapcosmicrays.py [-h] [--filestring FILESTRING] [--gain GAIN]
@@ -135,11 +143,77 @@ optional arguments:
                         pixel scale in y (default = 0.00011808)
 ```
 
-8. **uat_astr_mosaic.py** <p>
-This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
-  * --s runs SExtractor which detects sources on the image
-  * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
-  * --w--l runs Swarp which stacks the flattened images with WCS solutions.  The mosaics are then used to make cutouts and run profiles on individual galaxies.
+## Make Image Mosaics
+
+**uat_astr_mosaic.py** creates the image mosaics.
+This program is run in three steps:  
+* run sextractor to create object lists
+* run scamp to solve WCS
+* run swarp to make the mosaics
+
+```
+usage: uat_astr_mosaic.py [-h] [--filestring FILESTRING] [--s] [--scamp]
+                          [--swarp] [--l L] [--d D] [--refimage REFIMAGE]
+                          [--m]
+
+Run sextractor, scamp, and swarp to determine WCS solution and make mosaics
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        string to use to get input files (default = "h", which
+                        grabs all of the files "h*o00.fits")
+  --s                   Run sextractor to create object catalogs
+  --scamp               Run scamp
+  --swarp               Run swarp to create mosaics
+  --l L                 List of images to input to swarp
+  --d D                 Locates path of default config files. Default is
+                        ~/github/HalphaImaging/astromatic
+  --refimage REFIMAGE   use a reference image to set center and size of output
+                        mosaic
+  --m                   set if running for mosaic data
+
+```
+
+1. Run sextractor on images to create object lists.
+
+```
+python ~/github/HalphaImaging/uat_astr_mosaic.py --s --filestring 'h'
+```
+
+2. Run scamp to solve the WCS.  Scamp compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.  The program as configured uses SDSS-DR7 as the reference catalog.  
+
+```
+python ~/github/HalphaImaging/uat_astr_mosaic.py --scamp --filestring 'h'
+
+```
+
+3. Group objects by pointing and filter.  We will use these to feed into swarp.
+
+```
+uat_HDIsortobjects.py --filestring h
+```
+
+4. Run swarp on one object, one filter at a time.
+
+Here is the recommended sequence.  First, create the R-band mosaic:
+```
+python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_R
+```
+This creates MKW8_R.coadd.fits and MKW8_R.coadd.weight.fits.
+
+Now combine the H-alpha images, using the R-band coadd image as a reference so that the R and and H-alpha images are perfectly aligned.
+```
+python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_ha16 --refimage MKW8_R.coadd.fits
+```
+
+Finally, remake the R-band image, using the R-band coadd as the reference image (I know, this should be necessary, but it is).
+```
+python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_R --refimage MKW8_R.coadd.fits
+```
+
+Open your R and Halpha images in ds9, blink, and enjoy the fruits of your labor.
+
 ## Creating Cutouts
 
 1. uat_convolve_images.py - under development
