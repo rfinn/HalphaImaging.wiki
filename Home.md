@@ -214,6 +214,40 @@ python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_R --refimage M
 
 Open your R and Halpha images in ds9, blink, and enjoy the fruits of your labor.
 
+## Determine Filter Ratio and Subtract Mosaics
+
+1. **uat_sextractor_2image.py**
+
+```
+usage: uat_sextractor_2image.py [-h] [--d D] [--image1 IMAGE1]
+                                [--image2 IMAGE2] [--plot]
+                                [--imagedir IMAGEDIR]
+
+Run sextractor in two-image mode. To run from within ipython: %run
+~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-
+1_R.coadd.fits --image2 pointing-1_ha4.coadd.fits --plot --imagedir './'
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --d D                Locates path of default config files
+  --image1 IMAGE1      image used to define apertures (R-band)
+  --image2 IMAGE2      image used to for measuring phot based on image1
+                       (typically this is the Halpha image)
+  --plot               make diagnostic plots
+  --imagedir IMAGEDIR  directory for saving plots
+```
+
+Example:
+```
+ python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 MKW8_R.coadd.fits --image2 MKW8_R.coadd.fits
+```
+Make a subdirectory called plots.  Then run:
+```
+python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 MKW8_R.coadd.fits --image2 MKW8_ha16.coadd.fits --plot --imagedir 'plots/'
+```
+
+2. 
+
 ## Creating Cutouts
 
 1. uat_convolve_images.py - under development
