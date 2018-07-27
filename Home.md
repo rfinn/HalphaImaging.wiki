@@ -22,7 +22,7 @@ optional arguments:<br>
                        Default filename is junkfiles.
 ```
 
-1. Trim overscan
+1. uat_overscantrim.py <br> Subtract overscan region and trim images.
 
 ```
 usage: uat_HDIoverscantrim.py [-h] [--filestring FILESTRING]
