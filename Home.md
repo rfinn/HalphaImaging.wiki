@@ -97,7 +97,7 @@ This code divides the image by the normalized sky flat that was taken in the sam
 6. uat_mvshortexptime.py <p> 
 This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 ```
-uat_mvshortexptime --filestring d
+uat_mvshortexptime.py --filestring d
 ```
 ```
 usage: uat_mvshortexptime.py [-h] [--filestring FILESTRING]
