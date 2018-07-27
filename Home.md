@@ -43,7 +43,7 @@ optional arguments:
                         biassec in iraf notation. default is [4100:4150,
                         1:4150], which applies to HDI camera
 ```
-2. uat_zapcosmicradys.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
+2. uat_zapcosmicrays.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
 
 ```
 usage: uat_zapcosmicrays.py [-h] [--filestring FILESTRING] [--gain GAIN]
@@ -63,11 +63,11 @@ optional arguments:
 ```
 
 1. uat_HDIgroupflatfiles.py <p>
-This program combined and normalized flats of the same filter.  Object frames are also grouped by filter.  If you only run zapcosmicrays on the object images, then run with the following command:
+This program combined and normalized flats of the same filter.  If you only run zapcosmicrays on the object images, then run with the following command:
 ```
-python ~/github/HalphaImaging/uat_HDIgroupflatfiles.py --filestring *tr
+python ~/github/HalphaImaging/uat_HDIgroupflatfiles.py --filestring tr
 ```
-
+Otherwise, the defaults should be fine.
 ```
 usage: uat_HDIgroupflatfiles.py [-h] [--filestring FILESTRING]
 
