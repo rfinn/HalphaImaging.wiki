@@ -7,6 +7,8 @@ This page give the programs in the order they are used, with a VERY brief descri
 ## Creating Image Mosaics
 0. Move junk files (focus, test, bad images, etc) to a subdirectory called junk.
 
+1. Trim overscan
+
 1. uat_HDIgroupflatfiles.py <p>
 This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
 
@@ -32,14 +34,12 @@ This program uses Scamp to compute the astrometric solution and then have Swarp 
 
 ## Creating Cutouts
 
-8. uat_convolve_images.py - under development
+1. uat_convolve_images.py - under development
 
-9.  **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
-
+2.  **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
 >     usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
 >                            [--filter FILTER] [--nhalpha NHALPHA]
 >                            [--scale SCALE] [--cluster CLUSTER] [--plot]
-
 >     Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
 >     optional arguments:
 >       -h, --help         show this help message and exit
@@ -55,13 +55,9 @@ This program uses Scamp to compute the astrometric solution and then have Swarp 
 >       --plot             plot cutouts and position wrt mosaic. Default value is
 >                          False.
 
-
-9. uat_mask.py
-
+3. uat_mask.py
 >     usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD] [--snr SNR]
-
 >     Create a mask for extraneous objects in field
-
 >     optional arguments:
 >       -h, --help            show this help message and exit
 >       --image IMAGE         image to mask
@@ -69,22 +65,15 @@ This program uses Scamp to compute the astrometric solution and then have Swarp 
 >       --threshold THRESHOLD
 >                             sextractor DEBLEND_MINCONT: 0=lots of deblending;
 >                             1=none (default = .005)
-
 >       --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
 >                             1=none (default = .005)
-
-
-
-10.  uat_subtract_continuum.py
-
+4.  uat_subtract_continuum.py
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
-
 >     This program subtracts scaled R-band image from Halpha.
 >  
 >     To subtract mosaics:
 >     ~/github/HalphaImaging/uat_subtract_continuum.py --r A1367-h02_R.coadd.fits --ha A1367-h02_ha12.coadd.fits --scale 0.0445 --mosaic 
-
 >     To subtract cutouts:
 >     ~/github/HalphaImaging/uat_subtract_continuum.py --cluster A1367 --scale 0.044 --id 113364
 
@@ -105,12 +94,6 @@ This program uses Scamp to compute the astrometric solution and then have Swarp 
 >       --mosaic           set this if subtracting mosaic images rather than
 >                          cutouts. It will make the figure bigger so you can see
 >                          the mosaics better.
-
-
-
-
-
-
 
 ## Work in progress
 * uat_measure_ellip_phot.py
