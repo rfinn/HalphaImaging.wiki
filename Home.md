@@ -5,7 +5,21 @@ This repository houses the code that we use to reduce H-alpha imaging data that 
 This page give the programs in the order they are used, with a VERY brief description on how to use them.  See the [Data Reduction Guide](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide) for details on how to use these programs.
 
 ## Creating Image Mosaics
-0. Move junk files (focus, test, bad images, etc) to a subdirectory called junk.
+0. uat_myjunk.py <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.
+>usage: uat_mvjunk.py [-h] [--filename FILENAME]
+>
+>Reads in images numbers and moves images to a subdirectory called junk. File
+>should contain 4 digit numbers that uniquely identify the image. Ranges can be
+>specified on one line using a dash. <br>
+>For example: <br>
+>0001 <br>
+>0034-0042<br>
+>
+>optional arguments:
+>  -h, --help           show this help message and exit
+>  --filename FILENAME  file containing list of image numbers to move to junk.
+>                       Default filename is junkfiles.
+
 
 1. Trim overscan
 
