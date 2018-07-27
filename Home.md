@@ -126,8 +126,26 @@ optional arguments:
 4. uat_mvshortexptime.py <p> 
 This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 
+
 5. uat_HDIfixheader.py<p>
 This program changes the headers of each .fits file so we can use the new files as inputs for programs like Scamp & Swarp that required different header fields. These new headers include basic WCS information. We also translate non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
+
+```
+usage: uat_HDIfixheader.py [-h] [--filestring FILESTRING]
+                           [--pixscalex PIXELSCALEX] [--pixscaley PIXELSCALEY]
+
+Edit image headers to include basic WCS information to the HDI image headers
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        match string for input files (default = cftr, which
+                        operates on all cftr*.fits files)
+  --pixscalex PIXELSCALEX
+                        pixel scale in x (default = 0.00011808)
+  --pixscaley PIXELSCALEY
+                        pixel scale in y (default = 0.00011808)
+```
 
 6. uat_zapcosmicrays.py <p>
 This program removes any cosmic rays in images. 
