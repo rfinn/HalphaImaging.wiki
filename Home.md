@@ -1,24 +1,23 @@
 ## Welcome to the Halpha Imaging wiki!
 
-This repository houses the code that we use to reduce Halpha imaging data that was taken with the Mosaic and HDI cameras at the KPNO 0.9-m telescope.
+This repository houses the code that we use to reduce H-alpha imaging data that was taken with the Mosaic and HDI cameras at the KPNO 0.9-m telescope.
 
-See the Data Reduction Guide for details on how to use these programs.
+This page give the programs in the order they are used, with a VERY brief description on how to use them.  See the [Data Reduction Guide](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide) for details on how to use these programs.
 
 ## Creating Image Mosaics
-
-* Program 1: uat_HDIgroupflatfiles.py
-  * This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
-* Program 2: uat_HDIflattenwithdome.py
-  * This program uses the combined and normalized dome flats for each filter from Program 2 in order to correct for the multiplicative effect of pixel-to-pixel variations. np.where is used to locate where the flats match with a designated filter so the files are organized by the filter. This code divides the image by the normalized flat to create a flattened image. The dome flats did not work well, and therefore we relied on sky flats instead.
-* Program 3: uat_HDIflattenwithsky.py
- * This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
-* Program 4: uat_mvshortexptime.py
-  * This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
-* Program 5: uat_HDIfixheader.py
+1. uat_HDIgroupflatfiles.py <p>
+This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
+2. uat_HDIflattenwithdome.py
+<p>This program uses the combined and normalized dome flats for each filter from Program 2 in order to correct for the multiplicative effect of pixel-to-pixel variations. np.where is used to locate where the flats match with a designated filter so the files are organized by the filter. This code divides the image by the normalized flat to create a flattened image. The dome flats did not work well, and therefore we relied on sky flats instead.
+2. uat_HDIflattenwithsky.py
+<p> This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
+4. uat_mvshortexptime.py
+<p> This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
+5. uat_HDIfixheader.py
   *  This program changes the headers of each .fits file so we can use the new files as inputs for programs like Scamp & Swarp that required different header fields. These new headers include basic WCS information. We also translate non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
-* Program 6: uat_zapcosmicrays.py
+6. uat_zapcosmicrays.py
   * This program removes any cosmic rays in images. 
-* Program 7: uat_astr_mosaic.py
+7. uat_astr_mosaic.py
   * This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
   * --s runs SExtractor which detects sources on the image
   * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
@@ -26,9 +25,9 @@ See the Data Reduction Guide for details on how to use these programs.
 
 ## Creating Cutouts
 
-* uat_convolve_images.py - under development
+8. uat_convolve_images.py - under development
 
-* **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
+9.  **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
 
 >     usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
 >                            [--filter FILTER] [--nhalpha NHALPHA]
@@ -36,7 +35,6 @@ See the Data Reduction Guide for details on how to use these programs.
 
 >     Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
 >     optional arguments:
-
 >       -h, --help         show this help message and exit
 >       --image IMAGE      mosaic/HDI image to make cutouts from
 >       --catalog CATALOG  full path to the NSA catalog
@@ -51,7 +49,7 @@ See the Data Reduction Guide for details on how to use these programs.
 >                          False.
 
 
-* uat_mask.py
+10. uat_mask.py
 
 >     usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD] [--snr SNR]
 
@@ -68,9 +66,9 @@ See the Data Reduction Guide for details on how to use these programs.
 >       --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
 >                             1=none (default = .005)
 
-* uat_mask_all.py
 
-* uat_subtract_continuum.py
+
+11.  uat_subtract_continuum.py
 
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
