@@ -6,23 +6,43 @@ This page give the programs in the order they are used, with a VERY brief descri
 
 ## Creating Image Mosaics
 0. uat_myjunk.py <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
->usage: uat_mvjunk.py [-h] [--filename FILENAME]
->
->Reads in images numbers and moves images to a subdirectory called junk. File
->should contain 4 digit numbers that uniquely identify the image. Ranges can be
->specified on one line using a dash. <br>
->For example: <br>
->0001 <br>
->0034-0042<br>
->
->optional arguments:<br>
->  -h, --help           show this help message and exit <br>
->  --filename FILENAME  file containing list of image numbers to move to junk.<br>
->                       Default filename is junkfiles.<br>
+```
+usage: uat_mvjunk.py [-h] [--filename FILENAME]
 
+Reads in images numbers and moves images to a subdirectory called junk. File
+should contain 4 digit numbers that uniquely identify the image. Ranges can be
+specified on one line using a dash. 
+For example: 
+0001 
+0034-0042
+
+optional arguments:<br>
+  -h, --help           show this help message and exit 
+  --filename FILENAME  file containing list of image numbers to move to junk.
+                       Default filename is junkfiles.
+```
 
 1. Trim overscan
 
+```
+usage: uat_HDIoverscantrim.py [-h] [--filestring FILESTRING]
+                              [--irafbiassec IRAFBIASSEC]
+                              [--iraftrimsec IRAFTRIMSEC]
+
+Subtract overscan bias and trim images.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        string to use to get input files (default = "c", which
+                        grabs all of the files "c*o00.fits")
+  --irafbiassec IRAFBIASSEC
+                        biassec in iraf notation. default is [4100:4150,
+                        1:4150], which applies to HDI camera
+  --iraftrimsec IRAFTRIMSEC
+                        biassec in iraf notation. default is [4100:4150,
+                        1:4150], which applies to HDI camera
+```
 1. uat_HDIgroupflatfiles.py <p>
 This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
 
