@@ -22,7 +22,7 @@ optional arguments:<br>
                        Default filename is junkfiles.
 ```
 
-1. uat_overscantrim.py <br> Subtract overscan region and trim images.
+1. uat_overscantrim.py <p> Subtract overscan region and trim images.
 
 ```
 usage: uat_HDIoverscantrim.py [-h] [--filestring FILESTRING]
@@ -45,9 +45,32 @@ optional arguments:
 ```
 1. uat_HDIgroupflatfiles.py <p>
 This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
+```
+usage: uat_HDIgroupflatfiles.py [-h] [--filestring FILESTRING]
+
+Groups images by filter and creates flatfield images
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        match string for input files (default = ztr, which
+                        gets ztr*.fits)
+
+```
 
 2. uat_HDIflattenwithdome.py <p> 
-This program uses the combined and normalized dome flats for each filter from Program 2 in order to correct for the multiplicative effect of pixel-to-pixel variations. np.where is used to locate where the flats match with a designated filter so the files are organized by the filter. This code divides the image by the normalized flat to create a flattened image. The dome flats did not work well, and therefore we relied on sky flats instead.
+This code divides the image by the normalized flat to create a flattened image. 
+
+```
+Flatten images with dome flat taken in corresponding filter
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        match string for input files (default = ztr, which
+                        gets ztr*.fits)
+
+```
 
 3. uat_HDIflattenwithsky.py <p>
 This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
