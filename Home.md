@@ -98,9 +98,27 @@ optional arguments:
 ```
 
 3. uat_HDIflattenwithsky.py <p>
-This code divides the image by the normalized sky flat that was taken in the same filter. 
+This code divides the image by the normalized sky flat that was taken in the same filter.  If you have flattened with the dome flats, use the following command:
+
+```
+uat_mvshortexptime --filestring d
 ```
 
+```
+usage: uat_mvshortexptime.py [-h] [--filestring FILESTRING]
+                             [--minexptime MINEXPTIME] [--subdir SUBDIR]
+
+Move images with short exposure times to a subdirectory
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        match string for input files (default = ftr, which
+                        looks for ftr*.fits files)
+  --minexptime MINEXPTIME
+                        min exposure time of science frames (default = 61 sec)
+  --subdir SUBDIR       subdirectory for short exptime images (default =
+                        short_exptime)
 ```
 
 
