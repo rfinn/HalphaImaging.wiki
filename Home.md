@@ -82,7 +82,7 @@ optional arguments:
 ```
 
 2. uat_HDIflattenwithdome.py <p> 
-This code divides the image by the normalized flat to create a flattened image. 
+This code divides the image by the normalized flat to create a flattened image. Prepends a 'd' to the input image name.
 
 ```
 usage: uat_HDIflattenwithdome.py [-h] [--filestring FILESTRING]
