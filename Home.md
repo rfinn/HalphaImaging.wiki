@@ -5,7 +5,7 @@ This repository houses the code that we use to reduce H-alpha imaging data that 
 This page give the programs in the order they are used, with a VERY brief description on how to use them.  See the [Data Reduction Guide](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide) for details on how to use these programs.
 
 ## Creating Image Mosaics
-0. uat_myjunk.py <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
+0. **uat_myjunk.py** <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
 ```
 usage: uat_mvjunk.py [-h] [--filename FILENAME]
 
@@ -21,7 +21,7 @@ optional arguments:<br>
   --filename FILENAME  file containing list of image numbers to move to junk.
                        Default filename is junkfiles.
 ```
-1. uat_overscantrim.py <p> Subtract overscan region and trim images.
+1. **uat_overscantrim.py** <p> Subtract overscan region and trim images.
 ```
 usage: uat_HDIoverscantrim.py [-h] [--filestring FILESTRING]
                               [--irafbiassec IRAFBIASSEC]
@@ -41,7 +41,7 @@ optional arguments:
                         biassec in iraf notation. default is [4100:4150,
                         1:4150], which applies to HDI camera
 ```
-2. uat_zapcosmicrays.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
+2. **uat_zapcosmicrays.py** <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
 
 ```
 usage: uat_zapcosmicrays.py [-h] [--filestring FILESTRING] [--gain GAIN]
@@ -59,7 +59,7 @@ optional arguments:
   --rdnoise RDNOISE     gain in e-/ADU. default is 1.3, which applies to HDI
                         camera
 ```
-3. uat_HDIgroupflatfiles.py <p>
+3. **uat_HDIgroupflatfiles.py** <p>
 This program combined and normalized flats of the same filter.  If you only run zapcosmicrays on the object images, then run with the following command:
 ```
 python ~/github/HalphaImaging/uat_HDIgroupflatfiles.py --filestring tr
@@ -77,7 +77,7 @@ optional arguments:
                         gets ztr*.fits)
 
 ```
-4. uat_HDIflattenwithdome.py <p> 
+4. **uat_HDIflattenwithdome.py** <p> 
 This code divides the image by the normalized flat to create a flattened image. Prepends a 'd' to the input image name.
 
 ```
@@ -92,9 +92,9 @@ optional arguments:
                         gets ztr*.fits)
 
 ```
-5. uat_HDIflattenwithsky.py <p>
+5. **uat_HDIflattenwithsky.py** <p>
 This code divides the image by the normalized sky flat that was taken in the same filter.  If you have flattened with the dome flats, use the following command:
-6. uat_mvshortexptime.py <p> 
+6. **uat_mvshortexptime.py** <p> 
 This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 ```
 uat_mvshortexptime.py --filestring d
@@ -115,7 +115,7 @@ optional arguments:
   --subdir SUBDIR       subdirectory for short exptime images (default =
                         short_exptime)
 ```
-7. uat_HDIfixheader.py<p>
+7. **uat_HDIfixheader.py**<p>
 This program changes the headers of each .fits file so we can use the new files as inputs for programs like Scamp & Swarp that required different header fields. These new headers include basic WCS information. We also translate non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).  Default pixel scale is set for HDI.
 
 ```
@@ -135,7 +135,7 @@ optional arguments:
                         pixel scale in y (default = 0.00011808)
 ```
 
-8. uat_astr_mosaic.py <p>
+8. **uat_astr_mosaic.py** <p>
 This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
   * --s runs SExtractor which detects sources on the image
   * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
