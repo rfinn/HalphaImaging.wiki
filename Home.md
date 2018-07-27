@@ -16,9 +16,9 @@ This page give the programs in the order they are used, with a VERY brief descri
 >0034-0042<br>
 >
 >optional arguments:
->  -h, --help           show this help message and exit
->  --filename FILENAME  file containing list of image numbers to move to junk.
->                       Default filename is junkfiles.
+>  -h, --help           show this help message and exit <br>
+>  --filename FILENAME  file containing list of image numbers to move to junk.<br>
+>                       Default filename is junkfiles.<br>
 
 
 1. Trim overscan
