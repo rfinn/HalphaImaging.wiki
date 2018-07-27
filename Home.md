@@ -43,6 +43,25 @@ optional arguments:
                         biassec in iraf notation. default is [4100:4150,
                         1:4150], which applies to HDI camera
 ```
+2. uat_zapcosmicradys.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (and not on the bias and flat images).
+
+```
+usage: uat_zapcosmicrays.py [-h] [--filestring FILESTRING] [--gain GAIN]
+                            [--rdnoise RDNOISE]
+
+Remove cosmic rays using LAcosmic
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        match string for input files (default = tr*o00, which
+                        gets tr*o00*.fits)
+  --gain GAIN           gain in e-/ADU. default is 1.3, which applies to HDI
+                        camera
+  --rdnoise RDNOISE     gain in e-/ADU. default is 1.3, which applies to HDI
+                        camera
+```
+
 1. uat_HDIgroupflatfiles.py <p>
 This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
 ```
@@ -62,6 +81,8 @@ optional arguments:
 This code divides the image by the normalized flat to create a flattened image. 
 
 ```
+usage: uat_HDIflattenwithdome.py [-h] [--filestring FILESTRING]
+
 Flatten images with dome flat taken in corresponding filter
 
 optional arguments:
@@ -73,7 +94,13 @@ optional arguments:
 ```
 
 3. uat_HDIflattenwithsky.py <p>
-This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
+This code divides the image by the normalized sky flat that was taken in the same filter. 
+```
+
+```
+
+
+
 4. uat_mvshortexptime.py <p> 
 This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
 
