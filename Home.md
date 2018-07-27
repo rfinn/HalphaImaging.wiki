@@ -135,7 +135,7 @@ optional arguments:
                         pixel scale in y (default = 0.00011808)
 ```
 
-7. uat_astr_mosaic.py <p>
+8. uat_astr_mosaic.py <p>
 This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
   * --s runs SExtractor which detects sources on the image
   * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
