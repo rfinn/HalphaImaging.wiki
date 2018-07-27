@@ -55,37 +55,13 @@ NOTE: Use hedit in pyraf OR edhead (from gethead package - does not use iraf) if
 
 ### Trim exposures
 
-The first step of the reduction process is to trim the overscan region of the CCD. 
+The first step of the reduction process is to trim the overscan region of the CCD.  In the 
 
-Start pyraf → If need be, activate astroconda by doing the following (may need to type ur_setup before this also): 
-
-```linux
-conda create -n iraf27 python=2.7 stsci pyraf iraf
-source activate iraf27 
-pyraf 
 ```
-
-(To deactivate iraf27 environment: type source deactivate)
-
-
-```linux
-imred
-ccdred
-epar ccdproc
+usage: uat_HDIoverscantrim.py [-h] [--filestring FILESTRING]
+                              [--irafbiassec IRAFBIASSEC]
+                              [--iraftrimsec IRAFTRIMSEC]
 ```
-
-Enter the following parameters:
-* Images: c*.fits[1]
-* %c%tr%*.fits 
-* ccdtype: leave blank 
-* biasec: [4100:4150,1:4150] 
-* trimsec: [1:4095,1:4109] 
-* Set everything to be no except 'trim' and 'overscan' 
-* Press 'Execute' 
-
-![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/epar_ccdproc.png)
-
-To exit pyraf and return to terminal, type .exit
 
 NOTE: The following programs will require ipython. To exit this feature at any time, hold ctrl d
 
@@ -95,11 +71,11 @@ To run a code through ipython example:
 ```
 --help allows you to see the possible argument parameters for running or changing the output of the code.
 
-*NOTE: Periodically, you have have to enable Ureka by typing ur_setup and if there are module errors, you may have to disable Ureka by typing ur_forget (this happens quite often); the programs below should specify which use and which do not use Ureka. *
+
 
 ### Remove Cosmic Rays
 
-Before running, be sure to type ur_forget, as this program does not support iraf. Make note as well that, depending on where you saved the python codes, you specify the path in the command line before typing the program name (this instruction applies to all programs below).
+BMake note as well that, depending on where you saved the python codes, you specify the path in the command line before typing the program name (this instruction applies to all programs below).
 
 ```
 uat_zapcosmicrays.py
