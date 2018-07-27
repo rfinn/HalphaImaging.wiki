@@ -237,16 +237,48 @@ optional arguments:
   --imagedir IMAGEDIR  directory for saving plots
 ```
 
-Example:
-```
- python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 MKW8_R.coadd.fits --image2 MKW8_R.coadd.fits
-```
 Make a subdirectory called plots.  Then run:
 ```
 python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 MKW8_R.coadd.fits --image2 MKW8_ha16.coadd.fits --plot --imagedir 'plots/'
 ```
 
-2. 
+2. **uat_subtract_continuum.py**  Subtract the image mosaics, mostly just for fun, but also to look for H-alpha dots.
+```
+usage: uat_subtract_continuum.py [-h] [--pointing POINTING] [--id ID] [--r R]
+                                 [--ha HA] [--scale SCALE] [--mosaic]
+
+This program subtracts scaled R-band image from Halpha.
+ 
+To subtract mosaics:
+~/github/HalphaImaging/uat_subtract_continuum.py --r A1367-h02_R.coadd.fits --ha A1367-h02_ha12.coadd.fits --scale 0.0445 --mosaic 
+
+To subtract cutouts:
+~/github/HalphaImaging/uat_subtract_continuum.py --cluster A1367 --scale 0.044 --id 113364
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --pointing POINTING  Cluster prefix of image for continuum subtraction. Use
+                       this if you are subtracting continuum from a cutout
+                       rather than a mosaic.
+  --id ID              NSAID of image for continuum subtraction. Use this if
+                       you are subtracting continuum from a cutout rather than
+                       a mosaic.
+  --r R                R-band image. Use this if you are subtracting mosaic
+                       images rather than cutouts.
+  --ha HA              Halpha image. Use this if you are subtracting mosaic
+                       images rather than cutouts.
+  --scale SCALE        factor to scale R-band image by before subtracting from
+                       Halpha image
+  --mosaic             set this if subtracting mosaic images rather than
+                       cutouts. It will make the figure bigger so you can see
+                       the mosaics better.
+```
+
+As an example:
+
+```
+python ~/github/HalphaImaging/uat_subtract_continuum.py --r MKW8_R.coadd.fits --ha MKW8_ha16.coadd.fits --scale 0.0422 --mosaic
+```
 
 ## Creating Cutouts
 
