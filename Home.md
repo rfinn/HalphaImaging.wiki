@@ -43,7 +43,7 @@ optional arguments:
                         biassec in iraf notation. default is [4100:4150,
                         1:4150], which applies to HDI camera
 ```
-2. uat_zapcosmicradys.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (and not on the bias and flat images).
+2. uat_zapcosmicradys.py <p> Removes cosmic rays from files that match the input string.  This takes 20-25 sec per image, so I suggest running on the object images only (tr*o00.fits) and not on the bias and flat images.
 
 ```
 usage: uat_zapcosmicrays.py [-h] [--filestring FILESTRING] [--gain GAIN]
