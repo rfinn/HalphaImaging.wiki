@@ -15,7 +15,7 @@ This page give the programs in the order they are used, with a VERY brief descri
 >0001 <br>
 >0034-0042<br>
 >
->optional arguments:
+>optional arguments:<br>
 >  -h, --help           show this help message and exit <br>
 >  --filename FILENAME  file containing list of image numbers to move to junk.<br>
 >                       Default filename is junkfiles.<br>
