@@ -5,20 +5,27 @@ This repository houses the code that we use to reduce H-alpha imaging data that 
 This page give the programs in the order they are used, with a VERY brief description on how to use them.  See the [Data Reduction Guide](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide) for details on how to use these programs.
 
 ## Creating Image Mosaics
+0. Move junk files (focus, test, bad images, etc) to a subdirectory called junk.
+
 1. uat_HDIgroupflatfiles.py <p>
 This program combined and normalized flats of the same filter so that noise could be subtracted out from our data. We also subtracted the overscan regions.
-2. uat_HDIflattenwithdome.py
-<p>This program uses the combined and normalized dome flats for each filter from Program 2 in order to correct for the multiplicative effect of pixel-to-pixel variations. np.where is used to locate where the flats match with a designated filter so the files are organized by the filter. This code divides the image by the normalized flat to create a flattened image. The dome flats did not work well, and therefore we relied on sky flats instead.
-2. uat_HDIflattenwithsky.py
-<p> This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
-4. uat_mvshortexptime.py
-<p> This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
-5. uat_HDIfixheader.py
-  *  This program changes the headers of each .fits file so we can use the new files as inputs for programs like Scamp & Swarp that required different header fields. These new headers include basic WCS information. We also translate non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
-6. uat_zapcosmicrays.py
-  * This program removes any cosmic rays in images. 
-7. uat_astr_mosaic.py
-  * This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
+
+2. uat_HDIflattenwithdome.py <p> 
+This program uses the combined and normalized dome flats for each filter from Program 2 in order to correct for the multiplicative effect of pixel-to-pixel variations. np.where is used to locate where the flats match with a designated filter so the files are organized by the filter. This code divides the image by the normalized flat to create a flattened image. The dome flats did not work well, and therefore we relied on sky flats instead.
+
+3. uat_HDIflattenwithsky.py <p>
+This program uses the combined and normalized sky flats for each filter from Program 1 to correct for the multiplicative effect of pixel-to-pixel variations. Just as with Program 2, this code also divides the image by the normalized flat. As stated above, our sky flattened images were better than the images that were flattened using the dome flats as such in Program 2. 
+4. uat_mvshortexptime.py <p> 
+This program moves test images to a subdirectory titled short_exptime. Images with an exposure time under 61 seconds were added to that subdirectory.
+
+5. uat_HDIfixheader.py<p>
+This program changes the headers of each .fits file so we can use the new files as inputs for programs like Scamp & Swarp that required different header fields. These new headers include basic WCS information. We also translate non-standard header keywords into more standard names (EX: CMMTOBS --> FILTER).
+
+6. uat_zapcosmicrays.py <p>
+This program removes any cosmic rays in images. 
+
+7. uat_astr_mosaic.py <p>
+This program uses Scamp to compute the astrometric solution and then have Swarp create image mosaics. Before running this program, be sure to run uat_HDIfixheader.py first because the header needs to convert some header keywords to standard values and a rough WCS solution.
   * --s runs SExtractor which detects sources on the image
   * --c runs Scamp which compares the positions of detected sources and compares them to a reference catalogue.  By comparing to the reference catalogs, Scamp is able to identify coordinates for each object in the image and determine the astrometric solution.
   * --w--l runs Swarp which stacks the flattened images with WCS solutions.  The mosaics are then used to make cutouts and run profiles on individual galaxies.
@@ -49,7 +56,7 @@ This program combined and normalized flats of the same filter so that noise coul
 >                          False.
 
 
-10. uat_mask.py
+9. uat_mask.py
 
 >     usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD] [--snr SNR]
 
@@ -68,7 +75,7 @@ This program combined and normalized flats of the same filter so that noise coul
 
 
 
-11.  uat_subtract_continuum.py
+10.  uat_subtract_continuum.py
 
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
