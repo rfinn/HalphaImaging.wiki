@@ -303,7 +303,7 @@ This code will take the measured fluxes from each ellipse from the previous code
 ```
 Output ex.: pointing-1-118647-radial-profile.png
 
-
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-26%20at%204.49.58%20PM.png)
 
 
 
