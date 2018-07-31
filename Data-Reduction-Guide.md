@@ -289,16 +289,16 @@ We want to place down ellipses over R and Ha cutouts as to measure the surface b
 ```
 Output: _phot.dat
 
-![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.26%20PM.png)
-
-![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.02%20PM.png)
-
 Note that the final ellipse's Semi-Major Axis might be considerably larger than that of the centered galaxy, such as above. As a consequence there will be many more data points on the above plot than those representing only the centered galaxy. This problem arises because SExtractor miscalculates the size of R90, which is the "radius" supposed to encapsulate 90% of the galaxy's total flux. To manually insert a value for the maximum ellipse's SMA, use --rmax _value_, the value being a multiple of SExtractor's R90. The default value is 6 x R90, so if the aperture is particularly large try value < 6. For consistency, customize rmax for r-band and CS images to yield apertures with similar dimensions!
 
 ![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/pointing_1_118647_ha4.png)
 ![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/pointing_1_118647_ha4_plot.png)
 
 Alternatively, because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is the galaxy-space division, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked. This technique is helpful for estimating, but for a more thorough plot the above is best.
+
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.26%20PM.png)
+
+![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.02%20PM.png)
 
 ### Plot radial profiles and fit sizes
 
