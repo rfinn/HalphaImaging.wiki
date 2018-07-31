@@ -293,7 +293,9 @@ Output: _phot.dat
 
 ![](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/Screen%20Shot%202018-06-14%20at%202.16.02%20PM.png)
 
-Note that the final ellipse's Semi-Major Axis might be considerably larger than that of the centered galaxy, such as above. As a consequence there will be many more data points on the above plot than those representing only the centered galaxy. However, because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is where the galaxy-space division is, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked.
+Note that the final ellipse's Semi-Major Axis might be considerably larger than that of the centered galaxy, such as above. As a consequence there will be many more data points on the above plot than those representing only the centered galaxy. This problem arises because SExtractor miscalculates the size of R90, which is the "radius" supposed to encapsulate 90% of the galaxy's total flux. To manually insert a value for the maximum ellipse's SMA, use --rmax _value_. The program, when run, will output "max radius for measuring photometry" even when not using rmax, so you can use this feature to approximate what value will be effective.
+
+Alternatively, because the program creates ellipses of increasing size and plots the enclosed flux as a function of the size (i.e. SMA), there will be a region of the plot where the points begin to form a plateau - around this spot is the galaxy-space division, and any positive slope in this plateau as the ellipse increases is due to encircled stars that were not well-masked.
 
 ### Plot radial profiles and fit sizes
 
