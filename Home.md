@@ -148,7 +148,7 @@ optional arguments:
 **uat_astr_mosaic.py** creates the image mosaics.
 This program is run in three steps:  
 * run sextractor to create object lists
-* run scamp to solve WCS
+* run scamp to solve WCS and photometric zeropoints
 * run swarp to make the mosaics
 
 ```
