@@ -68,7 +68,7 @@ optional arguments:
                         camera
 ```
 3. **uat_HDIgroupflatfiles.py** <p>
-This program combined and normalized flats of the same filter.  If you only run zapcosmicrays on the object images, then run with the following command:
+This program combines and normalizes flats of the same filter.  If you only run zapcosmicrays on the object images, then run with the following command:
 ```
 python ~/github/HalphaImaging/uat_HDIgroupflatfiles.py --filestring tr
 ```
