@@ -187,6 +187,7 @@ python ~/github/HalphaImaging/uat_astr_mosaic.py --s --filestring 'h'
 python ~/github/HalphaImaging/uat_astr_mosaic.py --scamp --filestring 'h'
 
 ```
+Lots of good information is contained in scamp.xml.  Open this with safari on the mac, or with another web browser on linux.  It didn't seem to open correctly on my mac with chrome, for what it's worth.
 
 3. Group objects by pointing and filter.  We will use these to feed into swarp.
 
