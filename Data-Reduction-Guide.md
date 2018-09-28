@@ -24,8 +24,6 @@
 ### Authors
 Written by
 * Natasha Collova
-
-Edited by
 * Rose Finn
 * Kim Conger
 * Tyler King
