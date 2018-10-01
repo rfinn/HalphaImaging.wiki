@@ -286,36 +286,63 @@ python ~/github/HalphaImaging/uat_subtract_continuum.py --r MKW8_R.coadd.fits --
 1. uat_convolve_images.py - under development
 
 2.  **uat_make_cutouts.py** - creates postage-stamp cutouts of galaxies within the FOV of the mosaic image and with a recession velocity that would allow H-alpha to be detected by the specified H-alpha filter.
->     usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
->                            [--filter FILTER] [--nhalpha NHALPHA]
->                            [--scale SCALE] [--cluster CLUSTER] [--plot]
->     Get cutouts for NSA galaxies within field of view of mosaic and redshift range of designated H-alpha filter
->     optional arguments:
->       -h, --help         show this help message and exit
->       --image IMAGE      mosaic/HDI image to make cutouts from
->       --catalog CATALOG  full path to the NSA catalog
->       --filter FILTER    Filter for the input mosaic image (e.g. r, R, Ha). Default value is R.
->       --nhalpha NHALPHA  H-alpha filter number (e.g. 4, 8, 12 or 16). Default
->                          value is 12.
->       --scale SCALE      cutout size = (scale x Re, scale x Re) - increase scale
->                          to increase size of cutout. Default value is 15.
->       --cluster CLUSTER  cluster name to preprend to cutout image names (no
->                          spaces!). Default value is A1367.
->       --plot             plot cutouts and position wrt mosaic. Default value is
->                          False.
+```
+usage: uat_make_cutouts.py [-h] [--image IMAGE] [--catalog CATALOG]
+                           [--Haimage HAIMAGE] [--filter FILTER]
+                           [--nhalpha NHALPHA] [--Rscale SCALE]
+                           [--prefix PREFIX] [--plot]
+
+Get cutouts for NSA galaxies within field of view of mosaic and redshift range
+of designated H-alpha filter
+
+optional arguments:
+  -h, --help         show this help message and exit
+  --image IMAGE      mosaic/HDI image to make cutouts from
+  --catalog CATALOG  full path to the NSA catalog
+  --Haimage HAIMAGE  H-alpha HDI/mosaic image to make cutouts from
+  --filter FILTER    Filter for the input mosaic image (e.g. r, R, Ha).
+                     Default value is R.
+  --nhalpha NHALPHA  H-alpha filter number (e.g. 4, 8, 12 or 16). Default
+                     value is 12.
+  --Rscale SCALE     cutout size = (scale x Re, scale x Re) - increase scale
+                     to increase size of cutout. Default value is 15.
+  --prefix PREFIX    cluster name to preprend to cutout image names (no
+                     spaces!). Default value is A1367.
+  --plot             plot cutouts and position wrt mosaic. Default value is
+                     False.
+```
+As an example:
+
+```
+~/github/HalphaImaging/uat_make_cutouts.py --image sci_N5375_ha_v2.coadd-sky.fits --catalog ~/github/Virgo/tables/nsa.virgo.fits  --nhalpha 4 --prefix N5375 --Rscale 6 --filter ha
+```
 
 3. uat_mask.py
->     usage: uat_mask.py [-h] [--image IMAGE] [--d D] [--threshold THRESHOLD] [--snr SNR]
->     Create a mask for extraneous objects in field
->     optional arguments:
->       -h, --help            show this help message and exit
->       --image IMAGE         image to mask
->       --d D                 Locates path of default config files
->       --threshold THRESHOLD
->                             sextractor DEBLEND_MINCONT: 0=lots of deblending;
->                             1=none (default = .005)
->       --snr SNR             sextractor DEBLEND_MINCONT: 0=lots of deblending;
->                             1=none (default = .005)
+
+```
+usage: uat_mask.py [-h] [--R-image IMAGE] [--Ha-image HAIMAGE] [--path PATH]
+                   [--nods9] [--param PARAM] [--threshold THRESHOLD]
+                   [--snr SNR] [--cmap CMAP]
+Create a mask for extraneous objects in field
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --R-image IMAGE       R-band image to mask
+  --Ha-image HAIMAGE    Halpha image to mask to use as a comparison when
+                        identifying stars
+  --path PATH           Locates path of default config files. Default is
+                        ~/github/HalphaImaging/astromatic
+  --nods9               Set this if you DO NOT want to use ds9 to display mask
+  --param PARAM         sextractor parameter file. Default is
+                        default.sex.HDI.mask
+  --threshold THRESHOLD
+                        sextractor DEBLEND_MINCONT: 0=lots of deblending;
+                        1=none (default = .005)
+  --snr SNR             snr to use for sextractor detections (default is 2).
+  --cmap CMAP           color map to use when displaying image mask. default
+                        is gist_heat_r.
+```
+
 4.  uat_subtract_continuum.py
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
