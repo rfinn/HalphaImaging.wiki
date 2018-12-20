@@ -342,7 +342,32 @@ optional arguments:
   --cmap CMAP           color map to use when displaying image mask. default
                         is gist_heat_r.
 ```
+4.  uat_setxtractor_2image.py
 
+'''
+
+python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 NRGs27-157146-R.fits --image2 NRGs27-157146-CS.fits
+
+
+usage: uat_sextractor_2image.py [-h] [--d D] [--image1 IMAGE1]
+                                [--image2 IMAGE2] [--plot]
+                                [--imagedir IMAGEDIR]
+
+Run sextractor in two-image mode. To run from within ipython: %run
+~/github/HalphaImaging/uat_sextractor_2image.py --image1 pointing-
+1_R.coadd.fits --image2 pointing-1_ha4.coadd.fits --plot --imagedir './'
+
+optional arguments:
+  -h, --help           show this help message and exit
+  --d D                Locates path of default config files
+  --image1 IMAGE1      image used to define apertures (R-band)
+  --image2 IMAGE2      image used to for measuring phot based on image1
+                       (typically this is the Halpha image)
+  --plot               make diagnostic plots
+  --imagedir IMAGEDIR  directory for saving plots
+
+
+'''
 4.  uat_subtract_continuum.py
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
