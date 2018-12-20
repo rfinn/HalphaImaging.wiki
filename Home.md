@@ -344,7 +344,7 @@ optional arguments:
 ```
 4.  uat_setxtractor_2image.py
 
-'''
+```
 
 python ~/github/HalphaImaging/uat_sextractor_2image.py --image1 NRGs27-157146-R.fits --image2 NRGs27-157146-CS.fits
 
@@ -367,7 +367,7 @@ optional arguments:
   --imagedir IMAGEDIR  directory for saving plots
 
 
-'''
+```
 4.  uat_subtract_continuum.py
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
