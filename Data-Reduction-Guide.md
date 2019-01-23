@@ -1,6 +1,7 @@
 ### Table of Contents 
 ###### [Authors](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#authors-1)
 ###### [Getting Set Up](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#getting-set-up-1)
+###### [Move Junk Files](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#move-bad-files-to-a-subdirectory-1)
 ###### [Trim Exposures](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#trim-exposures-1)
 ###### [Remove Cosmic Rays](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#remove-cosmic-rays-1)
 ###### [Group Flat Files](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#group-flat-files-1)
@@ -49,7 +50,23 @@ In working directory containing .fits files, make a junk directory to put pointi
 
 NOTE: Use hedit in pyraf OR edhead (from gethead package - does not use iraf) if you need to edit the header (don’t use fits.writeto, etc., as doing so will rearrange the header info and the codes won’t be able to read in the file). Here’s a link on how to use hedit: http://stsdas.stsci.edu/cgi-bin/gethelp.cgi?hedit 
 
+### Move bad files to a subdirectory
 
+**uat_myjunk.py** <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
+```
+usage: uat_mvjunk.py [-h] [--filename FILENAME]
+
+Reads in images numbers and moves images to a subdirectory called junk. File
+should contain 4 digit numbers that uniquely identify the image. Ranges can be
+specified on one line using a dash. 
+For example: 
+0001 
+0034-0042
+
+optional arguments:<br>
+  -h, --help           show this help message and exit 
+  --filename FILENAME  file containing list of image numbers to move to junk.
+                       Default filename is junkfiles.
 
 ### Trim exposures
 
