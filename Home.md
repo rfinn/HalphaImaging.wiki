@@ -13,7 +13,7 @@ This page give the programs in the order they are used, with a VERY brief descri
 * swarp
 
 ## Reducing CCD Data
-0. **uat_myjunk.py** <p> Move junk files (focus, test, bad images, etc) to a subdirectory called junk.  Create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
+0. **uat_myjunk.py** <p> This program will move junk files (focus, test, bad images, etc) to a subdirectory called junk.  You must create a file called junkfiles that lists the image numbers to move.  You can use 0001-0010 to get rid of 1 through 10.
 ```
 usage: uat_mvjunk.py [-h] [--filename FILENAME]
 
@@ -354,7 +354,7 @@ As an example:
 ~/github/HalphaImaging/uat_make_cutouts.py --image sci_N5375_ha_v2.coadd-sky.fits --catalog ~/github/Virgo/tables/nsa.virgo.fits  --nhalpha 4 --prefix N5375 --Rscale 6 --filter ha
 ```
 
-3. uat_mask.py
+3. **uat_mask.py**
 
 ```
 usage: uat_mask.py [-h] [--R-image IMAGE] [--Ha-image HAIMAGE] [--path PATH]
@@ -382,6 +382,14 @@ optional arguments:
 4. **fluxcal2header.py**
 
 This program calcuates the conversion from image units (presumably ADU/s) to flux density (Fnu), flux (nuFnu), luminosity (nuLnu), and SFR (Msun/yr) for Halpha images.
+
+If the images already have the required keywords in their headers, then you just need to run
+
+```
+%run ~/github/HalphaImaging/fluxcal2header.py --image NRGs27-110287-R.fits
+```
+The program has optional flags that allow users to provide the required information at the command line if the image doesn't have the required keywords.
+
 ```
 usage: fluxcal2header.py [-h] [--image IMAGE] [--filter FILTER] [--ZP ZP]
                          [--redshift REDSHIFT]
