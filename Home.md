@@ -215,6 +215,68 @@ python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_R --refimage M
 
 Open your R and Halpha images in ds9, blink, and enjoy the fruits of your labor.
 
+## Flux Calibration
+
+1. ** getzp.py **
+
+This will run source extractor, download a catalog from PAN-STARRS, match sources and solve for the photometric zeropoint in AB magnitudes.  The zeropoint is written to the image header as PHOTZP (also adds PHOTSYS=AB and FLUXZPJY = 3631)
+```
+usage: getzp.py [-h] [--image IMAGE] [--instrument INSTRUMENT]
+                [--filter FILTER] [--nexptime] [--naper NAPER]
+                [--nsigma NSIGMA] [--d D]
+
+Run sextractor, get Pan-STARRS catalog, and then computer photometric ZP
+ 
+ from within ipython: 
+ %run ~/github/Virgo/programs/getzp.py --image pointing031-r.coadd.fits --instrument i 
+
+ then:
+ x,y = fitzp() 
+ 
+ The y intercept is -1*ZP. 
+ 
+ x and y data are returned in case you want to make additional plots.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --image IMAGE         Image for ZP calibration
+  --instrument INSTRUMENT
+                        HDI = h, KPNO mosaic = m, INT = i
+  --filter FILTER       filter (R or r; use r for Halpha)
+  --nexptime            set this flag if the image is in ADU rather than ADU/s
+  --naper NAPER         select fixed aperture magnitude.  0=3pix; 1=5pix; 2=7pix
+  --nsigma NSIGMA       number of std to use in iterative rejection of ZP fitting.  default is 2.5
+  --d D                 Locates path of default config files.  Default is ~/github/HalphaImaging/astromatic
+
+```
+
+2. ** fluxcal2header.py **
+
+This program calcuates the conversion from image units (presumably ADU/s) to flux density (Fnu), flux (nuFnu), luminosity (nuLnu), and SFR (Msun/yr) for Halpha images.
+```
+usage: fluxcal2header.py [-h] [--image IMAGE] [--filter FILTER] [--ZP ZP]
+                         [--redshift REDSHIFT]
+                         [--redshift_keyword REDSHIFT_KEYWORD]
+
+Calculate conversion from ADU/s to flux density, flux and SFR (if Halpha
+filter). The program will read info from the image header (header keywords =
+FILTER, PHOTZP, REDSHIFT, ZDIST). The user has the option to provide the
+required information (filter, ZP, redshift) at the command line.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --image IMAGE         input image
+  --filter FILTER       Image filter. Options are: R, r, ha, ha4, ha8, ha12,
+                        ha16
+  --ZP ZP               flux zeropoint in AB system
+  --redshift REDSHIFT   galaxy redshift - required to add luminosity (and SFR
+                        if H-alpha filter) conversion to image header.
+  --redshift_keyword REDSHIFT_KEYWORD
+                        header keyword for redshift. Usually this is either
+                        REDSHIFT or ZDIST.
+
+```
+
 ## Determine Filter Ratio and Subtract Mosaics
 
 1. **uat_sextractor_2image.py**
