@@ -217,7 +217,7 @@ Open your R and Halpha images in ds9, blink, and enjoy the fruits of your labor.
 
 ## Flux Calibration
 
-1. ** getzp.py **
+1. **getzp.py**
 
 This will run source extractor, download a catalog from PAN-STARRS, match sources and solve for the photometric zeropoint in AB magnitudes.  The zeropoint is written to the image header as PHOTZP (also adds PHOTSYS=AB and FLUXZPJY = 3631)
 ```
@@ -250,7 +250,7 @@ optional arguments:
 
 ```
 
-2. ** fluxcal2header.py **
+2. **fluxcal2header.py**
 
 This program calcuates the conversion from image units (presumably ADU/s) to flux density (Fnu), flux (nuFnu), luminosity (nuLnu), and SFR (Msun/yr) for Halpha images.
 ```
