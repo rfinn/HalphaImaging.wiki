@@ -215,7 +215,7 @@ python ~/github/HalphaImaging/uat_astr_mosaic.py --swarp --l MKW8_R --refimage M
 
 Open your R and Halpha images in ds9, blink, and enjoy the fruits of your labor.
 
-## Flux Calibration
+## Flux Calibration of Coadded Images
 
 1. **getzp.py**
 
@@ -250,32 +250,7 @@ optional arguments:
 
 ```
 
-2. **fluxcal2header.py**
 
-This program calcuates the conversion from image units (presumably ADU/s) to flux density (Fnu), flux (nuFnu), luminosity (nuLnu), and SFR (Msun/yr) for Halpha images.
-```
-usage: fluxcal2header.py [-h] [--image IMAGE] [--filter FILTER] [--ZP ZP]
-                         [--redshift REDSHIFT]
-                         [--redshift_keyword REDSHIFT_KEYWORD]
-
-Calculate conversion from ADU/s to flux density, flux and SFR (if Halpha
-filter). The program will read info from the image header (header keywords =
-FILTER, PHOTZP, REDSHIFT, ZDIST). The user has the option to provide the
-required information (filter, ZP, redshift) at the command line.
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --image IMAGE         input image
-  --filter FILTER       Image filter. Options are: R, r, ha, ha4, ha8, ha12,
-                        ha16
-  --ZP ZP               flux zeropoint in AB system
-  --redshift REDSHIFT   galaxy redshift - required to add luminosity (and SFR
-                        if H-alpha filter) conversion to image header.
-  --redshift_keyword REDSHIFT_KEYWORD
-                        header keyword for redshift. Usually this is either
-                        REDSHIFT or ZDIST.
-
-```
 
 ## Determine Filter Ratio and Subtract Mosaics
 
@@ -404,7 +379,33 @@ optional arguments:
   --cmap CMAP           color map to use when displaying image mask. default
                         is gist_heat_r.
 ```
-4.  uat_setxtractor_2image.py
+4. **fluxcal2header.py**
+
+This program calcuates the conversion from image units (presumably ADU/s) to flux density (Fnu), flux (nuFnu), luminosity (nuLnu), and SFR (Msun/yr) for Halpha images.
+```
+usage: fluxcal2header.py [-h] [--image IMAGE] [--filter FILTER] [--ZP ZP]
+                         [--redshift REDSHIFT]
+                         [--redshift_keyword REDSHIFT_KEYWORD]
+
+Calculate conversion from ADU/s to flux density, flux and SFR (if Halpha
+filter). The program will read info from the image header (header keywords =
+FILTER, PHOTZP, REDSHIFT, ZDIST). The user has the option to provide the
+required information (filter, ZP, redshift) at the command line.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --image IMAGE         input image
+  --filter FILTER       Image filter. Options are: R, r, ha, ha4, ha8, ha12,
+                        ha16
+  --ZP ZP               flux zeropoint in AB system
+  --redshift REDSHIFT   galaxy redshift - required to add luminosity (and SFR
+                        if H-alpha filter) conversion to image header.
+  --redshift_keyword REDSHIFT_KEYWORD
+                        header keyword for redshift. Usually this is either
+                        REDSHIFT or ZDIST.
+
+```
+5.  uat_setxtractor_2image.py
 
 ```
 
@@ -430,7 +431,7 @@ optional arguments:
 
 
 ```
-4.  uat_subtract_continuum.py
+6.  uat_subtract_continuum.py
 >     usage: uat_subtract_continuum.py [-h] [--cluster CLUSTER] [--id ID] [--r R]
 >                                      [--ha HA] [--scale SCALE] [--mosaic]
 >     This program subtracts scaled R-band image from Halpha.
@@ -458,9 +459,39 @@ optional arguments:
 >                          cutouts. It will make the figure bigger so you can see
 >                          the mosaics better.
 
-## Work in progress
-* uat_measure_ellip_phot.py
+## Plotting radial profiles
 
+1. **uat_measure_ellip_phot.py**
+```
+usage: uat_measure_ellip_phot.py [-h] [--pointing POINTING] [--id ID]
+                                 [--mask MASK] [--imagepath IMAGEPATH]
+                                 [--rmax RMAX] [--naper NAPER] [--plot]
+                                 [--verbose]
+
+This code takes an image, and a SExtractor catalog.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --pointing POINTING   Cluster prefix of image for continuum subtraction. Use
+                        this if you are subtracting continuum from a cutout
+                        rather than a mosaic.
+  --id ID               NSAID of image for continuum subtraction. Use this if
+                        you are subtracting continuum from a cutout rather
+                        than a mosaic.
+  --mask MASK           mask to use when measuring photometry
+  --imagepath IMAGEPATH
+                        path to image. default is current directory
+  --rmax RMAX           maximum radius to measure photometry out to. This is a
+                        multiple of what sextractor measures as R90 for r-band
+                        image. Default is 2xR90.
+  --naper NAPER         Number of apertures to use. Default is 20.
+  --plot                generate plot of enclosed flux vs radius using
+                        matplotlib. default is False.
+  --verbose             print statements to monitor progress of code
+
+```
+
+## Work in progress
 * uat_read_cats.py
 
 
@@ -475,4 +506,4 @@ optional arguments:
 
 ## Requirements
 
-The reduction process relies on astropy and iraf.
+The reduction process relies on astropy.
