@@ -357,15 +357,16 @@ As an example:
 3. **uat_mask.py**
 
 ```
-usage: uat_mask.py [-h] [--R-image IMAGE] [--Ha-image HAIMAGE] [--path PATH]
-                   [--nods9] [--param PARAM] [--threshold THRESHOLD]
-                   [--snr SNR] [--cmap CMAP]
+usage: uat_mask.py [-h] [--R IMAGE] [--Ha HAIMAGE] [--path PATH] [--nods9]
+                   [--param PARAM] [--threshold THRESHOLD] [--snr SNR]
+                   [--cmap CMAP]
+
 Create a mask for extraneous objects in field
 
 optional arguments:
   -h, --help            show this help message and exit
-  --R-image IMAGE       R-band image to mask
-  --Ha-image HAIMAGE    Halpha image to mask to use as a comparison when
+  --R IMAGE             R-band image to mask
+  --Ha HAIMAGE          Halpha image to mask to use as a comparison when
                         identifying stars
   --path PATH           Locates path of default config files. Default is
                         ~/github/HalphaImaging/astromatic
