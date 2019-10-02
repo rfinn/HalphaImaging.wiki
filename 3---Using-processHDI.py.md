@@ -78,9 +78,20 @@ python ~/github/HalphaImaging/processHDI.py --astr
 ```
 
 ## Run Swarp to combine the images ##
+Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
+
+uat_astr_mosaic.py --swarp --l pointing-1_R 
+This creates pointing-1_R.coadd.fits
+
+uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
+uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
+Before proceeding, it is beneficial to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. Z-scale is quickest.
 
 ## Solve for Flux Zeropoint for each coadd ##
+```
+getzp.py
 
+```
 
 ## Move on to halphagui ##
 
