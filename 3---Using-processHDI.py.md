@@ -80,12 +80,21 @@ python ~/github/HalphaImaging/processHDI.py --astr
 ## Run Swarp to combine the images ##
 Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
 
-uat_astr_mosaic.py --swarp --l pointing-1_R 
-This creates pointing-1_R.coadd.fits
+get all lists of input R images into a list
 
-uat_astr_mosaic.py --swarp --l pointing-1_ha4 --refimage pointing-1_R.coadd.fits
-uat_astr_mosaic.py --swarp --l pointing-1_R --refimage pointing-1_R.coadd.fits
-Before proceeding, it is beneficial to open each coadd.fits in ds9 so that you can blink between all the filters and make sure they are aligned with one another. Z-scale is quickest.
+```
+ls pointing*_R > swarp_input
+
+```
+Make sure all of the files have images in them!
+```
+ wc -l pointing*_R
+```
+Then run processHDI.py with the swarp flag set
+
+```
+python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
+```
 
 ## Solve for Flux Zeropoint for each coadd ##
 ```
