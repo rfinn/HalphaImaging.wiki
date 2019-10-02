@@ -1,3 +1,6 @@
+# This is a guide for running the reduction scripts individually #
+Better to use processHDI.py
+
 ### Table of Contents 
 ###### [Authors](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#authors-1)
 ###### [Getting Set Up](https://github.com/rfinn/HalphaImaging/wiki/Data-Reduction-Guide#getting-set-up-1)
