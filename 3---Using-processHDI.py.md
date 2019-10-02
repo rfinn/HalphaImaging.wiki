@@ -138,7 +138,7 @@ python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
 
 ## Solve for Flux Zeropoint for each coadd ##
 ```
-getzp.py
+python ~/github/HalphaImaging/processHDI.py --zp 
 
 ```
 
