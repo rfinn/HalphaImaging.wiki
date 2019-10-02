@@ -76,6 +76,31 @@ mv 20170520/hd*.fits virgo-allfiles-2017
 cd virgo-allfiles-2017
 python ~/github/HalphaImaging/processHDI.py --astr
 ```
+### Need to do some checking here.  
+
+Make sure you haven't included any bad files accidentally.  gethead is useful here.  For example:
+
+```
+gethead FILTER h*o00.fits
+```
+This let me pull out a few images taken in the V band filter - don't really care about these.
+```
+gethead OBJECT h*o00.fits
+```
+make sure everything is named correctly.
+
+```
+gethead EXPTIME h*o00.fits
+```
+- no anamolously short exposure times
+
+### Review Diagnostic Plots
+```
+cp *.png ~/research/Halpha/temp/.
+cp *.xml ~/research/Halpha/temp
+```
+- then I scp them to my mac (can't scp directly from /mnt/qnap_home for some reason...)
+- open xml file in topcat - lots of info here
 
 ## Run Swarp to combine the images ##
 Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
