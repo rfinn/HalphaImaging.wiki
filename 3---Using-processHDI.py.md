@@ -111,9 +111,10 @@ cp *.xml ~/research/Halpha/temp
 - this will need to be changed when running on fall groups - no sdss coverage
 - will need to experiment to find best alternative
 - from scamp manual
-```
-The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of astrometric accuracy. It is however still currently the densest all-sky catalogue available, and is generally the most appropriate for calibrating deep-sky optical images at high-galactic latitude. Alternatively, GSC-2.3 often does a better job, especially in regions of high stellar densities. 2MASS is an infrared catalogue particularly appropriate for all observations conducted at wavelengths past 1 micron; it also generally fares better than USNO-B1 with most optical images. If, by chance, your observations fall in the 35% of the sky covered by the SDSS-R9, you should definitely use the latter. PPMX and UCAC-4 are the preferred catalogues for shallow exposures (brighter than 16th mag), whereas TYCHO-2 should be reserved for the smallest telescopes and cameras+objectives with a field of view  10 sq.deg.
-```
+
+
+_The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of astrometric accuracy. It is however still currently the densest all-sky catalogue available, and is generally the most appropriate for calibrating deep-sky optical images at high-galactic latitude. Alternatively, GSC-2.3 often does a better job, especially in regions of high stellar densities. 2MASS is an infrared catalogue particularly appropriate for all observations conducted at wavelengths past 1 micron; it also generally fares better than USNO-B1 with most optical images. If, by chance, your observations fall in the 35% of the sky covered by the SDSS-R9, you should definitely use the latter. PPMX and UCAC-4 are the preferred catalogues for shallow exposures (brighter than 16th mag), whereas TYCHO-2 should be reserved for the smallest telescopes and cameras+objectives with a field of view  10 sq.deg._
+
 - NOTE: PANSTARRS is available in the latest version of scamp, and this would be ideal.  however, I wasn't able to get it to compile (atlassssss).
 
 
