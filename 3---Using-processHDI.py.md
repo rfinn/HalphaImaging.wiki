@@ -124,7 +124,7 @@ Be sure to use R-band as the refimage (The refimage is the reference image that 
 get all lists of input R images into a list
 
 ```
-ls pointing*_R > swarp_input
+ls pointing*-R > swarp_input
 
 ```
 Make sure all of the files have images in them!
