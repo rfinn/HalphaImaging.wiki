@@ -21,7 +21,10 @@ Create a file that has:
 - a prefix (o, b, f for object, bias, flat)
 - followed by a 4-digit number that identifies the file
 
-```
+``` 
+0001 
+0034-0042
+
 
 ```
 
