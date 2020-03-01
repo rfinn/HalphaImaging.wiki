@@ -22,10 +22,9 @@ Create a file that has:
 - followed by a 4-digit number that identifies the file
 
 ``` 
-0001 
-0034-0042
-
-
+f 0060-0068 
+o 0074 
+b 0100-0153
 ```
 
 
