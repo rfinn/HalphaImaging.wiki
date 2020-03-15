@@ -139,12 +139,12 @@ _The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of
 ## Run Swarp to combine the images ##
 Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
 
-get all lists of input R images into a list
-
+get all lists of input R images into a list.  For example:
 ```
 ls pointing*-R > swarp_input
-
 ```
+You may need to add low-mass pointings if these start with different prefixes.
+
 Make sure all of the files have images in them!
 ```
  wc -l pointing*_R
