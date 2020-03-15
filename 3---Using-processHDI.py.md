@@ -126,6 +126,7 @@ cp *.xml ~/research/Halpha/temp
 ### Scamp is Using SDSS-R9 by Default
 
 - this will need to be changed when running on fall groups - no sdss coverage
+- also, standard stars are often outside SDSS; not critical
 - will need to experiment to find best alternative
 - from scamp manual
 
