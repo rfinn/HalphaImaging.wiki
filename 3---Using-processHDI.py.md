@@ -84,11 +84,23 @@ Make sure you haven't included any bad files accidentally.  gethead is useful he
 ```
 gethead FILTER h*o00.fits
 ```
-This let me pull out a few images taken in the V band filter - don't really care about these.
+This let me pull out a few images taken in the V band filter - don't really care about these.  I also found some focus files that weren't removed.
 ```
 gethead OBJECT h*o00.fits
 ```
-make sure everything is named correctly.
+make sure everything is named correctly.  If you need to change the OBJECT field (or any other field in the header), use pyraf.  On new laptop:
+
+```
+source activate iraf27
+pyraf
+hedit hdztrc8906t0032o00.fits OBJECT sa96_409
+
+```
+or using wcstools **sethead**
+
+```
+sethead hdztrc8908t00{42..55}o00.fits OBJECT='LM_4'
+```
 
 ```
 gethead EXPTIME h*o00.fits
