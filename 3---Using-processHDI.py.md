@@ -94,7 +94,8 @@ make sure everything is named correctly.  If you need to change the OBJECT field
 source activate iraf27
 pyraf
 hedit hdztrc8906t0032o00.fits OBJECT sa96_409
-
+.exit
+conda deactivate
 ```
 or using wcstools **sethead**
 
