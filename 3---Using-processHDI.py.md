@@ -102,11 +102,12 @@ or using wcstools **sethead**
 ```
 sethead hdztrc8908t00{42..55}o00.fits OBJECT='LM_4'
 ```
+Then check for any remaining images with anamolously short exposure times.  Move them to junk/ if necessary.
 
 ```
 gethead EXPTIME h*o00.fits
 ```
-- no anamolously short exposure times
+
 
 ### Run Source Extractor and Scamp
 - if all the file lists look good, and you have logged out and back in to reset the display, you should be ready to run scamp
