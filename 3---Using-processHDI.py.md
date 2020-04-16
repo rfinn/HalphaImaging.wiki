@@ -165,10 +165,22 @@ Then run processHDI.py with the swarp flag set
 python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
 ```
 
+After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
+
+```
+mkdir MOSAICS
+mv *coadd*.fits MOSAICS/.
+```
 ## Solve for Flux Zeropoint for each coadd ##
 ```
 python ~/github/HalphaImaging/processHDI.py --zp 
 
+```
+
+To view the resulting zeropoints:
+
+```
+gethead PHOTZP *coadd.fits
 ```
 
 ## Move on to halphagui ##
