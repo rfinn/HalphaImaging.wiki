@@ -110,12 +110,17 @@ gethead EXPTIME h*o00.fits
 
 
 ### Run Source Extractor and Scamp
-- if all the file lists look good, and you have logged out and back in to reset the display, you should be ready to run scamp
+- if all the file lists look good, and you have logged out and back in to reset the display, you should be ready to run source extractor and scamp
 
 ```
 cd virgo-allfiles-2017
-python ~/github/HalphaImaging/processHDI.py --astr
+python ~/github/HalphaImaging/processHDI.py --se
 ```
+then run scamp
+```
+python ~/github/HalphaImaging/processHDI.py --scamp
+```
+
 ### Review Diagnostic Plots
 ```
 cp *.png ~/research/Halpha/temp/.
