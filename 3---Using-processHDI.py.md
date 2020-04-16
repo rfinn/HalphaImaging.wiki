@@ -176,6 +176,11 @@ mv *coadd*.fits MOSAICS/.
 python ~/github/HalphaImaging/processHDI.py --zp 
 
 ```
+To run on one file at a time:
+```
+python ~/github/HalphaImaging/python3/getzp.py --image pointing_008_r.coadd.fits --filter r --instrument h
+
+```
 
 To view the resulting zeropoints:
 
