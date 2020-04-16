@@ -120,6 +120,10 @@ then run scamp
 ```
 python ~/github/HalphaImaging/processHDI.py --scamp
 ```
+Keep an eye on the number of sources returned in the scamp catalogs.  We should get several hundred per field, but NOT thousands!  
+
+As for the reference catalog, I have used SDSS-R9.  I have also tried PPMX for regions outside the SDSS footprint.  PANSTARRS would be great if I can get the latest version of scamp installed.
+
 
 ### Review Diagnostic Plots
 ```
