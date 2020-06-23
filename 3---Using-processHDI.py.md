@@ -153,6 +153,11 @@ get all lists of input R images into a list.  For example:
 ```
 ls pointing*-R > swarp_input
 ```
+or, if images were taken in the r filter:
+```
+ls pointing*-r > swarp_input
+```
+
 You may need to add low-mass pointings if these start with different prefixes.
 
 Make sure all of the files have images in them!
