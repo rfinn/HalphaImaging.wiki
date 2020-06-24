@@ -145,19 +145,7 @@ _The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of
 
 - NOTE: PANSTARRS is available in the latest version of scamp, and this would be ideal.  however, I wasn't able to get it to compile (atlassssss).
 
-## Run Swarp using processHDI.py ##
-then run scamp
-```
-python ~/github/HalphaImaging/processHDI.py --scamp
-```
 
-When you are finished, check to see if swarp reports a reasonable saturation limit for each image.
-
-```
-gethead SATURATE *coadd.fits 
-```
-
-On the Feb 2020 data, I was getting some *crazy* small numbers for this, and this caused problems when trying to fit the zeropoint.  Specifically, the getzp.py program runs sextractor, and sextractor will use the saturation limit in the header, even if an alternative value is given in the command line and/or default file.  The result was that the FWHM_IMAGE for all objects is zero, and of course they are all flagged as saturated.  The program getzp.py then throws all of these out because they are saturated, and nothing is left to match with the panstarrs catalog.  (At this point, I don't understand why swarp did this.  I'll add more notes if I figure it out!)
 
 
 ## Run Swarp to combine the images ##
@@ -187,6 +175,15 @@ Then run processHDI.py with the swarp flag set
 python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
 ```
 
+When you are finished, check to see if swarp reports a reasonable saturation limit for each image.
+
+```
+gethead SATURATE *coadd.fits 
+```
+
+On the Feb 2020 data, I was getting some *crazy* small numbers for this, and this caused problems when trying to fit the zeropoint.  Specifically, the getzp.py program runs sextractor, and sextractor will use the saturation limit in the header, even if an alternative value is given in the command line and/or default file.  The result was that the FWHM_IMAGE for all objects is zero, and of course they are all flagged as saturated.  The program getzp.py then throws all of these out because they are saturated, and nothing is left to match with the panstarrs catalog.  (At this point, I don't understand why swarp did this.  I'll add more notes if I figure it out!)
+
+## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
 
 ```
