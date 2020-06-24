@@ -108,6 +108,14 @@ Then check for any remaining images with anamolously short exposure times.  Move
 gethead EXPTIME h*o00.fits
 ```
 
+I have also found cases where the object name wasn't changed, so a bunch of different objects have the wrong/same object name.  I found this by looking at the output from:
+
+```
+ gethead FILTER OBJECT EXPTIME h*o00.fits |grep pointing_012
+```
+I saw the normal pattern of alternating r and h-alpha images, followed by a bunch of shorter exposure times (that were actually standard star observations).
+
+So the moral of the story is to spend a significant amount of time to check through the image list.
 
 ### Run Source Extractor and Scamp
 - if all the file lists look good, and you have logged out and back in to reset the display, you should be ready to run source extractor and scamp
