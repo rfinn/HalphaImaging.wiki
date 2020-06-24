@@ -189,9 +189,14 @@ When you are finished, check to see if swarp reports a reasonable saturation lim
 gethead SATURATE *coadd.fits 
 ```
 
-On the Feb 2020 data, I was getting some *crazy* small numbers for this, and this caused problems when trying to fit the zeropoint.  Specifically, the getzp.py program runs sextractor, and sextractor will use the saturation limit in the header, even if an alternative value is given in the command line and/or default file.  The result was that the FWHM_IMAGE for all objects is zero, and of course they are all flagged as saturated.  The program getzp.py then throws all of these out because they are saturated, and nothing is left to match with the panstarrs catalog.  (At this point, I don't understand why swarp did this.  I'll add more notes if I figure it out!)
+On the Feb 2020 data, I was getting some *crazy* small numbers for this, and this caused problems when trying to fit the zeropoint.  Specifically, the getzp.py program runs sextractor, and sextractor will use the saturation limit in the header, even if an alternative value is given in the command line and/or default file.  The result was that the FWHM_IMAGE for all objects is zero, and of course they are all flagged as saturated.  The program getzp.py then throws all of these out because they are saturated, and nothing is left to match with the panstarrs catalog.  The reason for all this craziness is that I was feeding some crap to swarp.  Basically, I didn't go through the logs carefully enough, so I had some issues like:
+* focus frames not moved to junk
+* files with wrong object names (weren't entered correctly at the telescope)
+* files with wrong CMMTOBS (although I changed fixheader to look at the filter wheel positions - this will need to be updated for each run to make sure the filter wheel assignments are correctly mapped to our filter...)
 
-If this is a problem, you can udpate the SATURATE keyword in the header as follows:
+Note to self: **BE CAREFUL**
+
+If this is a problem, you can update the SATURATE keyword in the header as follows:
 ```
 sethead *coadd.fits SATURATE='40000'
 ```
