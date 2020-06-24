@@ -33,7 +33,7 @@ b 0100-0153
 
 ```
 
-python ~/github/HalphaImaging/uat_mvjunk.py
+python ~/github/HalphaImaging/python3/uat_mvjunk.py
 ```
 
 ## Run processHDI.py through fixing headers ##
