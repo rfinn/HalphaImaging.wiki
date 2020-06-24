@@ -59,7 +59,7 @@ optional arguments:
 So the specific command to process the images through fixing the header is:
 
 ```
-processHDI.py --trim --zap --groupflat --flatwdome --fixheader 
+python ~/github/HalphaImaging/processHDI.py --trim --zap --groupflat --flatwdome --fixheader 
 ```
 
 Getting a  "Linear transformation matrix is singular." notice.  Seems to be proceeding out though.  Maybe an issue with the wcs header?
