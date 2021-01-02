@@ -154,6 +154,9 @@ _The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of
 - NOTE: PANSTARRS is available in the latest version of scamp, and this would be ideal.  however, I wasn't able to get it to compile (atlassssss).
 
 
+### UPDATE - JAN 2021
+
+I installed scamp from github, and now have version 2.10 on the virgo vms and on my laptop.  This has GAIA-EDR3 catalogs, and this is what I am using on the INT Feb 2019 data.
 
 
 ## Run Swarp to combine the images ##
