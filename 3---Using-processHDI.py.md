@@ -166,6 +166,8 @@ I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction diff
 ```  
 Then there are directories that have all the reduced data for each year, e.g. virgo-allfiles-2017.
 
+In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?
+
 ## Subtract median from images
 
 this will run ~/github/HalphaImaging/python3/subtract_median.py to subtract a constant median sky level before sending this to swarp. (Actually calls routine  subtract_median_sky in imutils.py).  This routine masks out objects, and then grows the mask, so the median *should* be reliable...
@@ -178,7 +180,9 @@ python ~/github/HalphaImaging/processHDI.py --submed
 ```
 
 This will also sort the filenames into groups for each pointing, using the "mh" files rather than the h files.
-
+```
+sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
+```
 
 ## Run Swarp to combine the images ##
 
