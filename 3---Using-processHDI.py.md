@@ -156,7 +156,11 @@ _The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of
 
 ### UPDATE - JAN 2021
 
-I installed scamp from github, and now have version 2.10 on the virgo vms and on my laptop.  This has GAIA-EDR3 catalogs, and this is what I am using on the INT Feb 2019 data.
+I installed scamp from github, and now have version 2.10 on the virgo vms and on my laptop.  This has GAIA-EDR3 catalogs, and this is what I am using on the INT Feb 2019 data.  
+
+### Update on 2021-03-05
+
+I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp.
 
 ## Subtract median from images
 
