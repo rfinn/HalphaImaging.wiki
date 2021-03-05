@@ -141,6 +141,16 @@ cp *.xml ~/research/Halpha/temp
 - then I scp them to my mac (can't scp directly from /mnt/qnap_home for some reason...)
 - open xml file in topcat - lots of info here
 
+### Look for any remaining bad/not useful images
+
+* for example, the 2020 data still had standard stars mixed in, so I moved those to a standards/ directory.
+* the 2020 data also has partial coverage for a number of fields (e.g. pointings 7, 25, 35).  Moved these to partial-coverage subdirectory
+* short exposure times - like 15 sec calibrations - should get moved to subdirectory.
+
+```
+python ~/github/HalphaImaging/python3/move_short_exposures.py  --filestring h
+```
+
 ### Scamp is Using SDSS-R9 by Default
 
 - this will need to be changed when running on fall groups - no sdss coverage
@@ -188,6 +198,15 @@ This will also sort the filenames into groups for each pointing, using the "mh" 
 ```
 sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
 ```
+
+## Combine pointing with significant overlap
+
+| Year | Telescope | Run | Overlapping Pointings |
+|------|-----------|------|----------------------|
+| 2017 | WIYN/HDI |Apr | |
+| 2018 | WIYN/HDI |May | |
+| 2020 | WIYN/HDI | Feb | |
+
 
 ## Run Swarp to combine the images ##
 
