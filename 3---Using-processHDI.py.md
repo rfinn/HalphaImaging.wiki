@@ -158,9 +158,21 @@ _The default catalogue ASTREF CATALOG is USNO-B1. It is not the best in terms of
 
 I installed scamp from github, and now have version 2.10 on the virgo vms and on my laptop.  This has GAIA-EDR3 catalogs, and this is what I am using on the INT Feb 2019 data.
 
+## Subtract median from images
+
+this will run ~/github/HalphaImaging/python3/subtract_median.py to subtract a constant median sky level before sending this to swarp. (Actually calls routine  subtract_median_sky in imutils.py).  This routine masks out objects, and then grows the mask, so the median *should* be reliable...
+
+NOTE: you can have subtract_median.py overwrites the input files, rather than creating a "m"+filename.  just to save disk space, by setting --overwrite flag.
+
+```
+python ~/github/HalphaImaging/processHDI.py --submed
+
+```
+
+This will also sort the filenames into groups for each pointing, using the "mh" files rather than the h files.
+
 
 ## Run Swarp to combine the images ##
-
 
 
 Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
