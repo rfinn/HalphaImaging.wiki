@@ -160,7 +160,7 @@ I installed scamp from github, and now have version 2.10 on the virgo vms and on
 
 ### Update on 2021-03-05
 
-I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp.
+I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp. The files are in /mnt/qnap_home/rfinn/Halpha/raw/HDI/.  Then there are directories that have all the reduced data for each year, e.g. virgo-allfiles-2017.
 
 ## Subtract median from images
 
