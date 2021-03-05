@@ -217,11 +217,11 @@ Be sure to use R-band as the refimage (The refimage is the reference image that 
 
 get all lists of input R images into a list.  For example:
 ```
-ls pointing*-R > swarp_input
+ls pointing*_R > swarp_input
 ```
 or, if images were taken in the r filter:
 ```
-ls pointing*-r > swarp_input
+ls pointing*_rr > swarp_input
 ```
 
 You may need to add low-mass pointings if these start with different prefixes.
@@ -230,6 +230,8 @@ Make sure all of the files have images in them!
 ```
  wc -l pointing*_R
 ```
+
+NOTE: 2017 data have only 3 R-band pointings.  This was before we updated the procedure to take more dithers so that we get better coaddition.
 Then run processHDI.py with the swarp flag set
 
 ```
