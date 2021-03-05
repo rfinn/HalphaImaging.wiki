@@ -178,7 +178,7 @@ I installed scamp from github, and now have version 2.10 on the virgo vms and on
 ```  
 Then there are directories that have all the reduced data for each year, e.g. virgo-allfiles-2017.
 
-* In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?
+* In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?  Need to rerun sextractor and then redo scamp...
 * In 2020 data, there was one file with the filter set to ha rather than ha4.  Again, how did I not find this the first time through?
 
 ```
