@@ -178,9 +178,11 @@ I installed scamp from github, and now have version 2.10 on the virgo vms and on
 ```  
 Then there are directories that have all the reduced data for each year, e.g. virgo-allfiles-2017.
 
-* In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?  Need to rerun sextractor and then redo scamp...
+* In the 2018 data, the filter names have the pointings in them! Also had a few files with object=pointing - had to reset those too. How did I not find this the first time through?  Need to rerun sextractor and then redo scamp...
 * In 2020 data, there was one file with the filter set to ha rather than ha4.  Again, how did I not find this the first time through?
-
+```
+sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
+```
 ```
  sethead hdztrc8905t0081o00.fits FILTER='ha4'
 ```
@@ -197,9 +199,7 @@ python ~/github/HalphaImaging/processHDI.py --submed
 ```
 
 This will also sort the filenames into groups for each pointing, using the "mh" files rather than the h files.
-```
-sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
-```
+
 
 ## Combine pointing with significant overlap
 
