@@ -160,13 +160,18 @@ I installed scamp from github, and now have version 2.10 on the virgo vms and on
 
 ### Update on 2021-03-05
 
-I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp. The files are in 
+* I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp. The files are in 
 ```
 /mnt/qnap_home/rfinn/Halpha/raw/HDI/
 ```  
 Then there are directories that have all the reduced data for each year, e.g. virgo-allfiles-2017.
 
-In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?
+* In the 2018 data, the filter names have the pointings in them!  How did I not find this the first time through?
+* In 2020 data, there was one file with the filter set to ha rather than ha4.  Again, how did I not find this the first time through?
+
+```
+ sethead hdztrc8905t0081o00.fits FILTER='ha4'
+```
 
 ## Subtract median from images
 
