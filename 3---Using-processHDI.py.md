@@ -203,7 +203,7 @@ sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
 
 | Year | Telescope | Run | Overlapping Pointings |
 |------|-----------|------|----------------------|
-| 2017 | WIYN/HDI |Apr | |
+| 2017 | WIYN/HDI |Apr | p12, 13, but not 14|
 | 2018 | WIYN/HDI |May | |
 | 2020 | WIYN/HDI | Feb | |
 
