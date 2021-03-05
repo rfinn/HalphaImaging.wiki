@@ -117,6 +117,16 @@ I saw the normal pattern of alternating r and h-alpha images, followed by a bunc
 
 So the moral of the story is to spend a significant amount of time to check through the image list.
 
+### Look for any remaining bad/not useful images
+
+* for example, the 2020 data still had standard stars mixed in, so I moved those to a standards/ directory.
+* the 2020 data also has partial coverage for a number of fields (e.g. pointings 7, 25, 35).  Moved these to partial-coverage subdirectory
+* short exposure times - like 15 sec calibrations - should get moved to subdirectory.
+
+```
+python ~/github/HalphaImaging/python3/move_short_exposures.py  --filestring h
+```
+
 ### Run Source Extractor and Scamp
 - if all the file lists look good, and you have logged out and back in to reset the display, you should be ready to run source extractor and scamp
 
@@ -141,15 +151,7 @@ cp *.xml ~/research/Halpha/temp
 - then I scp them to my mac (can't scp directly from /mnt/qnap_home for some reason...)
 - open xml file in topcat - lots of info here
 
-### Look for any remaining bad/not useful images
 
-* for example, the 2020 data still had standard stars mixed in, so I moved those to a standards/ directory.
-* the 2020 data also has partial coverage for a number of fields (e.g. pointings 7, 25, 35).  Moved these to partial-coverage subdirectory
-* short exposure times - like 15 sec calibrations - should get moved to subdirectory.
-
-```
-python ~/github/HalphaImaging/python3/move_short_exposures.py  --filestring h
-```
 
 ### Scamp is Using SDSS-R9 by Default
 
@@ -170,7 +172,7 @@ I installed scamp from github, and now have version 2.10 on the virgo vms and on
 
 ### Update on 2021-03-05
 
-* I am rerunning HDI data using GAIA catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp. The files are in 
+* I am rerunning HDI data using GAIA EDR3 catalog.  Also doing the sky subtraction differently.  Namely, subtracting a constant median value and not modeling the sky with swarp. The files are in 
 ```
 /mnt/qnap_home/rfinn/Halpha/raw/HDI/
 ```  
