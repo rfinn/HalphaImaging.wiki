@@ -201,6 +201,13 @@ python ~/github/HalphaImaging/processHDI.py --submed
 This will also sort the filenames into groups for each pointing, using the "mh" files rather than the h files.
 
 
+You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use.  This script just copies all of the h*.head files to mh*.head.  This is a slight waste of space, but it is also the smaller required change to make the median-subtraction process compatible with the previous reduction sequence.
+
+```
+python ~/github/HalphaImaging/python3/cphead.py
+
+```
+
 ## Combine pointing with significant overlap
 
 | Year | Telescope | Run | Overlapping Pointings |
