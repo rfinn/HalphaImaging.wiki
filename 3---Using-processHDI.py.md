@@ -270,6 +270,19 @@ After this step, I like to create a subdirectory called MOSAICS, and move the co
 mkdir MOSAICS
 mv *coadd*.fits MOSAICS/.
 ```
+
+## Rename the coadd files to something more descriptive
+This is specific to the Virgo Filaments project.  The coadd names will include the year, instrument, date, pointing and filter.  This is necessary because I used the same pointing number to refer to different fields during different runs, meaning that for each run, I remade the finding charts starting pointing001, pointing002, etc.  We don't want to overwrite coadds, to the title needs to be unique.
+
+```
+VF-2017-05-23-HDI-p012-R.fits
+```
+
+The following script will rename the hdi coadds.  It gets the date from the equinox header, and then converts the equinox (which is in decimal years) to a string.  Note, the dates will be in UT.
+```
+python ~/github/HalphaImaging/python3/vf_hdi_rename_coadds.py
+```
+
 ## Solve for Flux Zeropoint for each coadd ##
 ```
 python ~/github/HalphaImaging/processHDI.py --zp 
