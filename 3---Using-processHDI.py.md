@@ -284,6 +284,13 @@ python ~/github/HalphaImaging/python3/vf_hdi_rename_coadds.py
 ```
 
 ## Solve for Flux Zeropoint for each coadd ##
+
+I moved all of the HDI coadds to
+```
+/mnt/qnap_home/rfinn/Halpha/reduced/virgo-coadds-HDI/
+```
+
+The following command will run getzp.py on each *coadd.fits image.
 ```
 python ~/github/HalphaImaging/processHDI.py --zp 
 
