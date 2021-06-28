@@ -17,4 +17,4 @@ The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 |-------|-------|
 | ooi | image |
 | oow | weight map |
-| ood |   |
+| ood | data quality; non-zero should not be used |
