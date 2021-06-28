@@ -1,6 +1,6 @@
 # 90 Prime Data
-
-- the basic reduction was done and photometric calibration was done
+- we observed during the spring 2021 at 90prime using the KPNO Halpha+4nm filter
+- the basic reduction was done and photometric calibration was done using the NOAO pipeline
 - I need to make mosaics and then run data through halphagui
 
 
