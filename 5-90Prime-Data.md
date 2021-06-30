@@ -19,18 +19,7 @@ The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 | oow | weight map |
 | ood | data quality; non-zero should not be used |
 
-# Scripting Reduction
 
-I made a program <href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
-
-The main steps are:
-
-- combine weight image and bad pixel mask for each science image
-- subtract median from each science image
-- run SE on each science image
-- run scamp on all science images
-- run swarp on each target
-- run getzp.py
 
 # Data Summary
 
@@ -50,3 +39,18 @@ I have the data on the virgo vms in
 ```
 /mnt/qnap_home/rfinn/Halpha/Bok
 ```
+
+# Scripting Reduction
+
+I made a program <href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+
+The main steps are:
+
+- combine weight image and bad pixel mask for each science image
+- subtract median from each science image
+- run SE on each science image
+- run scamp on all science images
+- run swarp on each target
+- run getzp.py
+
+I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I am going to try running SE and scamp, and then swarp, to see if swarp behaves more predictably...
