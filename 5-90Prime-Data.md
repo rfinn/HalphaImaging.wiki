@@ -26,6 +26,7 @@ The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 * 33 pointings
 
 | Primary Target | N_CO | Ngal |
+|-----|-----|----|
 |VFID0422 | 2 | 3 | 
 |VFID0501 | 1|1 |
 |VFID0520 | 1 | 7 |
