@@ -2,6 +2,17 @@
 - we observed during the spring 2021 at 90prime using the KPNO Halpha+4nm filter
 - the basic reduction was done and photometric calibration was done using the NOAO pipeline
 - I need to make mosaics and then run data through halphagui
+- I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
+
+![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
+
+- will need to revise reduction plan to:
+  - split the images by amplifier
+  - run getzp.py on each amplifier
+    - could adjust all images to the same ZP
+    - would need to scale the ivar image as well
+    - this would alleviate having to normalize in swarp (or could just let swarp do this?)
+  - create a mosaic using swarp
 
 
 # The data
