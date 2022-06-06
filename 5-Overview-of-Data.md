@@ -1,6 +1,7 @@
 # All Halpha Data Taken To Date
-Data directory = /mnt/qnap_home/rfinn/halpha-raw/
-| Instrument | Telescope | Date | Raw Data Location |Comments |
+Raw Data Directory = /mnt/qnap_home/rfinn/halpha-raw/
+
+| Instrument | Telescope | Date | subdir |Comments |
 | ----------|--| ----|-------------------|-- |
 | HDI | 0.9-m WIYN | 2017-May | |
 | HDI | 0.9-m WIYN | 2018-May | |
