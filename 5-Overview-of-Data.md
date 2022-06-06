@@ -9,7 +9,6 @@ Raw Data Directory = /mnt/qnap_home/rfinn/halpha-raw/
 | HDI | 0.9-m WIYN | 2017-May-22 |HDI/ |
 | HDI | 0.9-m WIYN | 2017-May-23 |HDI/ |
 | HDI | 0.9-m WIYN | 2017-May-24 |HDI/ |
-
 | HDI | 0.9-m WIYN | 2018-Mar-11 |HDI/ |
 | HDI | 0.9-m WIYN | 2018-Mar-12 |HDI/ |
 | HDI | 0.9-m WIYN | 2018-Mar-13 |HDI/ |
@@ -46,7 +45,6 @@ Raw Data Directory = /mnt/qnap_home/rfinn/halpha-raw/
 | 90Prime | 2.3-m Bok | 2021-Apr-15| BOK/|
 | 90Prime | 2.3-m Bok | 2021-Apr-16| BOK/|
 | 90Prime | 2.3-m Bok | 2021-Apr-17| BOK/|
-
 | 90Prime | 2.3-m Bok | 2022-Apr-23| BOK/|
 | 90Prime | 2.3-m Bok | 2022-Apr-24| BOK/|
 | 90Prime | 2.3-m Bok | 2022-Apr-25| BOK/|
