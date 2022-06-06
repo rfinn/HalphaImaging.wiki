@@ -3,8 +3,18 @@ Raw Data Directory = /mnt/qnap_home/rfinn/halpha-raw/
 
 | Instrument | Telescope | Date | subdir |Comments |
 | ----------|--| ----|-------------------|-- |
-| HDI | 0.9-m WIYN | 2017-May | |
-| HDI | 0.9-m WIYN | 2018-May | |
+| HDI | 0.9-m WIYN | 2017-May-19 |HDI/ |
+| HDI | 0.9-m WIYN | 2017-May-20 |HDI/ |
+| HDI | 0.9-m WIYN | 2017-May-21 |HDI/ |
+| HDI | 0.9-m WIYN | 2017-May-22 |HDI/ |
+| HDI | 0.9-m WIYN | 2017-May-23 |HDI/ |
+| HDI | 0.9-m WIYN | 2017-May-24 |HDI/ |
+
+| HDI | 0.9-m WIYN | 2018-Mar-11 |HDI/ |
+| HDI | 0.9-m WIYN | 2018-Mar-12 |HDI/ |
+| HDI | 0.9-m WIYN | 2018-Mar-13 |HDI/ |
+| HDI | 0.9-m WIYN | 2018-Mar-14 |HDI/ |
+| HDI | 0.9-m WIYN | 2018-Mar-15 |HDI/ |
 | HDI | 0.9-m WIYN | 2019-May | | Instrument Failure |
 | HDI | 0.9-m WIYN | 2020-Feb-24 | HDI/|
 | HDI | 0.9-m WIYN | 2020-Feb-25 |HDI/ |
