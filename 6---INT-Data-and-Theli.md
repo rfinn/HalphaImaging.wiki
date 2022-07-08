@@ -6,3 +6,24 @@
 * These data are reduced with theli
 * reduction is completed on my linux laptop.
 
+# Reduction of 2022 Data
+I am reducing the data on the external sd drive
+```
+/media/rfinn/ssd4t/rfinn/data/INT
+```
+
+
+## Identify bad files
+
+- log is INT Observing Log in google sheets
+- made a junk folder in each day's directory
+- moved focus and bad files to junk folder
+
+## Merging data from the run
+
+- I created a folder 2022-allfiles
+- I am copying all on the non-junk files into this folder
+
+```
+cp 20220501/r16*.fit 2022-allfiles/.
+```
