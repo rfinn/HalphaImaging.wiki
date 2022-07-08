@@ -27,3 +27,6 @@ I am reducing the data on the external sd drive
 ```
 cp 20220501/r16*.fit 2022-allfiles/.
 ```
+
+## Sort Files by Type
+
