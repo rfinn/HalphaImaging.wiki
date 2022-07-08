@@ -30,3 +30,8 @@ cp 20220501/r16*.fit 2022-allfiles/.
 
 ## Sort Files by Type
 
+From the directory with all the files for a given run:
+
+```
+python ~/github/HalphaImaging/python3/INT_sort_filters.py
+```
