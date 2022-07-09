@@ -35,3 +35,5 @@ From the directory with all the files for a given run:
 ```
 python ~/github/HalphaImaging/python3/INT_sort_filters.py
 ```
+
+This creates a subdirectory for BIAS, SKYFLAT, target-r, target-Halpha, etc.
