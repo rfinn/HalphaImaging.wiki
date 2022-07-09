@@ -37,3 +37,28 @@ python ~/github/HalphaImaging/python3/INT_sort_filters.py
 ```
 
 This creates a subdirectory for BIAS, SKYFLAT, target-r, target-Halpha, etc.
+
+
+## Further Reduction with Theli v3
+
+Before starting theli, be sure to check headers - I found some BIAS frames with invalid WCS info, and it caused theli to crash
+
+```
+cd BIAS
+gethead CRVAL1 CRVAL2 *.fits
+```
+
+If they need to be reset:
+```
+sethead CRVAL1=350.0 *.fits
+sethead CVRAL2=1.0 *.fits
+```
+
+Then run
+- Calibration tasks
+  - HDU reformatting
+  - Process BIAS
+  - Process FLAT
+  - Process SCIENCE with BIAS/DARK and FLAT
+  - Binned preview
+
