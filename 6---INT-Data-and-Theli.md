@@ -25,7 +25,7 @@ I am reducing the data on the external sd drive
 - I am copying all on the non-junk files into this folder
 
 ```
-cp 20220501/r16*.fit 2022-allfiles/.
+cp 2022050?/r16*.fit 2022-allfiles/.
 ```
 
 ## Sort Files by Type
