@@ -53,6 +53,11 @@ If they need to be reset:
 sethead CRVAL1=359.926700 *.fits
 sethead CVRAL2=-0.029070 *.fits
 ```
+seems like these values still caused trouble, whereas the ones below work ok.  Not sure why...
+```
+sethead CRVAL1=350 *.fits
+sethead CVRAL2=1.0 *.fits
+```
 
 Then run
 - Calibration tasks
