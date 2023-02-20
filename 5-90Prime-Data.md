@@ -73,6 +73,29 @@
 * The first test dataset is 20220425, but I am running into errors in the first calibration step
 * more to come...
 
+## 20220423 Data
+
+### Set up for theli
+
+Move to data directory
+```
+cd /media/rfinn/hdata/BOK2022Apr/20220423/
+```
+
+Then run the script to sort into bias, flat, and targets
+```
+python ~/github/HalphaImaging/python3/BOK_01_sort_filters.py
+```
+### Start theli
+On linux laptop, call the most recent version using
+```
+theli3 &
+```
+
+* Set up the data tree.
+* Set instrument to 90Prime@Bok2.3m
+* Calibration tasks -> HDU reformatting  (NOTE: this does not seem to work if I run it from the hard drive directory.  If I move the data to the main disk drive, it works fine.  I should try starting theli from my home directory to see if that matters...)
+
 # The data
 
 I downloaded the data to the virgo vms
