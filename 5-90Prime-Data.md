@@ -15,20 +15,6 @@
   - create a mosaic using swarp
 
 
-# The data
-
-I downloaded the data to the virgo vms
-
-```
-/mnt/qnap_home/rfinn/Halpha/Bok
-```
-The data are in .fits.fz compression.  Need to uncompress the images for swarp.
-
-| Suffix | Meaning |
-|-------|-------|
-| ooi | image |
-| oow | weight map |
-| ood | data quality; non-zero should not be used |
 
 
 
@@ -79,6 +65,28 @@ The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 |Ha4 | 5x360sec | 30 min |
 | | 10x180sec |  |
 
+
+# Reducing the data with Theli
+
+* seems like the pipeline reduction has offsets between each quadrant that haven't been corrected, so I asked Mischa to help make a configuration file for 90prime@BOK2.3m
+* I am not trying to use theli to reduce the BOK 90prime data.  
+* The first test dataset is 20220425, but I am running into errors in the first calibration step
+* more to come...
+
+# The data
+
+I downloaded the data to the virgo vms
+
+```
+/mnt/qnap_home/rfinn/Halpha/Bok
+```
+The data are in .fits.fz compression.  Need to uncompress the images for swarp.
+
+| Suffix | Meaning |
+|-------|-------|
+| ooi | image |
+| oow | weight map |
+| ood | data quality; non-zero should not be used |
 
 # Data Location
 
