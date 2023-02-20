@@ -81,6 +81,25 @@ Move to data directory
 ```
 cd /media/rfinn/hdata/BOK2022Apr/20220423/
 ```
+Fix image WCS information using BOK_00_fix_wcs.py:
+```
+python ~/github/HalphaImaging/python3/BOK_00_fix_wcs.py --help
+usage: BOK_00_fix_wcs.py [-h] [--filestring FILESTRING] [--nooverwrite]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --filestring FILESTRING
+                        Prefix of image files. The default is ut. All images
+                        with ut*.fits will be operated on.
+  --nooverwrite         Default behavior is to overwrite existing files. Set
+                        this to save output as w+input_filename.
+
+```
+
+If image names start with ut, then just run:
+```
+python ~/github/HalphaImaging/python3/BOK_00_fix_wcs.py
+```
 
 Then run the script to sort into bias, flat, and targets
 ```
