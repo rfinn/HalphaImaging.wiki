@@ -113,9 +113,9 @@ theli3 &
 * Set instrument to 90Prime@Bok2.3m
 * Calibration tasks -> HDU reformatting  (NOTE: this does not seem to work if I run it from the hard drive directory. Needed to reformat external drive - does not work with FAT formatting.)
 
-## Solving for Photometric Zeropoint
+### Solving for Photometric Zeropoint
 
-Tested this on one target from 20220423 data.  The photometric offsets are much better than with pipeline data.
+Tested this on one target from 20220423 data using my script to solve for the photometric ZP using panstarrs.  The photometric offsets appear to be much better behaved than with pipeline data.
 
 ```python
 python ~/github/HalphaImaging/python3/getzp.py --image coadd.fits --filter r --instrument b --flatten 1 --norder 1
