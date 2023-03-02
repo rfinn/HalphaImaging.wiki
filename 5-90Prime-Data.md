@@ -121,6 +121,8 @@ Tested this on one target from 20220423 data.  The photometric offsets are much 
 
 I ran one round of flattening using a first-order polynomial.
 
+![image](https://user-images.githubusercontent.com/4580853/222580635-093363f5-92c5-4df9-8dd6-4466d1d0dac9.png)
+
 
 
 
