@@ -69,9 +69,7 @@
 # Reducing the data with Theli
 
 * seems like the pipeline reduction has offsets between each quadrant that haven't been corrected, so I asked Mischa to help make a configuration file for 90prime@BOK2.3m
-* I am not trying to use theli to reduce the BOK 90prime data.  
-* The first test dataset is 20220425, but I am running into errors in the first calibration step
-* more to come...
+* I am now trying to use theli to reduce the BOK 90prime data.  
 
 ## 20220423 Data
 
@@ -113,9 +111,22 @@ theli3 &
 
 * Set up the data tree.
 * Set instrument to 90Prime@Bok2.3m
-* Calibration tasks -> HDU reformatting  (NOTE: this does not seem to work if I run it from the hard drive directory.  If I move the data to the main disk drive, it works fine.  I should try starting theli from my home directory to see if that matters...)
+* Calibration tasks -> HDU reformatting  (NOTE: this does not seem to work if I run it from the hard drive directory. Needed to reformat external drive - does not work with FAT formatting.)
 
-# The data
+## Solving for Photometric Zeropoint
+
+Tested this on one target from 20220423 data.  The photometric offsets are much better than with pipeline data.
+
+![image](https://user-images.githubusercontent.com/4580853/222577853-52521c75-93fc-4159-ad64-a00b44bbb880.png)
+
+I ran one round of flattening using a first-order polynomial.
+
+
+
+
+
+
+# The pipeline data
 
 I downloaded the data to the virgo vms
 
