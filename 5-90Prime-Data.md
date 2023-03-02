@@ -117,6 +117,11 @@ theli3 &
 
 Tested this on one target from 20220423 data.  The photometric offsets are much better than with pipeline data.
 
+```python
+python ~/github/HalphaImaging/python3/getzp.py --image coadd.fits --filter r --instrument b --flatten 1 --norder 1
+
+```
+
 ![image](https://user-images.githubusercontent.com/4580853/222577853-52521c75-93fc-4159-ad64-a00b44bbb880.png)
 
 I ran one round of flattening using a first-order polynomial.
