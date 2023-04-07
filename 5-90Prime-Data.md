@@ -1,19 +1,5 @@
 # 90 Prime Data 2021
 - we observed during the spring 2021 at 90prime using the KPNO Halpha+4nm filter
-- the basic reduction was done and photometric calibration was done using the NOAO pipeline
-- I need to make mosaics and then run data through halphagui
-- I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
-
-![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
-
-- will need to revise reduction plan to:
-  - split the images by amplifier
-  - run getzp.py on each amplifier
-    - could adjust all images to the same ZP
-    - would need to scale the ivar image as well
-    - this would alleviate having to normalize in swarp (or could just let swarp do this?)
-  - create a mosaic using swarp
-
 
 
 
@@ -68,7 +54,8 @@
 
 ## The pipeline data
 
-I downloaded the data to the virgo vms
+- the basic reduction was done and photometric calibration was done by Frank Valdes using the NOAO pipeline
+- I downloaded the data to the virgo vms
 
 ```
 /mnt/qnap_home/rfinn/Halpha/Bok
@@ -124,20 +111,42 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
 ```
 
+## Issues with pipeline data
 
-# Revisiting the 2021 data in Spring 2023
+
+- I need to make mosaics and then run data through halphagui
+- I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
+
+![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
+
+- will need to revise reduction plan to:
+  - split the images by amplifier
+  - run getzp.py on each amplifier
+    - could adjust all images to the same ZP
+    - would need to scale the ivar image as well
+    - this would alleviate having to normalize in swarp (or could just let swarp do this?)
+  - create a mosaic using swarp
+
+
+## Revisiting the 2021 data in Spring 2023
 
 I have run the pipeline-reduced data through to making mosaics already, and all of the images show
-ZP offsets in the amps.  I think the best way to deal with this is to adapt `getzp.py` to work on individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly,then write the output.
+ZP offsets in the amps.  I think the best way to deal with this is to adapt `getzp.py` to work on individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly (and the ivar images),then write the output.
 
-This shouldn't add a ton of time, except that it should be run on the individual images, rather than running `getzp.py` on the mosaics only.
+* This needs to be run on the individual images before creating a mosaic, so this increases the computational time a but.
 
-I can set this up to use the HPC.
+* I can set this up to use the HPC now that Source Extractor is installed on HPC.
 
-I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
+* I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
 
-The data have 4 extensions, 1 for each amp.  Need to define the regions of each amp
+* The pipeline images have 4 extensions, 1 for each amp.  Need to define the regions of each amp.
 
+|  CCCD | NAXIS1 | NAXIS2 |
+|-------|--------|--------|
+| 1 | 4032 | 4096 |
+| 2 | 4032 | 4096 |
+| 3 | 4032 | 4096 |
+| 4 | 4032 | 4096 |
 
 # 90Prime 2022 Data
 
