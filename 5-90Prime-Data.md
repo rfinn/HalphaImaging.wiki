@@ -1,4 +1,4 @@
-# 90 Prime Data
+# 90 Prime Data 2021
 - we observed during the spring 2021 at 90prime using the KPNO Halpha+4nm filter
 - the basic reduction was done and photometric calibration was done using the NOAO pipeline
 - I need to make mosaics and then run data through halphagui
@@ -18,7 +18,7 @@
 
 
 
-# Data Summary
+## Data Summary
 
 * 33 pointings
 
@@ -66,14 +66,91 @@
 | | 10x180sec |  |
 
 
-# Reducing the data with Theli
+## The pipeline data
+
+I downloaded the data to the virgo vms
+
+```
+/mnt/qnap_home/rfinn/Halpha/Bok
+```
+The data are in .fits.fz compression.  Need to uncompress the images for swarp.
+
+| Suffix | Meaning |
+|-------|-------|
+| ooi | image |
+| oow | weight map |
+| ood | data quality; non-zero should not be used |
+
+## Data Location
+
+I have the data on the virgo vms in 
+
+```
+/mnt/qnap_home/rfinn/Halpha/Bok
+```
+
+## Scripting Reduction
+
+I made a program <href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+
+The main steps are:
+
+- combine weight image and bad pixel mask for each science image
+- subtract median from each science image
+- run swarp on each target
+- run getzp.py
+
+I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
+
+I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
+
+
+### Running step by step
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --submedian --combinemasks
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --sortfiles
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
+```
+
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
+```
+
+
+# Revisiting the 2021 data in Spring 2023
+
+I have run the pipeline-reduced data through to making mosaics already, and all of the images show
+ZP offsets in the amps.  I think the best way to deal with this is to adapt `getzp.py` to work on individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly,then write the output.
+
+This shouldn't add a ton of time, except that it should be run on the individual images, rather than running `getzp.py` on the mosaics only.
+
+I can set this up to use the HPC.
+
+I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
+
+The data have 4 extensions, 1 for each amp.  Need to define the regions of each amp
+
+
+# 90Prime 2022 Data
+
+These have not been reduced by the NOAO pipeline :(.
+
+## Reducing the data with Theli
 
 * seems like the pipeline reduction has offsets between each quadrant that haven't been corrected, so I asked Mischa to help make a configuration file for 90prime@BOK2.3m
 * I am now trying to use theli to reduce the BOK 90prime data.  
 
-## 20220423 Data
+### 20220423 Data
 
-### Set up for theli
+#### Set up for theli
 
 Move to data directory
 ```
@@ -103,7 +180,7 @@ Then run the script to sort into bias, flat, and targets
 ```
 python ~/github/HalphaImaging/python3/BOK_01_sort_filters.py
 ```
-### Start theli
+#### Start theli
 On linux laptop, call the most recent version using
 ```
 theli3 &
@@ -113,7 +190,7 @@ theli3 &
 * Set instrument to 90Prime@Bok2.3m
 * Calibration tasks -> HDU reformatting  (NOTE: this does not seem to work if I run it from the hard drive directory. Needed to reformat external drive - does not work with FAT formatting.)
 
-### Solving for Photometric Zeropoint
+#### Solving for Photometric Zeropoint
 
 Tested this on one target from 20220423 data using my script to solve for the photometric ZP using panstarrs.  The photometric offsets appear to be much better behaved than with pipeline data.
 
@@ -127,70 +204,6 @@ python ~/github/HalphaImaging/python3/getzp.py --image coadd.fits --filter r --i
 I ran one round of flattening using a first-order polynomial.
 
 ![image](https://user-images.githubusercontent.com/4580853/222580635-093363f5-92c5-4df9-8dd6-4466d1d0dac9.png)
-
-
-
-
-
-
-# The pipeline data
-
-I downloaded the data to the virgo vms
-
-```
-/mnt/qnap_home/rfinn/Halpha/Bok
-```
-The data are in .fits.fz compression.  Need to uncompress the images for swarp.
-
-| Suffix | Meaning |
-|-------|-------|
-| ooi | image |
-| oow | weight map |
-| ood | data quality; non-zero should not be used |
-
-# Data Location
-
-I have the data on the virgo vms in 
-
-```
-/mnt/qnap_home/rfinn/Halpha/Bok
-```
-
-# Scripting Reduction
-
-I made a program <href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
-
-The main steps are:
-
-- combine weight image and bad pixel mask for each science image
-- subtract median from each science image
-- run swarp on each target
-- run getzp.py
-
-I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
-
-I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
-
-
-## Running step by step
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --submedian --combinemasks
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --sortfiles
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
-```
-
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
-```
-
 
 
 
