@@ -118,7 +118,14 @@ python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_0
 - The resulting image looks good cosmetically.  Now need to create the mosaic and see how ZP behaves across FOV.
 
 
+```python
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --combinemasks --sortfiles --swarp --getzp
+```
 
+This crashes when running on r-band only, so then I enter:
+```python
+python ~/github/HalphaImaging/python3/getzp.py --image VF-20210414-BOK-VFID5541-r.fits --instrument h --filter r --normbyexptime
+```
 
 ## Scripting Reduction
 
