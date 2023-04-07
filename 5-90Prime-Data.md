@@ -75,42 +75,6 @@ I have the data on the virgo vms in
 ```
 /mnt/qnap_home/rfinn/Halpha/Bok
 ```
-
-## Scripting Reduction
-
-I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
-
-The main steps are:
-
-- combine weight image and bad pixel mask for each science image
-- subtract median from each science image
-- run swarp on each target
-- run getzp.py
-
-I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
-
-I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
-
-
-### Running step by step
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --submedian --combinemasks
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --sortfiles
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
-```
-
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
-```
-
 ## Issues with pipeline data
 
 
@@ -147,6 +111,43 @@ ZP offsets in the amps.  I think the best way to deal with this is to adapt `get
 ```python
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
 ```
+
+## Scripting Reduction
+
+I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+
+The main steps are:
+
+- combine weight image and bad pixel mask for each science image
+- subtract median from each science image
+- run swarp on each target
+- run getzp.py
+
+I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
+
+I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
+
+
+### Running step by step
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --submedian --combinemasks
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --sortfiles
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
+```
+
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
+```
+
+
 # 90Prime 2022 Data
 
 These have not been reduced by the NOAO pipeline :(.
