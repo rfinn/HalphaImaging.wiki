@@ -78,7 +78,7 @@ I have the data on the virgo vms in
 
 ## Scripting Reduction
 
-I made a program <href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
 
 The main steps are:
 
