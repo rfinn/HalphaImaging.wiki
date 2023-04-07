@@ -51,7 +51,7 @@
 |Ha4 | 5x360sec | 30 min |
 | | 10x180sec |  |
 
-
+* the data from UT 2021-04-16 is not great - I have moved it to a junk subfolder.  But I should probably
 ## The pipeline data
 
 - the basic reduction was done and photometric calibration was done by Frank Valdes using the NOAO pipeline
