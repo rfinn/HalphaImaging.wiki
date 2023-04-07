@@ -142,6 +142,11 @@ ZP offsets in the amps.  I think the best way to deal with this is to adapt `get
 | 3 | 4032 | 4096 |
 | 4 | 4032 | 4096 |
 
+
+
+```python
+python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
+```
 # 90Prime 2022 Data
 
 These have not been reduced by the NOAO pipeline :(.
