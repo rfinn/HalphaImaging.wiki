@@ -106,10 +106,11 @@ ZP offsets in the amps.  I think the best way to deal with this is to adapt `get
 | 4 | 4032 | 4096 |
 
 
-
+- I wrote a program that makes use of previous programs to subtract the sky and then scale the amps to a common zeropoint.  
 ```python
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
 ```
+- The resulting image looks good cosmetically.  Now need to create the mosaic and see how ZP behaves across FOV.
 
 ## Scripting Reduction
 
