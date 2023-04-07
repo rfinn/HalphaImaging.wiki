@@ -119,13 +119,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
 
 ![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
 
-- will need to revise reduction plan to:
-  - split the images by amplifier
-  - run getzp.py on each amplifier
-    - could adjust all images to the same ZP
-    - would need to scale the ivar image as well
-    - this would alleviate having to normalize in swarp (or could just let swarp do this?)
-  - create a mosaic using swarp
+- will need to revise reduction plan to get ZP offset for each amplifier.
 
 
 ## Revisiting the 2021 data in Spring 2023
@@ -133,9 +127,8 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
 I have run the pipeline-reduced data through to making mosaics already, and all of the images show
 ZP offsets in the amps.  I think the best way to deal with this is to adapt `getzp.py` to work on individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly (and the ivar images),then write the output.
 
-* This needs to be run on the individual images before creating a mosaic, so this increases the computational time a but.
-
-* I can set this up to use the HPC now that Source Extractor is installed on HPC.
+* This needs to be run on the individual images before creating a mosaic, so this increases the computational time a bit.
+  * I can set this up to use the HPC now that Source Extractor is installed on HPC.
 
 * I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
 
