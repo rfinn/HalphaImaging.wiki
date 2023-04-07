@@ -110,7 +110,11 @@ ZP offsets in the amps.  I think the best way to deal with this is to adapt `get
 ```python
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
 ```
+- Need to run this on each ksb image.
 - The resulting image looks good cosmetically.  Now need to create the mosaic and see how ZP behaves across FOV.
+
+
+
 
 ## Scripting Reduction
 
