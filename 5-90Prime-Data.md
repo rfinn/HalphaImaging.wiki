@@ -142,6 +142,9 @@ I tried running without doing scamp and swarp.  the mosaics come out ok, but I a
 
 I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
 
+The result!
+![Fixed amps on 90Prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/nVF-20210414-BOK-VFID5541-rgetzp-xyresidual-fitted.png)
+
 
 ### Running step by step
 
