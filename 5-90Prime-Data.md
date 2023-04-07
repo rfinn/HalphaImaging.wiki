@@ -60,7 +60,7 @@
 ```
 /mnt/qnap_home/rfinn/Halpha/Bok
 ```
-The data are in .fits.fz compression.  Need to uncompress the images for swarp.
+- The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 
 | Suffix | Meaning |
 |-------|-------|
@@ -68,6 +68,7 @@ The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 | oow | weight map |
 | ood | data quality; non-zero should not be used |
 
+- I need to make mosaics and then run data through halphagui
 ## Data Location
 
 I have the data on the virgo vms in 
@@ -77,8 +78,6 @@ I have the data on the virgo vms in
 ```
 ## Issues with pipeline data
 
-
-- I need to make mosaics and then run data through halphagui
 - I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
 
 ![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
