@@ -76,7 +76,7 @@ I have the data on the virgo vms in
 ```
 /mnt/qnap_home/rfinn/Halpha/Bok
 ```
-## Issues with pipeline data
+## Amplifier Offsets in Pipeline-reduced Data
 
 - I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
 
