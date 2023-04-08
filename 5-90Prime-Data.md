@@ -1,12 +1,10 @@
 # 90 Prime Data 2021
-- we observed during the spring 2021 at 90prime using the KPNO Halpha+4nm filter
-
-
+We observed during in March and April of 2021 with 90prime using the KPNO Halpha+4nm filter
 
 
 ## Data Summary
 
-* 33 pointings
+33 pointings
 
 | Primary Target | N_CO | Ngal |
 |-----|-----|----|
