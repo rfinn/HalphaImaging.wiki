@@ -107,6 +107,7 @@ ZP offsets in the amps.  I think the best way to deal with this is to adapt `get
 
 
 - I wrote a program that makes use of previous programs to subtract the sky and then scale the amps to a common zeropoint.  
+- Need to run this on each ksb image.
 ```python
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_075749_ooi_r_v1.fits r
@@ -114,15 +115,14 @@ python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_0
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080319_ooi_r_v1.fits r
 python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_080604_ooi_r_v1.fits r
 ```
-- Need to run this on each ksb image.
-- The resulting image looks good cosmetically.  Now need to create the mosaic and see how ZP behaves across FOV.
 
+- The resulting image looks good cosmetically.  Now need to create the mosaic and see how ZP behaves across FOV.
 
 ```python
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --combinemasks --sortfiles --swarp --getzp
 ```
 
-This crashes when running on r-band only, so then I enter:
+This crashes when running on r-band only, so then I run getzp separately:
 ```python
 python ~/github/HalphaImaging/python3/getzp.py --image VF-20210414-BOK-VFID5541-r.fits --instrument h --filter r --normbyexptime
 ```
