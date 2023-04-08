@@ -49,44 +49,47 @@ We observed during in March and April of 2021 with 90prime using the KPNO Halpha
 |Ha4 | 5x360sec | 30 min |
 | | 10x180sec |  |
 
-* the data from UT 2021-04-16 is not great - I have moved it to a junk subfolder.  But I should probably
+The data from UT 2021-04-16 is not great - I have moved it to a junk subfolder.  But I should probably keep it in the main folder and reduce it.  We can reject it at the end if the objects were observed on other dates.
+
 ## The pipeline data
 
-- the basic reduction was done and photometric calibration was done by Frank Valdes using the NOAO pipeline
-- I downloaded the data to the virgo vms
-
-```
-/mnt/qnap_home/rfinn/Halpha/Bok
-```
-- The data are in .fits.fz compression.  Need to uncompress the images for swarp.
-
+- The basic reduction was done and photometric calibration was done by Frank Valdes using the NOAO pipeline
+- Each image has 3 associated files
 | Suffix | Meaning |
 |-------|-------|
 | ooi | image |
 | oow | weight map |
 | ood | data quality; non-zero should not be used |
+- I downloaded the data to the virgo vms
+
+```
+/mnt/qnap_home/rfinn/Halpha/Bok
+```
+
+- The data are in .fits.fz compression.  Need to uncompress the images for swarp.
 
 - I need to make mosaics and then run data through halphagui
+
 ## Data Location
 
 I have the data on the virgo vms in 
 
 ```
-/mnt/qnap_home/rfinn/Halpha/Bok
+/mnt/qnap_home/rfinn/Halpha/BokNOAOPipeline/
 ```
 ## Amplifier Offsets in Pipeline-reduced Data
 
-- I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
+I made one mosaic and ran getzp on the mosaic.  You can clearly see offsets associated with the individual amplifiers
 
 ![Photometric Offsets on 90prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/image.png)
 
-- will need to revise reduction plan to get ZP offset for each amplifier.
+We need to revise reduction plan to get ZP offset for each amplifier.
 
 
 ## Revisiting the 2021 data in Spring 2023
 
 I have run the pipeline-reduced data through to making mosaics already, and all of the images show
-ZP offsets in the amps.  I think the best way to deal with this is to adapt `getzp.py` to work on individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly (and the ivar images),then write the output.
+ZP offsets in the amps.  I think the best way to deal with this is to run `getzp.py` individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly (and the ivar images),then write the output.
 
 * This needs to be run on the individual images before creating a mosaic, so this increases the computational time a bit.
   * I can set this up to use the HPC now that Source Extractor is installed on HPC.
@@ -128,6 +131,19 @@ python ~/github/HalphaImaging/python3/getzp.py --image VF-20210414-BOK-VFID5541-
 **The result!**
 
 ![Fixed amps on 90Prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/nVF-20210414-BOK-VFID5541-rgetzp-xyresidual-fitted.png)
+
+So now I need to repeat this on all galaxies.  I will run this on grawp.
+
+* 185 r-band images
+* 252 ooi Halpha images
+
+
+### Create a script to run these in parallel
+```
+rfinn@localhost:/mnt/qnap_home/rfinn/Halpha/BokNOAOPipeline$ ls ksb*ooi*v1.fits > all_ksb_images
+```
+
+
 
 ## Scripting Reduction
 
