@@ -132,7 +132,7 @@ python ~/github/HalphaImaging/python3/getzp.py --image VF-20210414-BOK-VFID5541-
 
 ![Fixed amps on 90Prime](https://github.com/rfinn/HalphaImaging/blob/master/wiki_images/nVF-20210414-BOK-VFID5541-rgetzp-xyresidual-fitted.png)
 
-So now I need to repeat this on all galaxies.  I will run this on grawp.
+So now I need to repeat this on all galaxies.  I will run this on grawp. (This didn't work in true parallel mode b/c the nodes can't query panstarrs.  I will have to adapt the code if I want to run the 2022 data through this so that the catalogs are downloaded first on virgo, and then the code can run in parallel.)
 
 * 185 r-band images
 * 252 ooi Halpha images
@@ -152,7 +152,7 @@ I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/pyt
 The main steps are:
 
 - combine weight image and bad pixel mask for each science image
-- subtract median from each science image
+- (DON'T DO THIS NOW - MEDIAN IS ALREADY SUBTRACTED) <s>subtract median from each science image</s>
 - run swarp on each target
 - run getzp.py
 
@@ -163,21 +163,22 @@ I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.
 
 ### Running step by step
 
+Updating after doing median subtraction and zeropoint adjustments
 ```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --submedian --combinemasks
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --sortfiles
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
 ```
 
 ```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --swarp
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
 
 
 ```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb --getzp
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
 ```
 
 
