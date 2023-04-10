@@ -7,41 +7,41 @@ We observed during in March and April of 2021 with 90prime using the KPNO Halpha
 33 pointings
 
 | Primary Target | N_CO | Ngal | Comments |
-|-----|-----|----|
-|VFID0422 | 2 | 3 | 
-|VFID0501 | 1|1 |
-|VFID0520 | 1 | 7 |
-|VFID0638 | 2 | 2 |
-|VFID0788 | 1 | 7 |
-|VFID1538 | 1 | 4 | 
-|VFID1573 | 5 (1) | 13 (5) |
-|VFID1728 | 1 | 2 |
-|VFID1821 | 2 | 7 |
-|VFID1844 | 1 | 2 |
-|VFID1901 | 1 | 2 |
-|VFID2068 | 3 | 13 (12) |
-|VFID2303 | 2 | 2|
-|VFID2357 | 2 | 3 |
-|VFID2484 | 3 (1) | 9 (6) |
-|VFID2488 | 1 | 5 |
-|VFID2593 | 2 | 5 |
-|VFID2621 | 1 | 6 |
-|VFID2704 | 2 | 7 |
-|VFID2911 | 1 | 5 |
-|VFID2947 | 1 | 1 |
-|VFID2997 | 2 | 4 |
-|VFID3106 | 2 | 3 |
-|VFID3299 | 1 | 2 |
-|VFID3459 | 3 | 5 |
-|VFID3780 | 1 | 2 |
-|VFID4796 | 1 | 4 |
-|VFID4894 | 2 | 7 |
-|VFID5541 | 1 | 5 |
-|VFID5695 | 1 | 5 |
-|VFID6253 | 2 | 4 |
-|VFID6406 | 2 | 15 | 
+|-----|-----|----| --|
+|VFID0422 | 2 | 3 | |
+|VFID0501 | 1|1 ||
+|VFID0520 | 1 | 7 ||
+|VFID0638 | 2 | 2 ||
+|VFID0788 | 1 | 7 ||
+|VFID1538 | 1 | 4 | |
+|VFID1573 | 5 (1) | 13 (5) ||
+|VFID1728 | 1 | 2 ||
+|VFID1821 | 2 | 7 ||
+|VFID1844 | 1 | 2 ||
+|VFID1901 | 1 | 2 ||
+|VFID2068 | 3 | 13 (12) ||
+|VFID2303 | 2 | 2||
+|VFID2357 | 2 | 3 ||
+|VFID2484 | 3 (1) | 9 (6) ||
+|VFID2488 | 1 | 5 ||
+|VFID2593 | 2 | 5 ||
+|VFID2621 | 1 | 6 ||
+|VFID2704 | 2 | 7 ||
+|VFID2911 | 1 | 5 ||
+|VFID2947 | 1 | 1 ||
+|VFID2997 | 2 | 4 ||
+|VFID3106 | 2 | 3 ||
+|VFID3299 | 1 | 2 ||
+|VFID3459 | 3 | 5 ||
+|VFID3780 | 1 | 2 ||
+|VFID4796 | 1 | 4 ||
+|VFID4894 | 2 | 7 ||
+|VFID5541 | 1 | 5 ||
+|VFID5695 | 1 | 5 ||
+|VFID6253 | 2 | 4 ||
+|VFID6406 | 2 | 15 || 
 ||| |
-| Total | | |
+| Total | | ||
 
 |Filter | Exposures | Exptime |
 |---|---|---| 
