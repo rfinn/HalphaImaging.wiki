@@ -6,7 +6,7 @@ We observed during in March and April of 2021 with 90prime using the KPNO Halpha
 
 33 pointings
 
-| Primary Target | N_CO | Ngal |
+| Primary Target | N_CO | Ngal | Comments |
 |-----|-----|----|
 |VFID0422 | 2 | 3 | 
 |VFID0501 | 1|1 |
