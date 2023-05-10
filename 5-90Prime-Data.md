@@ -93,6 +93,7 @@ ZP offsets in the amps.  I think the best way to deal with this is to run `getzp
 
 * This needs to be run on the individual images before creating a mosaic, so this increases the computational time a bit.
   * I can set this up to use the HPC now that Source Extractor is installed on HPC.
+  * Actually, this is not so easy because the HPC is not connected to web and can't run web queries.  This is a coding project for another day...
 * Individual images still have the sky, and the sky level is quite uniform between amps and ccds.  I should subtract the sky first, and then get zp offsets.  This way, when I adjust the counts in each amp, the sky levels shouldn't have discontinuities.
 
 * I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
