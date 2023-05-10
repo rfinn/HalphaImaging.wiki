@@ -55,11 +55,13 @@ The data from UT 2021-04-16 is not great - I have moved it to a junk subfolder. 
 
 - The basic reduction was done and photometric calibration was done by Frank Valdes using the NOAO pipeline
 - Each image has 3 associated files
+
 | Suffix | Meaning |
 |-------|-------|
 | ooi | image |
 | oow | weight map |
 | ood | data quality; non-zero should not be used |
+
 - I downloaded the data to the virgo vms
 
 ```
