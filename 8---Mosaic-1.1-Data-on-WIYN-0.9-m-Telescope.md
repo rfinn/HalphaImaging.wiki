@@ -40,3 +40,5 @@ gethead CRVAL1 CRVAL2 *.fits
 ```
 theli3 &
 ```
+
+* configuration file for MOSAIC@WIYN0.9m is not correct - this file has only 8 chips instead of 16.  Contact Mischa to see if he can generate a new one.
