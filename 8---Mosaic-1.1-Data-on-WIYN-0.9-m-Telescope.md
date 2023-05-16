@@ -22,5 +22,21 @@
 
 ### Sort Files by Type
 
-I updated the script `INT_sort_filters.py` to make `MOSAIC_sort_filters.py`
+* I updated the script `INT_sort_filters.py` to make `MOSAIC_sort_filters.py`
+* need to update the header keywords to reflect the mosaic data.
 
+### Further Reduction with Theli v3
+
+* checked bias frames to make sure WCS info was present.
+
+```
+cd BIAS
+gethead CRVAL1 CRVAL2 *.fits
+```
+
+* everything looks ok
+
+* start theli3
+```
+theli3 &
+```
