@@ -1,0 +1,26 @@
+# Mosaic Data
+
+## April 2011 Run
+
+* We have mosaic data covering the Virgo III filament from R. Koopmann.  The data are from 2011, 2012, 2013 and were taken with the Mosaic 1.1 camera. 
+
+* Becky reduced this with IRAF, and there seemed to be some remaining flatfielding/illumination/chip offsets.  I am going to reduce a test dataset with theli to compare the results.
+
+* I am using the data from 20110403 and 20110404.  I recreated the observing logs from the printed logs that get generated automatically while at the telescope.  The spreadsheet for the logs is [here](https://docs.google.com/spreadsheets/d/1NaWwmQmGTvsl6Sk-Nn2JMtiDeAC1HD5N4Dui2z5eNxM/edit?usp=sharing).
+
+### Identify bad files
+
+* I moved bad images AND standard star images to junk subfolders.  I will be using PANSTARRS to solve for the ZP, so I won't be using the standard stars.
+
+### Merging data from the run
+
+* I copied data from 2011-04-03 and 2011-04-04 to one directory
+
+```
+/media/rfinn/hdata/MOSAIC1-1/20110403-04/
+```
+
+### Sort Files by Type
+
+I updated the script `INT_sort_filters.py` to make `MOSAIC_sort_filters.py`
+
