@@ -3,6 +3,7 @@
 from `(base) rfinn@virgof:/media/rfinn/hdata/coadds/all-virgo-coadds `
 
 ```
+ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2022/*.fits .
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/*.fits .
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/*.fits .
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-HDI/*.fits .
