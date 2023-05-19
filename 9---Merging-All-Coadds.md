@@ -9,7 +9,13 @@ ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/*.fits .
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-HDI/*.fits .
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-BOK-2021-pipeline/*.fits .
 ```
+## Build PSF images
 
+```
+cd /media/rfinn/hdata/psf-images
+python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/ --int 
+python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/ --int
+```
 ## Run getzp for all galaxies
 
 Wrote batch_getzp.py to run this on all of the coadds.
