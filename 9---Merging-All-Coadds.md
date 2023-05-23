@@ -28,7 +28,7 @@ python ~/github/HalphaImaging/python3/batch_getzp.py
 
 Get filter ratio, and save plot in plots/ subdirectory
 
-TODO: UPDATE INSTRUCTIONS AND BUILD CODE TO BATCH PROGRAM
+TODO: UPDATE INSTRUCTIONS AND BUILD CODE TO BATCH FILTER RATIO PROGRAM
 
 ## Build Web Pages
 
