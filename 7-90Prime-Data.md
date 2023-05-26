@@ -164,6 +164,8 @@ I tried running without doing scamp and swarp.  the mosaics come out ok, but I a
 I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  It could be a color term in the 90prime filters?
 
 
+
+
 ### Running step by step
 
 Updating after doing median subtraction and zeropoint adjustments
@@ -184,12 +186,15 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
 ```
 
+NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
 
 # 90Prime 2022 Data
 
-These have not been reduced by the NOAO pipeline :(.
+Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
 
-## Reducing the data with Theli
+# Reducing the 90Prime data with Theli
+
+_this is outdated now - going to use the pipeline reduction instead_
 
 * seems like the pipeline reduction has offsets between each quadrant that haven't been corrected, so I asked Mischa to help make a configuration file for 90prime@BOK2.3m
 * I am now trying to use theli to reduce the BOK 90prime data.  
