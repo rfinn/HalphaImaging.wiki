@@ -190,9 +190,25 @@ NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE,
 
 # 90Prime 2022 Data
 
-Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
+* Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
+* Received processed data on 2023-05-30, although this was just the r-band data.   Still need to get the Halpha data.
+* stepping through the post-pipeline reduction.
 
-# Reducing the 90Prime data with Theli
+### Check object names 
+
+```
+gethead OBJECT *ooi*.fits.fz
+```
+
+There are some frames with no object name, but I think these are just focus frames that I didn't remove.  I will move these to an inactive subfolder.
+
+### Fix amp offsets
+
+```
+BOK_fixamps_wrapper.py
+```
+
+## Reducing the 90Prime data with Theli
 
 _this is outdated now - going to use the pipeline reduction instead_
 
