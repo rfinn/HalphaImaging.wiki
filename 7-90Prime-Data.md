@@ -202,6 +202,14 @@ gethead OBJECT *ooi*.fits.fz
 
 There are some frames with no object name, but I think these are just focus frames that I didn't remove.  I will move these to an inactive subfolder.
 
+### Funpack the images
+
+```
+funpack *.fits.fz
+```
+
+This takes a while, so be patient...
+
 ### Fix amp offsets
 
 ```
