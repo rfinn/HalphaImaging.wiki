@@ -188,6 +188,8 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getz
 
 NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
 
+
+
 # 90Prime 2022 Data
 
 * Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
@@ -213,7 +215,7 @@ This takes a while, so be patient...
 ### Fix amp offsets
 
 ```
-BOK_fixamps_wrapper.py
+python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 ```
 
 ## Reducing the 90Prime data with Theli
