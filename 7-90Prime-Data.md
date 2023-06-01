@@ -191,7 +191,7 @@ NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE,
 # 90Prime 2022 Data
 
 * Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
-* Received processed data on 2023-05-30, although this was just the r-band data.   Still need to get the Halpha data.
+* Received processed data on 2023-05-30, although this was just the r-band data.   Received Halpha data on 2023-05-31.
 * stepping through the post-pipeline reduction.
 
 ### Check object names 
