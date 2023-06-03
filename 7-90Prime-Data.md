@@ -218,6 +218,32 @@ This takes a while, so be patient...
 python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 ```
 
+
+### Running step by step
+
+Updating after doing median subtraction and zeropoint adjustments
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
+```
+
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
+```
+
+NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
+
+
+
+
 ## Reducing the 90Prime data with Theli
 
 _this is outdated now - going to use the pipeline reduction instead_
