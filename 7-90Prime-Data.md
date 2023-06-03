@@ -230,6 +230,8 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --com
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
 ```
 
+#### Run Swarp
+
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
