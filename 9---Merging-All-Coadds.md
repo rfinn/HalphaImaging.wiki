@@ -36,9 +36,9 @@ python ~/github/halphagui/batch_filterratio.py
 You can edit ```inames``` at the beginning to run just on BOK images, for example.  
 
 ## Build Web Pages
+From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 
 ```
-cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/Virgo/programs/build_web_coadds2.py
 ```
 
