@@ -10,7 +10,7 @@ cp ../virgo-coadds-INT-2022/*.fits .
 cp ../virgo-coadds-INT-2019-Jun/*.fits .
 cp ../virgo-coadds-INT-2019-Feb/*.fits .
 cp ../virgo-coadds-HDI/*.fits .
-cp ../virgo-coadds-BOK-2021-pipeline/*.fits .
+cp ../virgo-coadds-BOK-all/*.fits .
 ```
 
 ```
