@@ -43,7 +43,8 @@ python ~/github/Virgo/programs/build_web_coadds2.py
 ```
 
 ## Build Webpage Index
-TODO: UPDATE THE INSTRUCTIONS HERE!!!
+Run from ```/data-pool/Halpha/html-dev/cutouts``` directory
+
 ```
-/home/rfinn/github/Virgo/programs/build_coadd_index.py
+python ~/github/Virgo/programs/build_coadd_index.py
 ```
