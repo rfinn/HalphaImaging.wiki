@@ -15,6 +15,7 @@ ln -s /media/rfinn/hdata/coadds/virgo-coadds-BOK-2021-pipeline/*.fits .
 cd /media/rfinn/hdata/psf-images
 python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/ --int 
 python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/ --int
+python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/virgo-coadds-BOK-all/ --bok
 ```
 ## Run getzp for all galaxies
 
@@ -28,7 +29,11 @@ python ~/github/HalphaImaging/python3/batch_getzp.py
 
 Get filter ratio, and save plot in plots/ subdirectory
 
-TODO: UPDATE INSTRUCTIONS AND BUILD CODE TO BATCH FILTER RATIO PROGRAM
+Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
+```
+python ~/github/halphagui/batch_filterratio.py
+```
+You can edit ```inames``` at the beginning to run just on BOK images, for example.  
 
 ## Build Web Pages
 
