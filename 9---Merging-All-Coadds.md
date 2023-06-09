@@ -1,6 +1,17 @@
 ## Create a directory containing all of the coadds
 
+On draco, I am copying all of the coadds to the all-virgo-coadds directory, rather than creating symbolic links.
+
+
 from `(base) rfinn@virgof:/media/rfinn/hdata/coadds/all-virgo-coadds `
+
+```
+cp ../virgo-coadds-INT-2022/*.fits .
+cp ../virgo-coadds-INT-2019-Jun/*.fits .
+cp ../virgo-coadds-INT-2019-Feb/*.fits .
+cp ../virgo-coadds-HDI/*.fits .
+cp ../virgo-coadds-BOK-2021-pipeline/*.fits .
+```
 
 ```
 ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2022/*.fits .
