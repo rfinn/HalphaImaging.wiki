@@ -13,11 +13,11 @@ Prior to ingesting MOSAIC imaging, we have 215 pointings
 | BOK | r| 66 |
 | BOK | Ha4 | 66 |
 
- <div class="alert">
-  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-  This is an alert box.
-</div> 
-* Must be that some INT pointings have both Halpha and Ha6657.  Need to check on this.
+* Must be that some INT pointings have both Halpha and Ha6657. 
+
+| WARNING: Need to check on this.  |
+| --- |
+
   
 ## Create a directory containing all of the coadds
 
