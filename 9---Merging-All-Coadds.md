@@ -13,6 +13,7 @@ Prior to ingesting MOSAIC imaging, we have 215 pointings
 | BOK | r| 66 |
 | BOK | Ha4 | 66 |
 
+* Must be that some INT pointings have both Halpha and Ha6657.  Need to check on this.
   
 ## Create a directory containing all of the coadds
 
@@ -63,6 +64,8 @@ Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 python ~/github/halphagui/batch_filterratio.py
 ```
 You can edit ```inames``` at the beginning to run just on BOK images, for example.  
+
+Results: got 211 figures in the plots-filterratio directory.  So the process failed for 4 image pairs.
 
 ## Build Web Pages
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
