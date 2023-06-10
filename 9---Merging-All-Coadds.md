@@ -1,3 +1,19 @@
+## Overview
+
+Prior to ingesting MOSAIC imaging, we have 215 pointings
+
+| Telescope | Filter | Nimage | 
+|----|----|---|
+| HDI | R | 20 |  
+| HDI | r| 12 | 
+| HDI | ha4 | 32 |
+| INT | r | 117 |
+| INT | Halpha | 107 | 
+| INT |  Ha6657 |11 |
+| BOK | r| 66 |
+| BOK | Ha4 | 66 |
+
+  
 ## Create a directory containing all of the coadds
 
 On draco, I am copying all of the coadds to the all-virgo-coadds directory, rather than creating symbolic links.
