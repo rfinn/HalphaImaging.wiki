@@ -1,6 +1,6 @@
 ## Overview
 
-Prior to ingesting MOSAIC imaging, we have 215 pointings
+Prior to ingesting MOSAIC imaging, we have 215 r/R pointings
 
 | Telescope | Filter | Nimage | 
 |----|----|---|
