@@ -217,6 +217,11 @@ funpack *.fits.fz
 
 This takes a while, so be patient...
 
+
+### Subtract Median
+
+NEED TO ADD STEPS HERE
+
 ### Fix amp offsets
 
 ```
