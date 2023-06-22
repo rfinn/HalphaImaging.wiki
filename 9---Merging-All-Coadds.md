@@ -100,3 +100,10 @@ Run from ```/data-pool/Halpha/html-dev/cutouts``` directory
 ```
 python ~/github/Virgo/programs/build_coadd_index.py
 ```
+
+## Rsync files to facultyweb
+
+```
+rsync -avz coadds facultyweb.siena.edu:public_html/virgo/.
+
+```
