@@ -71,6 +71,11 @@ You can edit ```inames``` at the beginning to run just on BOK images, for exampl
 
 Results: got 211 figures in the plots-filterratio directory.  So the process failed for 4 image pairs.
 
+### Getting Filter Ratio and Create CS images for one Image
+Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
+```
+python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-20210417-VFID2484-r.fits
+```
 
 | TODO: Need to find 4 images for which filter ratio code failed.  |
 | --- |
