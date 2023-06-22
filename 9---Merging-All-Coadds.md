@@ -76,7 +76,18 @@ Results: got 211 figures in the plots-filterratio directory.  So the process fai
 | --- |
 
 ## Build Web Pages
+
+### Build All Pages
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
+
+```
+python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha/coadds/all-virgo-coadds/VF-126.689+25.476-INT-20190208-lmp010-r-shifted.fits
+
+```
+
+
+### Build One Page
+Sometimes a page won't build for a given coadd, so I need to try building just one page to see what is going wrong.
 
 ```
 python ~/github/Virgo/programs/build_web_coadds2.py
