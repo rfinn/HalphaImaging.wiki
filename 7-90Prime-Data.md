@@ -93,11 +93,16 @@ We need to revise reduction plan to get ZP offset for each amplifier.
 I have run the pipeline-reduced data through to making mosaics already, and all of the images show
 ZP offsets in the amps.  I think the best way to deal with this is to run `getzp.py` individual 90Prime images.  The program already has the offsets between instrument and panstarrs across the FOV.  I need to calculate the offset in each amp region, scale the data accordingly (and the ivar images),then write the output.
 
-* This needs to be run on the individual images before creating a mosaic, so this increases the computational time a bit.
-  * I can set this up to use the HPC now that Source Extractor is installed on HPC.
-  * Actually, this is not so easy because the HPC is not connected to web and can't run web queries.  This is a coding project for another day...
+### Subtract Sky
 * Individual images still have the sky, and the sky level is quite uniform between amps and ccds.  I should subtract the sky first, and then get zp offsets.  This way, when I adjust the counts in each amp, the sky levels shouldn't have discontinuities.
 
+I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+
+--submedian
+
+### Calculate offsets between amps
+
+* This needs to be run on the individual images before creating a mosaic, so this increases the computational time a bit.
 * I want to have one target to use for testing.  Using VFID5541 from 2021-04-14.  Starting with r.  Testing is on laptop:/media/rfinn/hdata/BOK2021pipeline/getzp_test/.
 
 * The pipeline images have 4 extensions, 1 for each amp.  Need to define the regions of each amp.
@@ -150,7 +155,7 @@ rfinn@localhost:/mnt/qnap_home/rfinn/Halpha/BokNOAOPipeline$ ls ksb*ooi*v1.fits 
 
 ## Scripting Reduction
 
-I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.
 
 The main steps are:
 
