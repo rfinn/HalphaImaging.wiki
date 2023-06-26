@@ -75,6 +75,11 @@ cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/HalphaImaging/python3/batch_getzp.py
 ```
 
+On draco, run:
+```
+cd /data-pool/Halpha/coadds/all-virgo-coadds/
+python ~/github/HalphaImaging/python3/batch_getzp.py
+```
 I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 ## Get Filter Ratios
 
