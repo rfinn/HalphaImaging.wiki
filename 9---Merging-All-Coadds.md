@@ -84,6 +84,7 @@ python ~/github/HalphaImaging/python3/batch_getzp.py
 To run on BOK images only (like after I rebuilt the coadds a second time...)
 ```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
+mv *BOK*.cat BOK_SEcats/.
 python ~/github/HalphaImaging/python3/batch_getzp.py BOK
 ```
 
