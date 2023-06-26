@@ -44,7 +44,7 @@ ln -s /media/rfinn/hdata/coadds/virgo-coadds-BOK-2021-pipeline/*.fits .
 ## Build PSF images
 
 ```
-cd /media/rfinn/hdata/psf-images
+cd /data-pool/Halpha/psf-images
 python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/ --int 
 python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/ --int
 python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/virgo-coadds-BOK-all/ --bok
