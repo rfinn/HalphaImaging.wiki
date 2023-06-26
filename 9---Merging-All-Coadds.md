@@ -15,6 +15,7 @@ Prior to ingesting MOSAIC imaging, we have 215 r/R pointings
 | BOK | Ha4 | 66 |
 
 * missing one r-band that is not shifted :(
+
 ** It must be that some INT pointings have both Halpha and Ha6657. 
 
 | TODO: Need to check on this INT pointings.  |
