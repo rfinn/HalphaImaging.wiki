@@ -61,6 +61,11 @@ directory, so the correct command is
 ```
 python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/all-virgo-coadds/ --bok
 ```
+
+| TODO: Rebuilding PSF images failed on BOK the second time through.  Need to figure out why.  |
+| --- |
+
+
 ## Run getzp for all galaxies
 
 Wrote batch_getzp.py to run this on all of the coadds.
