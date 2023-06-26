@@ -110,7 +110,7 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-
 | TODO: Need to find ~~4~~ 2 images for which filter ratio code failed.  |
 | --- |
 * 2 were BOK images where the r-band and Halpha images were taken on different dates.
-* need to locate the second 2
+* need to locate the second 2 ~~4~~
 ## Build Web Pages
 
 ### Build All Pages
