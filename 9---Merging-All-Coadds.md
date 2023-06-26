@@ -107,9 +107,10 @@ Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-20210417-VFID2484-r.fits
 ```
 
-| TODO: Need to find 4 images for which filter ratio code failed.  |
+| TODO: Need to find -4- 2 images for which filter ratio code failed.  |
 | --- |
-
+* 2 were BOK images where the r-band and Halpha images were taken on different dates.
+* need to locate the second 2
 ## Build Web Pages
 
 ### Build All Pages
@@ -121,6 +122,13 @@ python ~/github/Virgo/programs/build_web_coadds2.py
 ```
 
 
+### Build BOK Pages only
+I remade the bok coadds and so just want to rebuild their pages:
+
+From html directory (```/data-pool/Halpha/html-dev/```), run the following:
+```
+python ~/github/Virgo/programs/build_web_coadds2.py --bok
+```
 ### Build One Page
 Sometimes a page won't build for a given coadd, so I need to try building just one page to see what is going wrong.
 
