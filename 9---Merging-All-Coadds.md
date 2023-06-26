@@ -107,7 +107,7 @@ Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-20210417-VFID2484-r.fits
 ```
 
-| TODO: Need to find -4- 2 images for which filter ratio code failed.  |
+| TODO: Need to find ~~4~~ 2 images for which filter ratio code failed.  |
 | --- |
 * 2 were BOK images where the r-band and Halpha images were taken on different dates.
 * need to locate the second 2
