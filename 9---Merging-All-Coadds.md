@@ -49,6 +49,15 @@ python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/
 python ~/github/halphagui/batch_buildpsf.py --coaddir /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/ --int
 python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/virgo-coadds-BOK-all/ --bok
 ```
+
+When rebuilding the BOK coadds for a second time, I copied the coadds right to the 
+```
+/data-pool/Halpha/all-virgo-coadds/ 
+```
+directory, so the correct command is 
+```
+python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/all-virgo-coadds/ --bok
+```
 ## Run getzp for all galaxies
 
 Wrote batch_getzp.py to run this on all of the coadds.
