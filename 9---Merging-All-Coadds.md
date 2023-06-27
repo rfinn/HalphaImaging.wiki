@@ -161,10 +161,9 @@ cd ../../coadds/all-virgo-coadds
 rm VF-173.556+33.913-BOK-20210418-VFID2621*.cat
 python ~/github/HalphaImaging/python3/getzp.py --image VF-173.556+33.913-BOK-20210418-VFID2621-r.fits --instrument b --filter r
 python ~/github/HalphaImaging/python3/getzp.py --image VF-173.556+33.913-BOK-20210418-VFID2621-Ha4.fits --instrument b --filter ha
+mv VF-173.556+33.913-BOK-20210418-VFID2621*.cat SEcats_getzp/.
 
-rm VF-173.556+33.913-BOK-20210418-VFID2621*.cat
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-173.556+33.913-BOK-20210418-VFID2621-r.fits
-
 
 cd ../../html_dev/
 python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha/coadds/all-virgo-coadds/VF-173.556+33.913-BOK-20210418-VFID2621-r.fits 
