@@ -176,6 +176,13 @@ mv VF-173.556+33.913-BOK-20210418-VFID2621*.cat SEcats_getzp/.
 
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-173.556+33.913-BOK-20210418-VFID2621-r.fits
 ```
+cd /data-pool/Halpha/psf-images
+```
+Run program on one image, but be sure to give the full path
+```
+python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo-coadds/VF-246.890+21.523-BOK-20220426-VFID3598-Ha4.fits --bok
+
+```
 
 Then build page
 ```
