@@ -185,6 +185,4 @@ python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha
 
 ```
 rsync -avz coadds facultyweb.siena.edu:public_html/virgo/.
-
-
 ```
