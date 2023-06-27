@@ -164,10 +164,15 @@ python ~/github/HalphaImaging/python3/getzp.py --image VF-173.556+33.913-BOK-202
 mv VF-173.556+33.913-BOK-20210418-VFID2621*.cat SEcats_getzp/.
 
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-173.556+33.913-BOK-20210418-VFID2621-r.fits
+```
 
+NOTE: you won't get the Next and Previous links when building one web page at a time, until I fix that...
+```
 cd ../../html_dev/
 python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha/coadds/all-virgo-coadds/VF-173.556+33.913-BOK-20210418-VFID2621-r.fits 
+```
 
+```
 rsync -avz coadds facultyweb.siena.edu:public_html/virgo/.
 
 
