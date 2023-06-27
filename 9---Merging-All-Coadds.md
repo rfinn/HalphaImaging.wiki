@@ -168,7 +168,7 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-173.556+33.913-BOK-
 cd ../../html_dev/
 python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha/coadds/all-virgo-coadds/VF-173.556+33.913-BOK-20210418-VFID2621-r.fits 
 
-
+rsync -avz coadds facultyweb.siena.edu:public_html/virgo/.
 
 
 ```
