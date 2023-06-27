@@ -62,6 +62,17 @@ directory, so the correct command is
 python ~/github/halphagui/batch_buildpsf.py --coaddir /data-pool/Halpha/coadds/all-virgo-coadds/ --bok
 ```
 
+### Run buildpsf.py on one image
+move to psf dir
+```
+cd /data-pool/Halpha/psf-images
+```
+Run program on one image, but be sure to give the full path
+```
+python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo-coadds/VF-246.890+21.523-BOK-20220426-VFID3598-Ha4.fits --bok
+
+```
+
 | TODO: Rebuilding PSF images failed on BOK the second time through.  Need to figure out why.  |
 | --- |
 
