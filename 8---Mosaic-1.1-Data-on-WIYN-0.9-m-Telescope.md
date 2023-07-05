@@ -42,3 +42,7 @@ theli3 &
 ```
 
 * configuration file for MOSAIC@WIYN0.9m is not correct - this file has only 8 chips instead of 16.  Contact Mischa to see if he can generate a new one.
+
+
+# NEW APPROACH
+2023-06-28 - Just going to run getzp with flatten to see if it works ok.
