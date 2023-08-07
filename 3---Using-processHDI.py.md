@@ -1,4 +1,4 @@
-## update HalphaImaging repository ##
+## Update Your HalphaImaging git repository ##
 
 ```
 cd ~/github/HalphaImaging
