@@ -13,7 +13,7 @@ cd ~/github
 git clone https://github.com/rfinn/HalphaImaging.git
 ```
 
-## make a list of junk files ##
+## Make a list of junk files ##
 
 This could be pointing check, saturated sky flats, tracking problem, etc.
 
@@ -29,8 +29,23 @@ b 0100-0153
 
 
 
-## move junk files ##
+## Move junk files ##
+I use the program uat_mvjunk.py to move the bad files into a subdirectory called junk.
 
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py --help
+usage: uat_mvjunk.py [-h] [--filename FILENAME]
+
+Reads in images numbers and moves images to a subdirectory called junk. File should contain 4 digit numbers that uniquely identify the image. Ranges can be specified on one line
+using a dash. For example: 0001 0034-0042
+
+options:
+  -h, --help           show this help message and exit
+  --filename FILENAME  file containing list of 4-digit image numbers to move to junk. Default filename is junkfiles.
+
+```
+
+To run the program, move to the data directory for a particular night and type:
 ```
 
 python ~/github/HalphaImaging/python3/uat_mvjunk.py
