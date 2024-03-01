@@ -49,7 +49,6 @@ python ~/github/HalphaImaging/processHDI.py --uat --trim --zap --groupflat --fla
 ```
 
 
-```
 
 ## 2015a Data
 
