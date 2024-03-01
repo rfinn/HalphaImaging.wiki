@@ -45,7 +45,7 @@ python ~/github/HalphaImaging/python3/uat_mvjunk.py
 ```
 
 ```
-python ~/github/HalphaImaging/processHDI.py --trim --zap --groupflat --flatwdome --fixheader 
+python ~/github/HalphaImaging/processHDI.py --uat --trim --zap --groupflat --flatwdome --fixheader 
 ```
 
 
