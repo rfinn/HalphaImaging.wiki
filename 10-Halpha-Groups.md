@@ -15,8 +15,11 @@ Processing the Halpha imaging for the group survey.
 Running the following commands
 
 ```
-cd /data-pool/HalphaGroups/hdi/kpno2014/20140423
 conda activate virgo
+```
+
+```
+cd /data-pool/HalphaGroups/hdi/kpno2014/20140423
 ```
 
 ```
