@@ -2,8 +2,7 @@ Processing the Halpha imaging for the group survey.
 
 # HDI
 
-* Becky has made a file in each directory that contains the list of bad/junk files
-* Should I pool all of the files from a given run, or reduce each night separately???  On `Using processHDI.py` page, I pool data from a given run for Virgo, so I will stick with that.
+* Should I pool all of the files from a given run, or reduce each night separately???  On `Using processHDI.py` page, I pool data from a given run for Virgo after flatfielding is done, so I will stick with that.
 
 
 ## 2014a Data
@@ -11,7 +10,14 @@ Processing the Halpha imaging for the group survey.
 * Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
 * starting with `kpno2014/20140423/`
 
-### Pre-Checks
+### Move junk files
+Becky has made a file in each directory that contains the list of bad/junk files, so I should just have to run the following (after we updated the code to handle shorter file numbers in the junkfiles file.
+
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py
+```
+
+### Pre-Checks on the Headers
 
 Make sure the filter names are consistent.  
 ```
@@ -41,9 +47,7 @@ conda activate virgo
 cd /data-pool/HalphaGroups/hdi/kpno2014/20140423
 ```
 
-```
-python ~/github/HalphaImaging/python3/uat_mvjunk.py
-```
+
 
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --trim --zap --groupflat --flatwdome --fixheader 
