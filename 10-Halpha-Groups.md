@@ -10,6 +10,16 @@ Processing the Halpha imaging for the group survey.
 * Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
 * starting with `kpno2014/20140423/`
 
+### Activate conda and move to appropriate directory
+
+```
+conda activate virgo
+```
+
+```
+cd /data-pool/HalphaGroups/hdi/kpno2014/20140423
+```
+
 ### Move junk files
 Becky has made a file in each directory that contains the list of bad/junk files, so I should just have to run the following (after we updated the code to handle shorter file numbers in the junkfiles file.
 
