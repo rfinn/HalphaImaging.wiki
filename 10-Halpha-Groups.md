@@ -39,13 +39,6 @@ python ~/github/HalphaImaging/python3/uat_copy_header.py --image dztrc6771t0069o
 ### Command Sequence
 Running the following commands
 
-```
-conda activate virgo
-```
-
-```
-cd /data-pool/HalphaGroups/hdi/kpno2014/20140423
-```
 
 
 
