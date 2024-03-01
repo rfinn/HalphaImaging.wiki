@@ -11,6 +11,19 @@ Processing the Halpha imaging for the group survey.
 * Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
 * starting with `kpno2014/20140423/`
 
+### Pre-Checks
+
+Make sure the filter names are consistent.  In 2014-04-23, we lost contact with the telescope, and some images didn't have anything for FILTER1 and FILTER2.  These probably also have issues with RA and DEC.
+```
+gethead FILTER1 FILTER2 CMMTOBS c*.fits
+```
+
+Check that coordinates are present (could be an issue if we lost contact with telescope).
+```
+gethead RASTRNG DECSTRNG c*.fits
+```
+
+
 ### Command Sequence
 Running the following commands
 
@@ -30,6 +43,8 @@ python ~/github/HalphaImaging/python3/uat_mvjunk.py
 python ~/github/HalphaImaging/processHDI.py --trim --zap --groupflat --flatwdome --fixheader 
 ```
 
+
+```
 
 ## 2015a Data
 
