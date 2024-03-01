@@ -1,4 +1,4 @@
-# All Halpha Data Taken To Date
+# All Halpha Data Taken for Virgo To Date
 Raw Data Directory = /mnt/qnap_home/rfinn/halpha-raw/
 
 | Instrument | Telescope | Date | subdir |Comments |
