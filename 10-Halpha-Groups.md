@@ -13,12 +13,13 @@ Processing the Halpha imaging for the group survey.
 
 ### Pre-Checks
 
-Make sure the filter names are consistent.  In 2014-04-23, we lost contact with the telescope, and some images didn't have anything for FILTER1 and FILTER2.  These probably also have issues with RA and DEC.
+Make sure the filter names are consistent.  
 ```
 gethead FILTER1 FILTER2 CMMTOBS c*.fits
 ```
+In 2014-04-23, we lost contact with the telescope, and some images didn't have anything for FILTER1 and FILTER2.  These probably also have issues with RA and DEC.
 
-Check that coordinates are present (could be an issue if we lost contact with telescope).
+To check that coordinates are present (could be an issue if we lost contact with telescope):
 ```
 gethead RASTRNG DECSTRNG c*.fits
 ```
