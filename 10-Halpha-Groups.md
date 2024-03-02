@@ -53,7 +53,7 @@ Running the following commands
 
 
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --trim --zap --groupflat --flatwdome --fixheader 
+python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
 ```
 
 
