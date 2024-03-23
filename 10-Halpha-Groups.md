@@ -1,9 +1,13 @@
 Processing the Halpha imaging for the group survey.
 
+
 # HDI
 
 * Should I pool all of the files from a given run, or reduce each night separately???  On `Using processHDI.py` page, I pool data from a given run for Virgo after flatfielding is done, so I will stick with that.
 
+## Fixing images with error in CMMTOBS
+* I use CMMTOBS to get the filter for each image
+* Becky checked and identified images with bad values (more in notes doc)
 
 ## 2014a Data
 
