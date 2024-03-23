@@ -50,7 +50,7 @@ If you find images that need to be fixed, you can use the following program to r
 python ~/github/HalphaImaging/python3/uat_copy_header.py --image dztrc6771t0069o00.fits --ref dztrc6771t0063o00.fits --fixall
 ```
 
-### Command Sequence
+### processHDI.py Command Sequence
 Running the following commands
 
 
