@@ -60,6 +60,14 @@ Running the following commands
 python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
 ```
 
+### Merging image from all nights of a run
+
+```
+cd /data-pool/HalphaGroups/hdi/kpno2014
+mkdir allnights
+mv 2014042?/hz*.fits allnights/.
+```
+
 
 
 ## 2015a Data
