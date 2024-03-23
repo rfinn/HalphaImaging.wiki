@@ -68,7 +68,12 @@ mkdir allnights
 mv 2014042?/hz*.fits allnights/.
 ```
 
+Then run Source Extractor:
+```
+python ~/github/HalphaImaging/processHDI.py --uat --se --filestring z
+```
 
+Run scamp
 
 ## 2015a Data
 
