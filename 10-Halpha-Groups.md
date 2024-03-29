@@ -68,12 +68,51 @@ mkdir allnights
 mv 2014042?/hz*.fits allnights/.
 ```
 
+### Create combined images
+
+#### Source Extractor
 Then run Source Extractor:
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
 ```
 
+#### Scamp
 Run scamp
+
+Check output
+
+```
+rfinn@draco:/data-pool/HalphaGroups/hdi/kpno2014/allnights$ wc -l N*_R
+   3 N5846_h01_R
+   1 NRGb032-01_R
+   3 NRGb041-h01_R
+   2 NRGb041_R
+   1 NRGb076_h01_R
+   5 NRGb076_R
+   9 NRGb151-h01_R
+   5 NRGb151_R
+   7 NRGb206_R
+   1 NRGb301-03_R
+   5 NRGb301-h02_R
+   5 NRGb301_R
+   7 NRGb331_R
+   1 NRGb385-h02_R
+   5 NRGb385_R
+   5 NRGs272_h01_R
+   4 NRGs331_h01-weirdo_R
+  69 total
+```
+
+Some files have only one image.  Will ask Becky about this
+#### Swarp
+Run swarp
+
+Skipping median subtraction for now, just to get a first look at the combined images.
+
+```
+ls N_R > swarp_input
+
+```
 
 ## 2015a Data
 
