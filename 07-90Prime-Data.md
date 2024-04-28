@@ -191,6 +191,33 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
 ```
 
+## Aligning Images
+
+On draco, 
+
+```
+cd /data-pool/Halpha/coadds/BOK-coadds-v0
+ls *Ha4.fits > Ha4_filelist
+wc -l Ha4_filelist
+```
+
+should have 66 files
+
+
+Then to test with one galaxy
+
+```
+python ~/github/HalphaImaging/python3/BOK_align_images.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
+```
+
+and then run using parallel:
+
+```
+parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images.py  :::: Ha4_filelist
+```
+
+This will create an r-shifted.fits and shifted weight image.  Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
+
 NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
 
 
