@@ -191,34 +191,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
 ```
 
-## Aligning Images
 
-On draco, 
-
-```
-cd /data-pool/Halpha/coadds/BOK-coadds-v0
-ls *Ha4.fits > Ha4_filelist
-wc -l Ha4_filelist
-```
-
-should have 66 files
-
-
-Then to test with one galaxy
-
-```
-python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
-```
-
-and then run using parallel:
-
-```
-parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  :::: Ha4_filelist
-```
-
-This will create an r-shifted.fits and shifted weight image.  Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
-
-NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
 
 
 
@@ -281,6 +254,58 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getz
 NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
 
 
+# Aligning Images
+
+Finally closing the loop on a long-known problem regarding the alignment of the BOK r and halpha images.  They look good if you align by the WCS, but not when aligning by pixel.  My solution is to reproject the r-band data on the Halpha data.  We are already doing this with the INT images.  This also makes me wonder if we should be doing with with the HDI images as well.  It could be that it's not as obvious with HDI because of the smaller FOV.
+
+On draco, 
+
+```
+cd /data-pool/Halpha/coadds/BOK-coadds-v0
+ls *Ha4.fits > Ha4_filelist
+wc -l Ha4_filelist
+```
+
+Should have 66 files in the Ha4_filelist
+
+
+Then to test with one galaxy
+
+```
+python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
+```
+NOTE: This takes about 90 sec for one image.
+
+Run the full sample using parallel:
+
+```
+parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  :::: Ha4_filelist
+```
+
+This will create an r-shifted.fits and shifted weight image.  Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
+
+
+## Issues
+
+```
+FileNotFoundError: [Errno 2] No such file or directory: 'VF-246.890+21.522-BOK-20220425-VFID3598-r.fits'
+
+
+FileNotFoundError: [Errno 2] No such file or directory: 'VF-266.477+58.350-BOK-20220428-VFID0783-r.fits'
+
+```
+
+```
+ETA: 296s Left: 38 AVG: 8.39s  local:38/28/100%/12.2s WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59693.311853 from DATE-OBS'. [astropy.wcs.wcs]
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59693.323002 from DATE-OBS'. [astropy.wcs.wcs]
+Killed
+
+```
+
+Not sure if this is working...
+
+
+# #####################################
 
 
 ## Reducing the 90Prime data with Theli
