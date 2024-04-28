@@ -207,13 +207,13 @@ should have 66 files
 Then to test with one galaxy
 
 ```
-python ~/github/HalphaImaging/python3/BOK_align_images.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
+python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
 ```
 
 and then run using parallel:
 
 ```
-parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images.py  :::: Ha4_filelist
+parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  :::: Ha4_filelist
 ```
 
 This will create an r-shifted.fits and shifted weight image.  Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
