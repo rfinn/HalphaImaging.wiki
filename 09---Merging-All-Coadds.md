@@ -102,7 +102,9 @@ python ~/github/HalphaImaging/python3/batch_getzp.py BOK
 I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 ## Get Filter Ratios
 
-Get filter ratio, and save plot in plots/ subdirectory
+Get filter ratio, and save plot in plots/ subdirectory.
+
+*As of 2024-05-22, we have 225 coadds.*
 
 ### Run using gnu parallel
 
