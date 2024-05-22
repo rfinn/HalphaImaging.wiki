@@ -112,6 +112,8 @@ Get filter ratio, and save plot in plots/ subdirectory.
 parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-bok-coadds.csv
 ```
 
+Results 2024-05-22: got 225 plots in the `plots-filterratio` directory.  So all images are accounted for!
+
 ### Run in slow motion
 Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 ```
@@ -121,13 +123,15 @@ You can edit ```inames``` at the beginning to run just on BOK images, for exampl
 
 Results: got 211 figures in the plots-filterratio directory.  So the process failed for 4 image pairs.
 
+
 ### Getting Filter Ratio and Create CS images for one Image
 Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 ```
 python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-20210417-VFID2484-r.fits
 ```
 
-| TODO: Need to find ~~4~~ 2 images for which filter ratio code failed.  |
+*Keeping notes below.  Some of the issues were due to different size in halpha and r-band images.  Fixed this in `INT_align_images.py`.*
+| TODONE: Need to find ~~4~~ 2 images for which filter ratio code failed.  |
 | --- |
 * 2 were BOK images where the r-band and Halpha images were taken on different dates.
 * need to locate the second 2 ~~4~~
