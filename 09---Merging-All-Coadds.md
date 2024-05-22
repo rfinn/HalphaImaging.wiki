@@ -104,6 +104,13 @@ I then move all SE catalogs to a subdirectory.  These are the catalogs run on ea
 
 Get filter ratio, and save plot in plots/ subdirectory
 
+### Run using gnu parallel
+
+```
+parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-bok-coadds.csv
+```
+
+### Run in slow motion
 Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 ```
 python ~/github/halphagui/batch_filterratio.py
