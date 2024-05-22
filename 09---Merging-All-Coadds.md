@@ -162,16 +162,16 @@ python ~/github/Virgo/programs/build_web_coadds2.py --oneimage /data-pool/Halpha
 ```
 
 ## Build Webpage Index
-Run from ```/data-pool/Halpha/html-dev/cutouts``` directory
+Run from `/data-pool/Halpha/html-dev/coadds` directory
 
 ```
 python ~/github/Virgo/programs/build_coadd_index.py
 ```
 
-## Rsync files to facultyweb
+## Rsync files to fitsxfr
 
 ```
-rsync -avz coadds facultyweb.siena.edu:public_html/virgo/.
+rsync -avz coadds fitsxfr.siena.edu:/var/html/www/fits/virgo/. 
 
 ```
 
