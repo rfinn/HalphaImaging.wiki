@@ -308,7 +308,7 @@ Not sure if this is working...
 # #####################################
 
 
-## Reducing the 90Prime data with Theli
+# Reducing the 90Prime data with Theli
 
 _this is outdated now - going to use the pipeline reduction instead_
 
