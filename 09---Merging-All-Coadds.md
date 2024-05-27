@@ -100,6 +100,11 @@ python ~/github/HalphaImaging/python3/batch_getzp.py BOK
 ```
 
 I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
+
+```
+mkdir SE_ZP_cats
+mv *BOK*cat SE_ZP_cats
+```
 ## Get Filter Ratios
 
 Get filter ratio, and save plot in plots/ subdirectory.
@@ -112,9 +117,17 @@ Get filter ratio, and save plot in plots/ subdirectory.
 parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-bok-coadds.csv
 ```
 
+
 Results 2024-05-22: got 225 plots in the `plots-filterratio` directory.  So all images are accounted for!
 
-### Run in slow motion
+
+2024-05-27: rerunning after fixing some issues with BOK images, and it seems to be running slow!  Oh wait, a bunch just finished, so maybe it's ok.  I will record time here for future reference.
+
+```
+ETA: 318s Left: 43 AVG: 7.48s  local:43/23/100%/8.7s 
+```
+
+### If you want to run in slow motion
 Run from the directory with the coadds /data-pool/Halpha/coadds/all-virgo-coadds
 ```
 python ~/github/halphagui/batch_filterratio.py
@@ -135,6 +148,7 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-
 | --- |
 * 2 were BOK images where the r-band and Halpha images were taken on different dates.
 * need to locate the second 2 ~~4~~
+
 ## Build Web Pages
 
 ### Build All Pages
