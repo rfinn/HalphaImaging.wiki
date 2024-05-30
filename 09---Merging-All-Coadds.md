@@ -98,6 +98,7 @@ cd /data-pool/Halpha/coadds/all-virgo-coadds/
 mv *BOK*.cat BOK_SEcats/.
 python ~/github/HalphaImaging/python3/batch_getzp.py BOK
 ```
+NOTE: This took quite a while to rerun on the BOK images, and I'm not sure why.  In part this is because it was remeasuring the ZP for the `r.fits` and `r-shifted.fits`, but I still think it should have run faster.  I should rewrite to use `parallel`.
 
 I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 
