@@ -75,6 +75,17 @@ Then run Source Extractor:
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
 ```
+TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
+
+
+
+#### Measure PSF 
+TODO - add code here to run PSFEx
+
+#### Convolve Images to a Common PSF 
+
+TODO - add code here to perform convolution to match PSF FWHM
+
 
 #### Scamp
 Run scamp
