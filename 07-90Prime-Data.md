@@ -187,7 +187,7 @@ python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 
 # Scripting Reduction
 
-Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.
+Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.  I moved both the 2021 and 2022 data to `draco:/data-pool/Halpha/processed/BOK2021-22/', and I run the remaining steps on the combined 2021-2022 datasets.
 
 The main steps are:
 
