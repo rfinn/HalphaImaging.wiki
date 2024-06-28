@@ -151,50 +151,6 @@ So now I need to repeat this on all galaxies.  I will run this on grawp. (This d
 rfinn@localhost:/mnt/qnap_home/rfinn/Halpha/BokNOAOPipeline$ ls ksb*ooi*v1.fits > all_ksb_images
 ```
 
-
-
-## Scripting Reduction
-
-Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.
-
-The main steps are:
-
-- combine weight image and bad pixel mask for each science image
-- (DON'T DO THIS NOW - MEDIAN IS ALREADY SUBTRACTED) <s>subtract median from each science image</s>
-- run swarp on each target
-- run getzp.py
-
-I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
-
-I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  _It could be a color term in the 90prime filters? - need to check this now that I have implemented Matteo's color transformations._ 
-
-
-
-
-### Running step by step
-
-Updating after doing median subtraction and zeropoint adjustments
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
-```
-
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
-```
-
-
-
-
-
 # 90Prime 2022 Data
 
 * Frank Valdes is reducing these data with the pipeline.  I did try with theli, but I don't have a solution for the crosstalk.
@@ -227,6 +183,51 @@ NEED TO ADD STEPS HERE
 ```
 python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 ```
+
+
+## Scripting Reduction
+
+Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.
+
+The main steps are:
+
+- combine weight image and bad pixel mask for each science image
+- (DON'T DO THIS NOW - MEDIAN IS ALREADY SUBTRACTED) <s>subtract median from each science image</s>
+- run SE
+- run scamp
+- run swarp on each target
+- run getzp.py
+
+I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
+
+I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  _It could be a color term in the 90prime filters? - need to check this now that I have implemented Matteo's color transformations._ 
+
+
+
+<!--
+### Running step by step
+
+Updating after doing median subtraction and zeropoint adjustments
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
+```
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
+```
+-->
+
+
+
+
 
 
 ### Running step by step
@@ -329,6 +330,7 @@ Not sure if this is working...
 # #####################################
 
 
+<!--
 # Reducing the 90Prime data with Theli
 
 _this is outdated now - going to use the pipeline reduction instead_
@@ -393,7 +395,7 @@ I ran one round of flattening using a first-order polynomial.
 
 ![image](https://user-images.githubusercontent.com/4580853/222580635-093363f5-92c5-4df9-8dd6-4466d1d0dac9.png)
 
-
+-->
 
 
 
