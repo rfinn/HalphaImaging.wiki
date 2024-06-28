@@ -240,6 +240,10 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --scam
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
 
+> [!NOTE]
+> This take a long time!  Can rewrite to use gnu parallel, but I think swarp is already multithreaded, so it's not clear to me how
+> much we will gain from gnu parallel.  Probably can't be worse...
+
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
 
