@@ -240,14 +240,16 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --com
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
 ```
 
-### Run SE
-*NOTE: updated code to copy SE config files b/c symbolic links don't work between different partitions*
+#### Run SE
+
+> [!NOTE] 
+> NOTE: 2024-Jun-27, updated code to copy SE config files b/c symbolic links don't work between different partitions
 
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --se
 ```
 
-### Run Scamp
+#### Run Scamp
 
 
 > [!NOTE]  
