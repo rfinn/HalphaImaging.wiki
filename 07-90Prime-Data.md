@@ -243,15 +243,18 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
 
+### Get Photometric ZP Using PANSTARRS as Reference
 
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
 ```
 
-NOTE: THIS NEEDS TO BE UPDATED.  R AND HALPHA COADDS HAVE DIFFERENT PIXEL SCALE, SO WE NEED TO ALIGN R-BAND IMAGE TO HALPHA IMAGE.
-
 
 # Aligning Images
+
+> [!NOTE]
+> NOTE: Revisit this after reconstructing coadds in June 2024 (with fixed focal plane in scamp).  It might not be necessary to align images if the new scamp results are better.  A test case of one indicates that the images are aligned w/out having to shift the r-band image.  Need to run coadds through, build webpages, and then examine the results to see if the alignment issue is fixed.
+
 
 Finally closing the loop on a long-known problem regarding the alignment of the BOK r and halpha images.  They look good if you align by the WCS, but not when aligning by pixel.  My solution is to reproject the r-band data on the Halpha data.  We are already doing this with the INT images.  This also makes me wonder if we should be doing with with the HDI images as well.  It could be that it's not as obvious with HDI because of the smaller FOV.
 
