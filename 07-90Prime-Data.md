@@ -249,8 +249,8 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --se
 
 ### Run Scamp
  <div class="alert">
-  <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-  NOTE: updated default.scamp.BOK in June 2024 to use fixed focal plane rather than loose.
+  <span class="closebtn" onclick="this.parentElement.style.display='none';">NOTE: updated default.scamp.BOK in June 2024 to use fixed focal plane rather than loose.</span>
+  
 </div> 
 
 ```
