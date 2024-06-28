@@ -185,7 +185,7 @@ python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 ```
 
 
-## Scripting Reduction
+# Scripting Reduction
 
 Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.
 
@@ -204,8 +204,8 @@ I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.
 
 
 
-<!--
-### Running step by step
+
+## Running step by step
 
 Updating after doing median subtraction and zeropoint adjustments
 ```
@@ -216,32 +216,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --com
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
 ```
 
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
-```
--->
-
-
-
-
-
-
-### Running step by step
-
-Updating after doing median subtraction and zeropoint adjustments
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
-```
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
-```
-
-#### Run SE
+### Run SE
 
 > [!NOTE] 
 > NOTE: 2024-Jun-27, updated code to copy SE config files b/c symbolic links don't work between different partitions
@@ -250,7 +225,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sort
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --se
 ```
 
-#### Run Scamp
+### Run Scamp
 
 
 > [!NOTE]  
@@ -259,7 +234,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --se
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --scamp
 ```
-#### Run Swarp
+### Run Swarp
 
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
