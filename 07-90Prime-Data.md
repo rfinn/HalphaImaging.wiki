@@ -96,9 +96,8 @@ ZP offsets in the amps.  I think the best way to deal with this is to run `getzp
 ### Subtract Sky
 * Individual images still have the sky, and the sky level is quite uniform between amps and ccds.  I should subtract the sky first, and then get zp offsets.  This way, when I adjust the counts in each amp, the sky levels shouldn't have discontinuities.
 
-I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
+ I made a program <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the post-pipeline reduction.
 
---submedian
 
 ### Calculate offsets between amps
 
@@ -131,7 +130,7 @@ python ~/github/HalphaImaging/python3/BOK_pipeline_fixampoffsets.py ksb_210414_0
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --combinemasks --sortfiles --swarp --getzp
 ```
 
-This crashes when running on r-band only, so then I run getzp separately:
+* This crashes when running on r-band only, so then I run getzp separately:
 ```python
 python ~/github/HalphaImaging/python3/getzp.py --image VF-20210414-BOK-VFID5541-r.fits --instrument h --filter r --normbyexptime
 ```
