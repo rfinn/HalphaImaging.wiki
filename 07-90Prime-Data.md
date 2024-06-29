@@ -295,7 +295,7 @@ ETA: 446s Left: 44 AVG: 10.82s  local:44/22/100%/13.8s
 ETA: 0s Left: 0 AVG: 19.18s  local:0/66/100%/20.2s 
 ```
 > [!WARNING]
-> Not sure why the `Killed` message is appearing.  This did not appear when I ran it on one image only.
+> Not sure why the `Killed` message is appearing.  This did not appear when I ran it on one image only.  Apparently, this does not play nice with gnu parallel.  Might have to run these serially :(
 
 Checked and only 22 images finished correctly
 
