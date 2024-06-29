@@ -315,7 +315,7 @@ but still got `Killed` message.
 
 ```
 
-### Run Image Shifting in Serial
+## Run Image Shifting in Serial
 Sadly, this takes a very long time, approximately 90s/image x 66 images = 99 min :(
 ```
 (virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ python ~/github/HalphaImaging/python3/BOK_call_align_images_serially.py Ha4_filelist
