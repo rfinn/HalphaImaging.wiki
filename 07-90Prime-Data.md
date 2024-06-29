@@ -184,9 +184,9 @@ python ~/github/HalphaImaging/python3/BOK_fixamps_wrapper.py
 ```
 
 
-# Scripting Reduction
+# Scripting The Remaining Reduction Steps
 
-Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.  I moved both the 2021 and 2022 data to `draco:/data-pool/Halpha/processed/BOK2021-22/', and I run the remaining steps on the combined 2021-2022 datasets.
+Then continue with reduction using  <a href="https://github.com/rfinn/HalphaImaging/blob/master/python3/BOK_run_swarp.py">BOK_run_swarp.py</a> that handles the remaining steps.  I moved both the 2021 and 2022 data to `draco:/data-pool/Halpha/processed/BOK2021-22/`, and I run the remaining steps on the combined 2021-2022 datasets.
 
 The main steps are:
 
@@ -197,7 +197,7 @@ The main steps are:
 - run swarp on each target
 - run getzp.py
 
-I tried running without doing scamp and swarp.  the mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
+I tried running without doing scamp and swarp.  The mosaics come out ok, but I am having issues with swarp not propagating keywords into the coadd header.  In addition, the coadded images are not normalized by exposure time.  So I could to try running SE and scamp, and then swarp, to see if swarp behaves more predictably.
 
 I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.263 whereas the pipeline has 20.361.  I am now going to run swarp on the whole dataset and see if this offset persists, or if this is just one point.  Would much prefer to have a closer agreement.  I can follow up with Frank if the offsets persist for all images.  _It could be a color term in the 90prime filters? - need to check this now that I have implemented Matteo's color transformations._ 
 
