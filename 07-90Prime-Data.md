@@ -297,6 +297,14 @@ ETA: 0s Left: 0 AVG: 19.18s  local:0/66/100%/20.2s
 > [!WARNING]
 > Not sure why the `Killed` message is appearing.  This did not appear when I ran it on one image only.
 
+Checked and only 22 images finished correctly
+
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ ls *r-shifted.fits |wc -l
+22
+
+```
+
 * This will create an r-shifted.fits and shifted weight image.  
 * TODONE - Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
 
