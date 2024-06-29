@@ -276,7 +276,10 @@ Then to test with one galaxy
 ```
 python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  VF-172.650+35.671-BOK-20210417-VFID2484-Ha4.fits
 ```
-NOTE: This takes about 90 sec for one image.
+* NOTE: This takes about 90 sec for one image.
+* This will create an r-shifted.fits and shifted weight image.  
+* TODONE - Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
+
 
 Run the full sample using parallel:
 
@@ -306,16 +309,18 @@ parallel --eta --j 25% python ~/github/HalphaImaging/python3/BOK_align_images_wr
 ```
 but still got `Killed` message.  
 
-
-
 ```
 (virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ ls *r-shifted.fits |wc -l
 22
 
 ```
 
-* This will create an r-shifted.fits and shifted weight image.  
-* TODONE - Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
+### Run Image Shifting in Serial
+Sadly, this takes a very long time, approximately 90s/image x 66 images = 99 min :(
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ python ~/github/HalphaImaging/python3/BOK_call_align_images_serially.py Ha4_filelist
+```
+
 
 
 ## Issues
