@@ -259,7 +259,7 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getz
 # Aligning Images
 
 > [!NOTE]
-> NOTE: Revisit this after reconstructing coadds in June 2024 (with fixed focal plane in scamp).  It might not be necessary to align images if the new scamp results are better.  A test case of one indicates that the images are aligned w/out having to shift the r-band image.  Need to run coadds through, build webpages, and then examine the results to see if the alignment issue is fixed.
+> NOTE: Revisit this after reconstructing coadds in June 2024 (with fixed focal plane in scamp).  It might not be necessary to align images if the new scamp results are better.  A test case of one indicates that the images are aligned w/out having to shift the r-band image.  Need to run coadds through, build webpages, and then examine the results to see if the alignment issue is fixed. *However, the second test case indicated that shifting is still required.*
 
 
 Finally closing the loop on a long-known problem regarding the alignment of the BOK r and halpha images.  They look good if you align by the WCS, but not when aligning by pixel.  My solution is to reproject the r-band data on the Halpha data.  We are already doing this with the INT images.  This also makes me wonder if we should be doing with with the HDI images as well.  It could be that it's not as obvious with HDI because of the smaller FOV.
@@ -267,7 +267,7 @@ Finally closing the loop on a long-known problem regarding the alignment of the 
 On draco, 
 
 ```
-cd /data-pool/Halpha/coadds/BOK-coadds-v0
+cd /data-pool/Halpha/processed/BOK2021-22
 ls *Ha4.fits > Ha4_filelist
 wc -l Ha4_filelist
 ```
@@ -288,7 +288,17 @@ Run the full sample using parallel:
 parallel --eta python ~/github/HalphaImaging/python3/BOK_align_images_wrapper.py  :::: Ha4_filelist
 ```
 
-This will create an r-shifted.fits and shifted weight image.  Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
+Timing information: 
+```
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59288.464342 from DATE-OBS'. [astropy.wcs.wcs]
+Killed
+ETA: 446s Left: 44 AVG: 10.82s  local:44/22/100%/13.8s 
+```
+> [!WARNING]
+> Not sure why the `Killed` message is appearing...
+
+* This will create an r-shifted.fits and shifted weight image.  
+* TODONE - Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
 
 
 ## Issues
@@ -301,16 +311,17 @@ FileNotFoundError: [Errno 2] No such file or directory: 'VF-266.477+58.350-BOK-2
 
 ```
 
+
+
+
+
+# Copy Images to Coadd Directory
+
+In draco
 ```
-ETA: 296s Left: 38 AVG: 8.39s  local:38/28/100%/12.2s WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59693.311853 from DATE-OBS'. [astropy.wcs.wcs]
-WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59693.323002 from DATE-OBS'. [astropy.wcs.wcs]
-Killed
-
+cd /data-pool/Halpha/processed/BOK2021-22
+cp VF*Ha4
 ```
-
-Not sure if this is working...
-
-
 # #####################################
 
 
