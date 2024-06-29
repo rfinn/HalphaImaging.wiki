@@ -295,7 +295,7 @@ Killed
 ETA: 446s Left: 44 AVG: 10.82s  local:44/22/100%/13.8s 
 ```
 > [!WARNING]
-> Not sure why the `Killed` message is appearing...
+> Not sure why the `Killed` message is appearing.  This did not appear when I ran it on one image only.
 
 * This will create an r-shifted.fits and shifted weight image.  
 * TODONE - Need to update downstream code to look for shifted BOK r-band images rather than `r.fits`.
