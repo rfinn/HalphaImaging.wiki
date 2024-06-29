@@ -251,12 +251,6 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
 
-### Get Photometric ZP Using PANSTARRS as Reference
-
-```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --getzp
-```
-
 
 # Aligning Images
 
@@ -324,10 +318,20 @@ In draco
 cd /data-pool/Halpha/processed/BOK2021-22
 cp VF*Ha4
 ```
-# #####################################
+
+
+
+### Get Photometric ZP Using PANSTARRS as Reference
+
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py  --getzp
+```
+
+
 
 
 <!--
+# #####################################
 # Reducing the 90Prime data with Theli
 
 _this is outdated now - going to use the pipeline reduction instead_
