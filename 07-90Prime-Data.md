@@ -236,8 +236,11 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --scam
 ```
 ### Run Swarp
 
+<!--
 > [!WARNING]
-> I did not remove the coadds from 2023 before rerunning swarp in 2024.  Need to check the results b/c the names might be different (slight offset in positions) and there could be duplicates.  When swarp is finished, check for remaining coadds from 2023 and remove them.
+> DONE I did not remove the coadds from 2023 before rerunning swarp in 2024.  Need to check the results b/c the names might be different (slight offset in positions) and there could be duplicates.  When swarp is finished, check for remaining coadds from 2023 and remove them.
+-->
+
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
