@@ -1,7 +1,7 @@
 # 90 Prime Data 2021
 We observed during in March and April of 2021 with 90prime using the KPNO Halpha+4nm filter
 
-
+<!--
 ## Data Summary
 
 33 pointings
@@ -42,7 +42,7 @@ We observed during in March and April of 2021 with 90prime using the KPNO Halpha
 |VFID6406 | 2 | 15 || 
 ||| |
 | Total | | ||
-
+-->
 |Filter | Exposures | Exptime |
 |---|---|---| 
 |r | 5x120sec | 10 min | 
