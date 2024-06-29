@@ -290,6 +290,10 @@ WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 59288.464342
 Killed
 ETA: 446s Left: 44 AVG: 10.82s  local:44/22/100%/13.8s 
 ```
+
+```
+ETA: 0s Left: 0 AVG: 19.18s  local:0/66/100%/20.2s 
+```
 > [!WARNING]
 > Not sure why the `Killed` message is appearing.  This did not appear when I ran it on one image only.
 
@@ -316,7 +320,8 @@ FileNotFoundError: [Errno 2] No such file or directory: 'VF-266.477+58.350-BOK-2
 In draco
 ```
 cd /data-pool/Halpha/processed/BOK2021-22
-cp VF*Ha4
+cp VF*Ha4*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
+cp VF*r*shifted*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
 ```
 
 
@@ -327,7 +332,18 @@ cp VF*Ha4
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py  --getzp
 ```
 
+To run using gnu parallel:
 
+```
+cd /data-pool/Halpha/coadds/all-virgo-coadds/
+ls VF*BOK*Ha4.fits > BOK_Ha4_filelist
+ls VF*BOK*r-shifted.fits > BOK_r_filelist
+```
+
+Then to run getzp
+```
+parallel --eta python ~/github/HalphaImaging/python3/getzp
+```
 
 
 <!--
