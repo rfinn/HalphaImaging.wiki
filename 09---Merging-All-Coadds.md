@@ -108,6 +108,10 @@ mv *BOK*cat SE_ZP_cats
 ```
 ## Get Filter Ratios
 
+> [!NOTE]
+> If the SE catalogs from getzp are still in the directory, filterratio will try to use those and the program will fail.
+
+
 Get filter ratio, and save plot in plots/ subdirectory.
 
 *As of 2024-05-22, we have 225 coadds.*
