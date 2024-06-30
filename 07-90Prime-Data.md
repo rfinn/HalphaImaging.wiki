@@ -323,7 +323,7 @@ Sadly, this takes a very long time, approximately 90s/image x 66 images = 99 min
 
 
 
-## Issues
+### Issues
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: 'VF-246.890+21.522-BOK-20220425-VFID3598-r.fits'
@@ -337,7 +337,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'VF-266.477+58.350-BOK-2
 
 
 
-# Copy Images to Coadd Directory
+## Copy Images to Coadd Directory
 
 In draco
 ```
@@ -348,24 +348,12 @@ cp VF*r*shifted*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
 
 
 
-### Get Photometric ZP Using PANSTARRS as Reference
+## Get Photometric ZP Using PANSTARRS as Reference
 
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py  --getzp
 ```
 
-To run using gnu parallel:
-
-```
-cd /data-pool/Halpha/coadds/all-virgo-coadds/
-ls VF*BOK*Ha4.fits > BOK_Ha4_filelist
-ls VF*BOK*r-shifted.fits > BOK_r_filelist
-```
-
-Then to run getzp
-```
-parallel --eta python ~/github/HalphaImaging/python3/getzp
-```
 
 
 <!--
