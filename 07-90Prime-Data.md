@@ -252,7 +252,7 @@ So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to
 
 
 
-# Aligning Images
+### Aligning Images
 
 > [!NOTE]
 > NOTE: Revisit this after reconstructing coadds in June 2024 (with fixed focal plane in scamp).  It might not be necessary to align images if the new scamp results are better.  A test case of one indicates that the images are aligned w/out having to shift the r-band image.  Need to run coadds through, build webpages, and then examine the results to see if the alignment issue is fixed. *However, the second test case indicated that shifting is still required.*
@@ -315,7 +315,7 @@ but still got `Killed` message.
 
 ```
 
-## Run Image Shifting in Serial
+### Run Image Shifting in Serial
 Sadly, this takes a very long time, approximately 90s/image x 66 images = 99 min :(
 ```
 (virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ python ~/github/HalphaImaging/python3/BOK_call_align_images_serially.py Ha4_filelist
@@ -323,7 +323,7 @@ Sadly, this takes a very long time, approximately 90s/image x 66 images = 99 min
 
 
 
-### Issues
+#### Issues
 
 ```
 FileNotFoundError: [Errno 2] No such file or directory: 'VF-246.890+21.522-BOK-20220425-VFID3598-r.fits'
