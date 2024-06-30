@@ -188,6 +188,10 @@ From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 parallel --eta python ~/github/Virgo/programs/build_web_coadds2.py --oneimage :::: virgo-bok-coadds-fullpath.txt
 ```
 
+Timing information:
+```
+ETA: 0s Left: 0 AVG: 0.33s  local:0/66/100%/0.5s
+```
 The following is w/out using gnu parallel:
 ```
 python ~/github/Virgo/programs/build_web_coadds2.py --bok
