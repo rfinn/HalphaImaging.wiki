@@ -254,6 +254,10 @@ So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to
 
 ### Aligning Images
 
+> [!WARNING]
+> This does not work in parallel - skip to the next section.
+
+
 > [!NOTE]
 > NOTE: Revisit this after reconstructing coadds in June 2024 (with fixed focal plane in scamp).  It might not be necessary to align images if the new scamp results are better.  A test case of one indicates that the images are aligned w/out having to shift the r-band image.  Need to run coadds through, build webpages, and then examine the results to see if the alignment issue is fixed. *However, the second test case indicated that shifting is still required.*
 
