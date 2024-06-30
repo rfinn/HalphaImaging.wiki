@@ -215,8 +215,7 @@ python ~/github/Virgo/programs/build_coadd_index.py
 ## Rsync files to fitsxfr
 
 ```
-rsync -avz coadds fitsxfr.siena.edu:/var/html/www/fits/virgo/. 
-
+rsync -avz coadds fitsxfr.siena.edu:/var/www/html/fits/virgo/. 
 ```
 
 # Rebuild coadd and then all the way through webpage
