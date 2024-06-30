@@ -155,8 +155,23 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-172.650+35.671-BOK-
 * need to locate the second 2 ~~4~~
 
 ## Build Web Pages
+### Get a list of the coadded images
 
+```
+cd /data-pool/Halpha/coadds/all-virgo-coadds
+python ~/github/Virgo/programs/get_coadd_names.py 
+python ~/github/Virgo/programs/get_coadd_names.py --bokonly
+```
+
+Then move text files to `html_dev` directory
+
+```
+cp virgo*fullpath.txt /data-pool/Halpha/html_dev/.
+```
 ### Build All Pages
+
+
+
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 
 ```
@@ -170,8 +185,14 @@ I remade the bok coadds and so just want to rebuild their pages:
 
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 ```
+parallel --eta python ~/github/Virgo/programs/build_web_coadds2.py --oneimage :::: virgo-bok-coadds-fullpath.txt
+```
+
+The following is w/out using gnu parallel:
+```
 python ~/github/Virgo/programs/build_web_coadds2.py --bok
 ```
+
 ### Build One Page
 Sometimes a page won't build for a given coadd, so I need to try building just one page to see what is going wrong.
 
