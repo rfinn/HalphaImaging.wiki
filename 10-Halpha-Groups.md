@@ -141,7 +141,16 @@ conda activate halpha
 cd /data-pool/HalphaGroups/hdi/kpno2015/20140415
 ```
 
-Note that junk files are already taken care of. 
+Note that junk files are already taken care of. There was an error in the junkfiles for this directory - a 0 replaced the o on 63, so this file was moved to junk manually and deleted from ORIGINALS. 
+
+### Pre-Checks on the Headers
+
+```
+gethead gethead RASTRNG DECSTRNG FILTER1 FILTER2 EXPTIME OBJECT CMMTOBS c*fits
+```
+Note from 2016 reduction using iraf: darks had a -0.7 median value, but this was not corrected. Wondered if there was an overscan problem.
+
+Ran trim as a test.  Now trying rest of the process, but crashed on the flat fielding part, complaining about an error with 'dtype'
 
 ## 2016a Data
 
