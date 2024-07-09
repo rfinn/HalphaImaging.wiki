@@ -1,9 +1,9 @@
-Need to update things to get python-based ccdproc to work.
+# Create a new conda environment from the `requirements.txt`
 
->conda update -n base conda
 
->conda update astropy
+# Install Swarp
 
-> pip install --upgrade pip
+```
+conda install conda-forge::astromatic-swarp
+```
 
-> sudo pip install --upgrade ccdproc
