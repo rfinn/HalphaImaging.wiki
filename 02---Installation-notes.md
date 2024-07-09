@@ -1,9 +1,15 @@
 # Create a new conda environment 
 
-Using the `halpharedux.yml` file in the `HalphaImaging` repository, type:
+```
+conda env create -n halpharedux python=3.10
+```
+
+# Install requirements
+
+from the `HalphaImaging` github directory, type:
 
 ```
-conda env create -n ENVNAME --file ENV.yml
+pip install -r requirements.txt 
 ```
 
 # Install Swarp
@@ -13,7 +19,12 @@ conda install conda-forge::astromatic-swarp
 ```
 
 
-# To create an updated yml file
+# To create an updated list of requirements
+
+
+```
+pip list --format=freeze > requirements.txt
+```
 
 Based on [this webpage].(https://conda.io/projects/conda/en/latest/user-guide/cheatsheet.html)
 
