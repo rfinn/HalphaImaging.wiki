@@ -28,6 +28,7 @@ This is only necessary if some piece of code was updated.
 pip list --format=freeze > requirements.txt
 ```
 
+## To save the conda environment 
 Based on [this webpage](https://conda.io/projects/conda/en/latest/user-guide/cheatsheet.html).
 
 ```
