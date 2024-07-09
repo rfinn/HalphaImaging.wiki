@@ -1,10 +1,12 @@
-# Create a new conda environment 
+# Installation
+
+## Create a new conda environment 
 
 ```
 conda env create -n halpharedux python=3.10
 ```
 
-# Install requirements
+## Install requirements
 
 from the `HalphaImaging` github directory, type:
 
@@ -12,14 +14,14 @@ from the `HalphaImaging` github directory, type:
 pip install -r requirements.txt 
 ```
 
-# Install Swarp
+## Install Swarp
 
 ```
 conda install conda-forge::astromatic-swarp
 ```
 
-
-# To create an updated list of requirements
+# Other Notes
+## To create an updated list of requirements
 
 
 ```
