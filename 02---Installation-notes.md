@@ -22,7 +22,7 @@ conda install conda-forge::astromatic-swarp
 
 # Other Notes
 ## To create an updated list of requirements
-
+This is only necessary if some piece of code was updated.
 
 ```
 pip list --format=freeze > requirements.txt
