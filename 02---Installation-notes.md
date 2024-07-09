@@ -3,7 +3,7 @@
 ## Create a new conda environment 
 
 ```
-conda env create -n halpharedux python=3.10
+conda create -n halpharedux python=3.10
 ```
 
 ## Install requirements
