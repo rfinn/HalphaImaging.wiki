@@ -146,11 +146,16 @@ Note that junk files are already taken care of. There was an error in the junkfi
 ### Pre-Checks on the Headers
 
 ```
-gethead gethead RASTRNG DECSTRNG FILTER1 FILTER2 EXPTIME OBJECT CMMTOBS c*fits
+gethead RASTRNG DECSTRNG FILTER1 FILTER2 EXPTIME OBJECT CMMTOBS c*fits
 ```
 Note from 2016 reduction using iraf: darks had a -0.7 median value, but this was not corrected. Wondered if there was an overscan problem.
 
 Ran trim as a test.  Now trying rest of the process, but crashed on the flat fielding part, complaining about an error with 'dtype'
+
+Noticed that there are only 2 ha16 skyflats and no ha16 groups. Trying from scratch again, first removing all ha16 flat files. Crashes again. 
+
+Rose tested under her installation with no problems. Maybe something wrong with the python setup/environment?
+
 
 ## 2016a Data
 
