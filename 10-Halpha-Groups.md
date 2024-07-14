@@ -156,7 +156,7 @@ Noticed that there are only 2 ha16 skyflats and no ha16 groups. Trying from scra
 
 Rose tested under her installation with no problems. Maybe something wrong with the python setup/environment? Rose looked into this and set up a protocol to install at https://github.com/rfinn/HalphaImaging/wiki/02---Installation-notes. We discovered that there was still a conflict between photuils and the new conda version. Updating photutils to 1.3.0 fixed the problem.
 
-Programs ran successfully, but had to move to ZAPPED directory to run fixheader portion
+Programs ran successfully. 
 
 Start on N2:
 
@@ -164,20 +164,25 @@ Fixed junkfiles to remove 56 (test) and 57 (bad image) and moved those files to 
 
 Headers look fine
 
-Start run, but crash on bad CMMTOBS giving 'r' instead of 'R'. Used the following to try to fix, but it didn't work:
-```
-python
-Python 3.10.14 (main, May  6 2024, 19:42:50) [GCC 11.2.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from astropy.io import fits
->>> with fits.open('btrc7129t0015f00.fits', mode='update') as filehandle: filehandle[0].header['CMMTOBS'] = "sky flat R"
+Start run, but crash on bad CMMTOBS giving 'r' instead of 'R'. Used the following to fix 2 files (7129*16* and 17) : 
 
+```
+sethead c7129t0016f00.fits CMMTOBS='sky flat R'
+
+```
+Ran smoothly. Noticed that main directory has hzbtrc* fits files, while for the previous night, the hz* files are in the ZAPPED directory (because I ran the fixheader there). Leave this way for now.
 
 N3
 
-Headers look fine
+Headers look fine. Ran with no error messages!
 
+N4
 
+Headers look fine. Ran with no error messages! Note that MKW8 field has close to same seeing for all observations.
+
+N5
+
+Headers look fine. Ran with no error messages!
 
 ## 2016a Data
 
