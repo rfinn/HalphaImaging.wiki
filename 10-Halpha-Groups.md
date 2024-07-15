@@ -212,7 +212,31 @@ python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --fl
 ```
 Crashed on some U flats (I think these were for a continuing project that we had to observe at some point). I moved those U files to junk and deleted the bias subtracted ones (unfortunately also deleted file 21, a shot of standard field RU149. I didn't replace it since we aren't using the standard fields anyway). 
 
-Reran 
+Reran successfully.
+
+### N2 and N3 had no usable observations
+
+### N4: 20160412
+
+* Edited junkfiles to include all sdss r files (dome flats, spectrophotometric standards), which were used for targeting of Greg Hallenbeck's Virgo dE galaxies and all U dome flat images.
+* Changed CMMTOBS to 'R' for files c7491t0012o00.fits and c7491t0013o00.fits
+
+Ran standard python command with no issues.
+
+### Comment: we may need to reset some of the galaxy field names. They are inconsistent! Also, there can be overlap of names of junkfiles and good images, especially for flat fields. This was true for some of the U dome files from the beginning of the night and sky flats that were carried out later in the night. Probably not a common issue, but it is worth checking.
+
+### N5: 20160413
+
+* Edited junkfiles for typo
+
+Ran standard python command with no issues
+
+### N6: 20160414
+
+Headers fine
+Ran standard python command with no issues
+
+
 
 ## 2016b Data
 
