@@ -127,7 +127,7 @@ ls N_R > swarp_input
 
 ## 2015a Data 
 
-### Becky starts 20240708 
+Becky starts 20240708 
 
 * Following instructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) and 2014a Data (above)
 * starting with `kpno2015/20140415/`
@@ -137,6 +137,8 @@ ls N_R > swarp_input
 ```
 conda activate halpha
 ```
+
+### N2: 20150415
 
 ```
 cd /data-pool/HalphaGroups/hdi/kpno2015/20140415
