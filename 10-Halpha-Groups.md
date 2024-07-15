@@ -138,7 +138,7 @@ Becky starts 20240708
 conda activate halpha
 ```
 
-### N2: 20150415
+### N1: 20150415
 
 ```
 cd /data-pool/HalphaGroups/hdi/kpno2015/20140415
