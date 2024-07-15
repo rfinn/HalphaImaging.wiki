@@ -127,11 +127,12 @@ ls N_R > swarp_input
 
 ## 2015a Data 
 
-Becky starts 20240708 
+### Becky starts 20240708 
 
 * Following instructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) and 2014a Data (above)
 * starting with `kpno2015/20140415/`
-### Activate conda and move to appropriate directory
+
+#### Activate conda and move to appropriate directory
 
 ```
 conda activate halpha
@@ -143,7 +144,7 @@ cd /data-pool/HalphaGroups/hdi/kpno2015/20140415
 
 Note that junk files are already taken care of. There was an error in the junkfiles for this directory - a 0 replaced the o on 63, so this file was moved to junk manually and deleted from ORIGINALS. 
 
-### Pre-Checks on the Headers
+#### Pre-Checks on the Headers
 
 ```
 gethead RASTRNG DECSTRNG FILTER1 FILTER2 EXPTIME OBJECT CMMTOBS c*fits
@@ -158,7 +159,7 @@ Rose tested under her installation with no problems. Maybe something wrong with 
 
 Programs ran successfully. 
 
-Start on N2:
+### N2: 20150416
 
 Fixed junkfiles to remove 56 (test) and 57 (bad image) and moved those files to junk.
 
@@ -172,19 +173,44 @@ sethead c7129t0016f00.fits CMMTOBS='sky flat R'
 ```
 Ran smoothly. Noticed that main directory has hzbtrc* fits files, while for the previous night, the hz* files are in the ZAPPED directory (because I ran the fixheader there). Leave this way for now.
 
-N3
+### N3: 20150417
 
 Headers look fine. Ran with no error messages!
 
-N4
+### N4: 20150418
 
 Headers look fine. Ran with no error messages! Note that MKW8 field has close to same seeing for all observations.
 
-N5
+### N5: 20150419
 
 Headers look fine. Ran with no error messages!
 
 ## 2016a Data
+
+Becky starts 20240715. 
+
+* Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
+* starting with `kpno2016/20160409/`
+ 
+
+### Move junk files
+Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
+
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py --filename junkfiles
+```
+
+
+### N1: 20160409
+
+Headers look fine. Ran
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
+```
+Crashed on some U flats (I think these were for a continuing project that we had to observe at some point). I moved those U files to junk and deleted the bias subtracted ones (unfortunately also deleted file 21, a shot of standard field RU149. I didn't replace it since we aren't using the standard fields anyway). 
+
+Reran 
 
 ## 2016b Data
 
