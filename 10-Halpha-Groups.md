@@ -247,7 +247,7 @@ Headers fine
 
 Ran standard python command with no issues
 
-*** Notes on targets for 2016a
+### Notes on targets for 2016a
 * Standardized naming on files (GroupName-h0*)
 * NRGb004-h01, NRGb161-h01 extra dither to match to 2015
 
