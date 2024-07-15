@@ -223,7 +223,7 @@ Reran successfully.
 
 Ran standard python command with no issues.
 
-### Comment: we may need to reset some of the galaxy field names. They are inconsistent! Also, there can be overlap of names of junkfiles and good images, especially for flat fields. This was true for some of the U dome files from the beginning of the night and sky flats that were carried out later in the night. Probably not a common issue, but it is worth checking.
+Comment: we may need to reset some of the galaxy field names. They are inconsistent! Also, there can be overlap of names of junkfiles and good images, especially for flat fields. This was true for some of the U dome files from the beginning of the night and sky flats that were carried out later in the night. Probably not a common issue, but it is worth checking.
 
 ### N5: 20160413
 
@@ -234,6 +234,7 @@ Ran standard python command with no issues
 ### N6: 20160414
 
 Headers fine
+
 Ran standard python command with no issues
 
 
