@@ -60,6 +60,11 @@ Running the following commands
 python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
 ```
 
+### Notes on targets for 2014a (added by Becky)
+* NRGb301-03 and NRGb032-01 were single pairs for photometric calibration of MOSAIC frames - probably not useful
+* NRGb331 field had an area that showed Halpha emission without R - we obtained frames to make a deep color image. B filter name seems to be missing
+* need to standardize file names
+
 ### Merging image from all nights of a run
 
 ```
@@ -187,6 +192,11 @@ Headers look fine. Ran with no error messages! Note that MKW8 field has close to
 
 Headers look fine. Ran with no error messages!
 
+### Notes on targets for 2015a
+* Standardized naming on files (GroupName-h0*)
+* NRGs076-h01 extra dither to match to 2014
+* Other nights observed by Finn for LCC - HCG 79, NRGb004, WBL 586 (according to my notes)
+
 ## 2016a Data
 
 Becky starts 20240715. 
@@ -237,7 +247,9 @@ Headers fine
 
 Ran standard python command with no issues
 
-
+*** Notes on targets for 2016a
+* Standardized naming on files (GroupName-h0*)
+* NRGb004-h01, NRGb161-h01 extra dither to match to 2015
 
 ## 2016b Data
 
