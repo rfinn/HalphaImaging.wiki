@@ -197,6 +197,26 @@ Headers look fine. Ran with no error messages!
 * NRGs076-h01 extra dither to match to 2014
 * Other nights observed by Finn for LCC - HCG 79, NRGb004, WBL 586 (according to my notes)
 
+### Merging image from all nights of a run
+
+```
+cd /data-pool/HalphaGroups/hdi/kpno2014
+mkdir allnights
+cp 2015041?/hz*.fits allnights/.
+```
+
+Checked all headers and found two pointing images that strayed in from 20150419. Corrected junkfiles and removed those files from all directories. Moved all standard stars to a standards directory.
+
+
+### Create combined images
+
+#### Source Extractor
+Then run Source Extractor:
+```
+python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
+```
+
+
 ## 2016a Data
 
 Becky starts 20240715. 
