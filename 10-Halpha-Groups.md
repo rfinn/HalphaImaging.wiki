@@ -253,6 +253,38 @@ Ran standard python command with no issues
 
 ## 2016b Data
 
+Becky starts 20240715. 
+
+* Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
+* starting with `kpno2016b/20161025/`
+ 
+
+### Move junk files
+* Checked junkfiles: Fixed typo (0 instead of o) for file 52
+* Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
+
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py --filename junkfiles
+```
+
+### N1: 20161025
+
+Headers use nonstandard capital 'H' for the filter name, plus the central wavelength. We'll see if this runs....
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
+```
+
+Runs successfully! (What a program!)
+
+### N2: 20161026
+* removed V and I flats (for another program) using junkfiles
+
+Headers look fine. Ran with no problems.
+
+### N2: 20161027
+
+
 ## 2017a Data
 
 ## 2018a Data
