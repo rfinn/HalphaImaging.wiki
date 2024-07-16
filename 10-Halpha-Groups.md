@@ -213,7 +213,7 @@ Checked all headers and found two pointing images that strayed in from 20150419.
 #### Source Extractor
 Then run Source Extractor:
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
+python ~/github/HalphaImaging/processHDI.py --uat --se --filestring h
 ```
 
 
