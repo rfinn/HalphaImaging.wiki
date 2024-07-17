@@ -192,10 +192,24 @@ Headers look fine. Ran with no error messages! Note that MKW8 field has close to
 
 Headers look fine. Ran with no error messages!
 
+### N6: 20150420 (reduced 20240717)
+
+Made junkfiles. In log, it is noted that NRGb004 exposures are "mostly bad data". Another note said "very windy". Headers fine, but crash during flat fielding shows cmmtobs set to lower-case r. Fixed that and rest of processing ran successfully.
+
+### N7: 20150421
+
+Made junkfiles. Some images had bad seeing/focus. Probably need to remove more of them upon examination. Headers fine. Processing routines ran with no problems.
+
+### N8: 20150422
+
+Made junkfiles. Some images had focus problems. Only one pair of HCG 079 and incomplete set of Abell 1367. Headers fine. Processing routines ran with no problems.
+
 ### Notes on targets for 2015a
 * Standardized naming on files (GroupName-h0*)
 * NRGs076-h01 extra dither to match to 2014
-* Other nights observed by Finn for LCC - HCG 79, NRGb004, WBL 586 (according to my notes)
+* 20150420 had a note that the NRGb004 fields were "mostly bad data"
+* 20150421 files have to be vetted - not completely clear from log which files are worthless.
+* HCG 79 and Abell 1367-h03 are incomplete.
 
 ### Merging image from all nights of a run
 
@@ -205,7 +219,7 @@ mkdir allnights
 cp 2015041?/hz*.fits allnights/.
 ```
 
-Checked all headers and found two pointing images that strayed in from 20150419. Corrected junkfiles and removed those files from all directories. Moved all standard stars to a standards directory.
+Checked all headers and found two pointing images that strayed in from 20150419. Corrected junkfiles and removed those files from all directories. Moved all standard stars to a standards directory. Standardized group names.
 
 
 ### Create combined images
