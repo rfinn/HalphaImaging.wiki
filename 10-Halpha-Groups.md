@@ -314,11 +314,57 @@ Runs successfully! (What a program!)
 ### N2: 20161026
 * removed V and I flats (for another program) using junkfiles
 
+Headers look fine. Ran with no problems. 
+
+### N3: 20161027 (Becky starts 202407158). 
+* Note that clouds were an intermittent problem. Some images (31 and 32, for example) are noted as being faint. Including all for now.
+
+Headers look fine. Ran with no problems. 
+
+### N4: 20161028
+
+Headers look fine. Ran with no problems. 
+
+### N5: 20161029
+* R dome flats showed some inconsistency, according to log. Apparently stair lights were on for part of the time. Removed the ones that appeared to be affected, but took best guess since the log was not clear. (edited junkfiles from original)
+
 Headers look fine. Ran with no problems.
 
-### N2: 20161027
-
+Run notes:
+* check object names
+* may have to remove some images that are faint due to clouds
 
 ## 2017a Data
+
+Becky starts 20240718
+
+* Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
+* starting with `kpno2016b/20161025/`
+ 
+
+### Move junk files
+* Checked junkfiles: Fixed typo (0 instead of o) for file 52
+* Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
+
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py --filename junkfiles
+```
+
+
+### N1: 20171017
+* socket server gone at image 44: RA and Dec missing
+* closed early due to clouds.
+
+Headers look ok (except image 44). However SDSS r domes are labelled 'r', which conflicts with R. Since no SDSS r exposures, those files are moved to junk. Ran successfully.
+
+### N2: 20171018
+* updated junkfiles to include SDSS r filter flats, since not used. Also caught some errors. 
+* closed most of second half of night due to clouds
+
+
+
+Run notes:
+*20171017: one image missing RA and Dec. Need to add approximate value.
+*need to standardize object names
 
 ## 2018a Data
