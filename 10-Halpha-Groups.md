@@ -361,10 +361,33 @@ Headers look ok (except image 44). However SDSS r domes are labelled 'r', which 
 * updated junkfiles to include SDSS r filter flats, since not used. Also caught some errors. 
 * closed most of second half of night due to clouds
 
+Headers ok, program ran successfully
+
+### N3: 20171019  (Becky starts 20240723)
+* Some clouds around, some trouble with focus. Dome closed part of night.
+* updated junkfiles:
+* removed SDSSr dome and sky flats since SDSS r not used in observations (and header names would need correcting)
+* file 30 is marked as having noise, probably cut; leaving for now.
+
+Headers ok, program ran successfully
+
+### N4: 20171020
+* Updated junkfiles: fixed typo, removed SDSSr flats
+* Not a good night - dome closed part of night, noise issues
+
+Headers ok, program ran successfully
+
+### N5: 20171021
+* intermittent noise, file 46, 79, 103, 115 have noise in log, but leaving in because long Halpha images.
+* SRGB063 phot calib files 102-103, SRGb149 phot cal 127-128
+* updated SDSS dome flat comments to be the same as the object files (SDSS r rather than SDSSr)
+
+Headers otherwise ok
 
 
 Run notes:
-*20171017: one image missing RA and Dec. Need to add approximate value.
-*need to standardize object names
+* intermittent noise in camera
+* 20171017: one image missing RA and Dec. Need to add approximate value.
+* need to standardize object names
 
 ## 2018a Data
