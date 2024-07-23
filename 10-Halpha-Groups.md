@@ -294,7 +294,7 @@ Becky starts 20240715.
  
 
 ### Move junk files
-* Checked junkfiles: Fixed typo (0 instead of o) for file 52
+
 * Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
 
 ```
@@ -302,6 +302,7 @@ python ~/github/HalphaImaging/python3/uat_mvjunk.py --filename junkfiles
 ```
 
 ### N1: 20161025
+* Checked junkfiles: Fixed typo (0 instead of o) for file 52
 
 Headers use nonstandard capital 'H' for the filter name, plus the central wavelength. We'll see if this runs....
 
@@ -339,11 +340,10 @@ Run notes:
 Becky starts 20240718
 
 * Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
-* starting with `kpno2016b/20161025/`
+* starting with `kpno2017/20171017/`
  
 
 ### Move junk files
-* Checked junkfiles: Fixed typo (0 instead of o) for file 52
 * Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
 
 ```
@@ -382,12 +382,55 @@ Headers ok, program ran successfully
 * SRGB063 phot calib files 102-103, SRGb149 phot cal 127-128
 * updated SDSS dome flat comments to be the same as the object files (SDSS r rather than SDSSr)
 
-Headers otherwise ok
+Headers otherwise ok, program ran successfully
 
+### N6: 20171022
+* CCD noise problems during biases and flats, but did repeat observations at telescope to get enough good files
+* Junkfiles: no changes
+
+Headers ok, program ran successfully
 
 Run notes:
-* intermittent noise in camera
+* intermittent noise in camera; may affect some files, especially Halpha; see notes above
 * 20171017: one image missing RA and Dec. Need to add approximate value.
 * need to standardize object names
 
 ## 2018a Data
+
+Becky starts 20240723
+
+* Following intructions on [processHDI page](https://github.com/rfinn/HalphaImaging/wiki/03---Using-processHDI.py) 
+* starting with `kpno2018/20181101/`
+ 
+
+### Move junk files
+* Checked junkfiles
+* Becky has made a file in each directory that contains the list of bad/junk files, so run the following:
+
+```
+python ~/github/HalphaImaging/python3/uat_mvjunk.py --filename junkfiles
+```
+
+### N1: 20181101 
+* some clouds at beginning
+
+Headers ok, program ran successfully
+
+### N2: 20181102
+* noise in some of the dome flats
+* biases were repeated after problem with dome flats, but chose to use the initial ones, since mean seemed similar and some of the newer ones had noise problem.
+* updated junkfiles
+* Files 62 and 63 lost telemetry!
+
+Headers ok, program ran successfully
+
+
+
+### N3: 20181103 
+
+### N4: 20181104 
+
+### N5: 20181105
+
+Run notes:
+*
