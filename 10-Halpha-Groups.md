@@ -425,12 +425,24 @@ Headers ok, program ran successfully
 Headers ok, program ran successfully
 
 
+### N3: 20181103 (Becky starts 20240724)
+* junkfiles ok
 
-### N3: 20181103 
+Headers ok, program ran successfully
 
 ### N4: 20181104 
+* junkfiles updated
+* BVR images of Dumbbell Nebula - leaving in for now.
+
+Headers ok, program ran successfully
 
 ### N5: 20181105
+* noise in biases in early part of night, but repeated with no problems. Leaving in an extra 5 before sky flats that were also good.
+* updated junkfilies
+* includes several "photcal": SRGb026, SRGb078, SRGb079, SRGb074, SRGb158, PPS098, SRGs148, WBL142, NRGb025 (plus extra dither)
+
+Headers ok, program ran successfully
+
 
 Run notes:
-*
+* some intermittent noise problems, especially in the bias observations
