@@ -328,12 +328,13 @@ Headers look fine. Ran with no problems.
 
 ### N5: 20161029
 * R dome flats showed some inconsistency, according to log. Apparently stair lights were on for part of the time. Removed the ones that appeared to be affected, but took best guess since the log was not clear. (edited junkfiles from original)
+* WBL085 fields mislabeled as SRGb085! Fixed in processed images.
 
 Headers look fine. Ran with no problems.
 
 Run notes:
-* check object names
 * may have to remove some images that are faint due to clouds
+* some of the fields have extra exposures in 2017 - see note below.
 
 ## 2017a Data
 
@@ -379,7 +380,7 @@ Headers ok, program ran successfully
 
 ### N5: 20171021
 * intermittent noise, file 46, 79, 103, 115 have noise in log, but leaving in because long Halpha images.
-* SRGB063 phot calib files 102-103, SRGb149 phot cal 127-128
+* SRGB063-h02 phot calib files 102-103, SRGb149-h01 phot cal 127-128
 * updated SDSS dome flat comments to be the same as the object files (SDSS r rather than SDSSr)
 
 Headers otherwise ok, program ran successfully
@@ -446,3 +447,4 @@ Headers ok, program ran successfully
 
 Run notes:
 * some intermittent noise problems, especially in the bias observations
+* need to standardize field names
