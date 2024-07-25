@@ -84,13 +84,11 @@ TODO - update SE config files to make sure all parameters that PSFex needs are m
 
 
 
-#### Measure PSF 
-TODO - add code here to run PSFEx
+#### Measure PSF and Convolve Images to a Common PSF
 
-#### Convolve Images to a Common PSF 
-
-TODO - add code here to perform convolution to match PSF FWHM
-
+```
+python ~/github/HalphaImaging/python3/uat_convolve_images.py 
+```
 
 #### Scamp
 Run scamp
