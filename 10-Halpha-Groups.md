@@ -80,14 +80,52 @@ Then run Source Extractor:
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
 ```
-TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
 
+<!---
+TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
+-->
 
 
 #### Measure PSF and Convolve Images to a Common PSF
 
+The routine below will:
+* gather the source extractor catalogs for all hzdb*.cat
+* run psfex on the images to measure the FWHM
+* determine the convolution kernel needed to transform each image to have the max FWHM
+* convolve the images
+* run psfex on the convolved images to confirm that the images have uniform FWHM
+* print out the results.
+
+
 ```
 python ~/github/HalphaImaging/python3/uat_convolve_images.py 
+```
+
+Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument.  For example:
+```
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --gscale 0.92
+```
+ 
+This will output `psfex.xml`, which contains output from `psfex` for the original images, and `gpsfex.xml`, the output from `psfex` for the convolved images.
+
+Example output:
+```
+#######################################
+COMPARING ORIGINAL AND FINAL FWHM
+#######################################
+image   fwhm    gfwhm
+------------------------
+hzdbtrc7688t0038o00.fits: 2.71 3.24 ratio=0.983
+hzdbtrc7688t0040o00.fits: 2.45 3.31 ratio=1.002
+hzdbtrc7688t0043o00.fits: 2.46 3.29 ratio=0.997
+hzdbtrc7688t0044o00.fits: 2.09 3.34 ratio=1.011
+hzdbtrc7688t0045o00.fits: 1.96 3.36 ratio=1.018
+hzdbtrc7688t0046o00.fits: 2.59 3.25 ratio=0.985
+hzdbtrc7688t0048o00.fits: 2.58 3.29 ratio=0.997
+hzdbtrc7688t0049o00.fits: 2.90 3.16 ratio=0.959
+hzdbtrc7688t0050o00.fits: 3.30 3.30 ratio=1.000
+hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
+
 ```
 
 #### Scamp
