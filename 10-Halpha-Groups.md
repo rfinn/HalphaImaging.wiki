@@ -165,6 +165,12 @@ Skipping median subtraction for now, just to get a first look at the combined im
 ls N_R > swarp_input
 
 ```
+## 2014 run notes
+* some files were taken for photometric calibration of MOSAIC images, including N1: file 54: NRGb301-03, N@: files 35,36: NRGb032-02. We can dispose of these.
+* N2: files 73-79 are repeated observation of NRGs331 field with halpha emission area. N3: 
+* NRGb151-h01 imaged on n3 and n4. n3 data is logged as poor, so we may want to cut those images
+* NRGb385-h02 probably should be named NRGb385-h01 for consistency (?) -check
+
 
 ## 2015a Data 
 
@@ -416,7 +422,8 @@ Headers ok, program ran successfully
 
 ### N5: 20171021
 * intermittent noise, file 46, 79, 103, 115 have noise in log, but leaving in because long Halpha images.
-* SRGB063-h02 phot calib files 102-103, SRGb149-h01 phot cal 127-128
+* SRGB063-h01 phot calib files 102-103, but noise in 103! These were repeated N6; leaving in for now.
+* SRGb149-h01 phot cal 127-128
 * updated SDSS dome flat comments to be the same as the object files (SDSS r rather than SDSSr)
 
 Headers otherwise ok, program ran successfully
