@@ -439,7 +439,6 @@ Headers ok, program ran successfully
 Run notes:
 * intermittent noise in camera; may affect some files, especially Halpha; see notes above
 * 20171017: one image missing RA and Dec. Need to add approximate value.
-* need to standardize object names
 
 ## 2018a Data
 
@@ -492,4 +491,3 @@ Headers ok, program ran successfully
 
 Run notes:
 * some intermittent noise problems, especially in the bias observations
-* need to standardize field names
