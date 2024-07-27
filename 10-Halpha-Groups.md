@@ -60,10 +60,7 @@ Running the following commands
 python ~/github/HalphaImaging/processHDI.py --uat --trim --bias --groupflat --flatwdome --zap --fixheader 
 ```
 
-### Notes on targets for 2014a (added by Becky)
-* NRGb301-03 and NRGb032-01 were single pairs for photometric calibration of MOSAIC frames - probably not useful
-* NRGb331 field had an area that showed Halpha emission without R - we obtained frames to make a deep color image. B filter name seems to be missing
-* need to standardize file names
+
 
 ### Merging image from all nights of a run
 
@@ -166,11 +163,12 @@ ls N_R > swarp_input
 
 ```
 ## 2014 run notes (Becky)
+* need to standardize file names
 * some files were taken for photometric calibration of MOSAIC images, including N1: file hzdbtrc6771t0054o00; NRGb301-03, N2: files hzdbtrc6772t0035o0035,36: NRGb032-02. We can dispose of these.
 * NRGb151-h01 imaged on n3 and n4. n3 data is logged as poor, so we may want to cut those images: hzdbtrc6773t0030o00-hzdbtrc6773t0047o00
 * NRGb385-h02 probably should be named NRGb385-h01 for consistency (?) -check
 * N3: Files c6773t0045,46,47. had wrong field name: should be NRGb331 rather than NRGb151-h01
-* 3 nights contain repeated observation of NRGs331 field with halpha emission area discovered in mosaic imaging. N1: c6771t0069o00.fits, c6771t0070o00.fits, R, Ha (These were removed via junkfiles because coordinates were lost - we could add back in) N2: hzdbtrc6772t0073o00- hzdbtrc6772t0079o00: 4 R, 3 Ha N3: 6773t0045-59, BVR
+* 3 nights contain repeated observation of NRGs331 field that contained a spot with halpha emission and no R in mosaic imaging. N1: c6771t0069o00.fits, c6771t0070o00.fits, R, Ha (These were removed via junkfiles because coordinates were lost - we could add back in) N2: hzdbtrc6772t0073o00- hzdbtrc6772t0079o00: 4 R, 3 Ha N3: 6773t0045-59, BVR
 * N3: files 48, 49, 56-59 disappeared. In bias and trim directories, but not in flattened! Also, no B,V domeflats that night - use the ones from N4. 
 
 
