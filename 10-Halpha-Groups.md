@@ -124,6 +124,8 @@ hzdbtrc7688t0050o00.fits: 3.30 3.30 ratio=1.000
 hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
 
 ```
+## Note from Becky: this crashes on an example with max fwhm and next smallest 6.43 because 6.61*0.95=6.28, which is smaller than 6.43. Maybe we need to convolve only those different by some minimum amount? 
+
 
 #### Scamp
 Run scamp
