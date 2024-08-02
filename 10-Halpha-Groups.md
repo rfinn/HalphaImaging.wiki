@@ -267,21 +267,22 @@ cp 2015041?/hz*.fits allnights/.
 Checked all headers and found two pointing images that strayed in from 20150419. Corrected junkfiles and removed those files from all directories. Moved all standard stars to a standards directory. Standardized group names.
 
 
-### Create combined images
+### Create combined images:
 
-#### Source Extractor
-Then run Source Extractor:
+### Run Source Extractor
+
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring h
 ```
 
-This will produce the FWHMs for each set of images. Proceed with those that do not need further convolution. For those that do, need to decide if we want separate directory. cphead.py (see below) will also need fixing for g prefix.
+This will produce the FWHMs for each set of images. Proceed with those that do not need further convolution. For those that do, need to decide if we want separate directory. cphead.py (see below) will also need fixing for g prefix. After convolution proceed with same steps below.
 
+### Run Scamp
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --scamp
 ```
 
-Review diagnostic plots - look good for 2015 set. Need to move in the extra files from 2016.
+This will group fields according to the center. Review diagnostic plots to check that fields are identified properly. Look good for 2015 set. Still need to move in 2 extra dithers from 2016.
 
 ### Subtract median from images
 
@@ -289,11 +290,13 @@ Review diagnostic plots - look good for 2015 set. Need to move in the extra file
 python ~/github/HalphaImaging/processHDI.py --uat --submed
 ```
 
+
+
 ```
 python ~/github/HalphaImaging/python3/cphead.py
 ```
 
-## Set up to run swarp:
+### Run swarp to combine images:
 
 *Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
 
@@ -326,9 +329,10 @@ gethead SATURATE *coadd.fits
 sethead *coadd.fits SATURATE='30000'
 ```
 
-* Collect co-adds (for now, operating in same directory)
+### Collect co-adds (for now, operating in same directory)
 
-* The following command will run getzp.py on each *coadd.fits image.
+
+The following command will run getzp.py on each *coadd.fits image.
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --zp 
 ```
