@@ -172,6 +172,7 @@ ls N_R > swarp_input
 * N3: Files c6773t0045,46,47. had wrong field name: should be NRGb331 rather than NRGb151-h01
 * 3 nights contain repeated observation of NRGs331 field that contained a spot with halpha emission and no R in mosaic imaging. N1: c6771t0069o00.fits, c6771t0070o00.fits, R, Ha (These were removed via junkfiles because coordinates were lost - we could add back in) N2: hzdbtrc6772t0073o00- hzdbtrc6772t0079o00: 4 R, 3 Ha N3: 6773t0045-59, BVR
 * N3: files 48, 49, 56-59 disappeared. In bias and trim directories, but not in flattened! Also, no B,V domeflats that night - use the ones from N4. 
+* Need to add B filter to codes!
 
 
 ## 2015a Data 
@@ -274,6 +275,69 @@ Then run Source Extractor:
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring h
 ```
 
+This will produce the FWHMs for each set of images. Proceed with those that do not need further convolution. For those that do, need to decide if we want separate directory. cphead.py (see below) will also need fixing for g prefix.
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --scamp
+```
+
+Review diagnostic plots - look good for 2015 set. Need to move in the extra files from 2016.
+
+### Subtract median from images
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --submed
+```
+
+```
+python ~/github/HalphaImaging/python3/cphead.py
+```
+
+## Set up to run swarp:
+
+*Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
+
+*get all lists of input R images into a list. For example:
+
+```
+ls *_R > swarp_input
+```
+
+* Make sure all of the files have images in them!
+
+```
+ wc -l pointing*_R
+```
+* run processHDI.py with the swarp flag set
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --swarp --filelist swarp_input
+```
+
+* Check to see if swarp reports a reasonable saturation limit for each image.
+
+```
+gethead SATURATE *coadd.fits 
+```
+
+*If this is a problem, and it was for 2015, update the SATURATE keyword in the header as follows:
+
+```
+sethead *coadd.fits SATURATE='30000'
+```
+
+* Collect co-adds (for now, operating in same directory)
+
+* The following command will run getzp.py on each *coadd.fits image.
+```
+python ~/github/HalphaImaging/processHDI.py --uat --zp 
+```
+This crashed! problem after editing SE for PSFEx?
+
+
+###TODO: 
+* take care of issues with cphead.py, missing B filter, crashing getzp
+* Move extra dithers from other nights into coadds. This should be done before running SE so that we take care of any convoluton. 
 
 ## 2016a Data
 
