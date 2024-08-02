@@ -255,6 +255,7 @@ Made junkfiles. Some images had focus problems. Only one pair of HCG 079 and inc
 * 20150420 had a note that the NRGb004 fields were "mostly bad data"
 * 20150421 files have to be vetted - not completely clear from log which files are worthless.
 * HCG 79 and Abell 1367-h03 are incomplete.
+* Dispose of files 76-80 from n6 hzdbtrc7133t0076o-78 - poor psf and note that data mostly bad
 
 ### Merging image from all nights of a run
 
