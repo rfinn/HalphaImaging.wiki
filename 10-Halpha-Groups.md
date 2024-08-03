@@ -291,7 +291,7 @@ This will group fields according to the center. Review diagnostic plots to check
 python ~/github/HalphaImaging/processHDI.py --uat --submed
 ```
 
-
+You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use. This script just copies all of the h*.head files to mh*.head. T
 
 ```
 python ~/github/HalphaImaging/python3/cphead.py
