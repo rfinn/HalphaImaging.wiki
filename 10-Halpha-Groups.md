@@ -87,8 +87,8 @@ TODO - update SE config files to make sure all parameters that PSFex needs are m
 
 The routine below will:
 * gather the source extractor catalogs for all hzdb*.cat
-* run psfex on the images to measure the FWHM
-* determine the convolution kernel needed to transform each image to have the max FWHM
+* run psfex on the images to measure the FWHM; default is to simply measure the FWHM and printout the results
+* if convolve flag set, determine the convolution kernel needed to transform each image to have the max FWHM. There are two flags, gscale and cthreshold that can be adjusted to tune the convolution; see below.
 * convolve the images
 * run psfex on the convolved images to confirm that the images have uniform FWHM
 * print out the results.
@@ -98,11 +98,11 @@ The routine below will:
 python ~/github/HalphaImaging/python3/uat_convolve_images.py 
 ```
 
-Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument.  For example:
+Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument. The cthreshold flag sets the threshold for applying convolution to image to avoid convolving images that are sufficiently within range of the target FWHM. Images with fwhm within cthreshold pixels of fwhm_max will not have convolution applied. default value is 0.5 pixels.  For example:
 ```
-python ~/github/HalphaImaging/python3/uat_convolve_images.py --gscale 0.92
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --gscale 0.92 --cthreshold 0.4
 ```
- 
+
 This will output `psfex.xml`, which contains output from `psfex` for the original images, and `gpsfex.xml`, the output from `psfex` for the convolved images.
 
 Example output:
@@ -124,7 +124,6 @@ hzdbtrc7688t0050o00.fits: 3.30 3.30 ratio=1.000
 hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
 
 ```
-## Note from Becky: this crashes on an example with max fwhm and next smallest 6.43 because 6.61*0.95=6.28, which is smaller than 6.43. Maybe we need to convolve only those different by some minimum amount? 
 
 
 #### Scamp
@@ -154,7 +153,6 @@ rfinn@draco:/data-pool/HalphaGroups/hdi/kpno2014/allnights$ wc -l N*_R
   69 total
 ```
 
-Some files have only one image.  Will ask Becky about this
 #### Swarp
 Run swarp
 
@@ -291,7 +289,7 @@ This will group fields according to the center. Review diagnostic plots to check
 python ~/github/HalphaImaging/processHDI.py --uat --submed
 ```
 
-You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use. This script just copies all of the h*.head files to mh*.head. T
+You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use. This script just copies all of the h*.head files to mh*.head. NOTE: this script needs to be edited to include the 'g' if you are using convolved images!
 
 ```
 python ~/github/HalphaImaging/python3/cphead.py
@@ -304,13 +302,13 @@ python ~/github/HalphaImaging/python3/cphead.py
 *get all lists of input R images into a list. For example:
 
 ```
-ls *_R > swarp_input
+ls *_Rm > swarp_input
 ```
 
 * Make sure all of the files have images in them!
 
 ```
- wc -l pointing*_R
+ wc -l *_Rm
 ```
 * run processHDI.py with the swarp flag set
 
