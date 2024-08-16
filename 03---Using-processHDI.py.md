@@ -239,18 +239,18 @@ Be sure to use R-band as the refimage (The refimage is the reference image that 
 
 get all lists of input R images into a list.  For example:
 ```
-ls pointing*_R > swarp_input
+ls pointing*_Rm > swarp_input
 ```
 or, if images were taken in the r filter:
 ```
-ls pointing*_rr > swarp_input
+ls pointing*_rrm > swarp_input
 ```
 
 You may need to add low-mass pointings if these start with different prefixes.
 
 Make sure all of the files have images in them!
 ```
- wc -l pointing*_R
+ wc -l pointing*_Rm
 ```
 
 NOTE: 2017 data have only 3 R-band pointings.  This was before we updated the procedure to take more dithers so that we get better coaddition.
