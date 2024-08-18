@@ -82,6 +82,13 @@ python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
 TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
 -->
 
+#### Subtract median sky
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --submed
+```
+
+*** NOTE: 8/18/24 having problems running the convolution program!
 
 #### Measure PSF and Convolve Images to a Common PSF
 
