@@ -278,7 +278,7 @@ Checked all headers and found two pointing images that strayed in from 20150419.
 ### Run Source Extractor
 
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --se --filestring h
+
 ```
 
 This will produce the FWHMs for each set of images. Proceed with those that do not need further convolution. For those that do, need to decide if we want separate directory. cphead.py (see below) will also need fixing for g prefix. After convolution proceed with same steps below.
@@ -293,7 +293,7 @@ This will group fields according to the center. Review diagnostic plots to check
 ### Subtract median from images
 
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --submed
+python ~/github/HalphaImaging/processHDI.py --uat --submed -filestring hz
 ```
 
 You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use. This script just copies all of the h*.head files to mh*.head. NOTE: this script needs to be edited to include the 'g' if you are using convolved images!
@@ -342,12 +342,12 @@ The following command will run getzp.py on each *coadd.fits image.
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --zp 
 ```
-This crashed! problem after editing SE for PSFEx?
+However this program needs adjustment for the HDI filters!
 
 
 ###TODO: 
 * take care of issues with cphead.py, missing B filter, crashing getzp
-* Move extra dithers from other nights into coadds. This should be done before running SE so that we take care of any convoluton. 
+* Did this: Move extra dithers from other nights into coadds. This should be done before running SE so that we take care of any convolution. 
 
 ## 2016a Data
 
@@ -401,7 +401,9 @@ Ran standard python command with no issues
 
 ### Notes on targets for 2016a
 * Standardized naming on files (GroupName-h0*)
-* NRGb004-h01, NRGb161-h01 extra dither to match to 2015
+* NRGb004-h01, NRGb161-h01, NRGb137-h01, WBL586-h01 extra dither to match to 2015
+
+## Make combined images
 
 ## 2016b Data
 
