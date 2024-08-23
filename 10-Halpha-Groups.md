@@ -75,14 +75,21 @@ mv 2014042?/hz*.fits allnights/.
 #### Source Extractor
 Then run Source Extractor:
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --se --filestring dzdb
+python ~/github/HalphaImaging/processHDI.py --uat --se --filestring hz
 ```
 
 <!---
 TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
 -->
 
+#### Run Scamp
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --scamp --filestring hz
+```
+
 #### Subtract median sky
+NOTE: Creates images with an `m` prefix.
 
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --submed
@@ -138,33 +145,17 @@ hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
 
 ```
 
-
-#### Scamp
-Run scamp
-
-Check output
-
+#### Copy Scamp headers
+When running after convolution:
 ```
-rfinn@draco:/data-pool/HalphaGroups/hdi/kpno2014/allnights$ wc -l N*_R
-   3 N5846_h01_R
-   1 NRGb032-01_R
-   3 NRGb041-h01_R
-   2 NRGb041_R
-   1 NRGb076_h01_R
-   5 NRGb076_R
-   9 NRGb151-h01_R
-   5 NRGb151_R
-   7 NRGb206_R
-   1 NRGb301-03_R
-   5 NRGb301-h02_R
-   5 NRGb301_R
-   7 NRGb331_R
-   1 NRGb385-h02_R
-   5 NRGb385_R
-   5 NRGs272_h01_R
-   4 NRGs331_h01-weirdo_R
-  69 total
+python ~/github/HalphaImaging/python3/cphead.py --addprefix g
 ```
+
+If not running after convolution but you have done the median subtraction:
+```
+python ~/github/HalphaImaging/python3/cphead.py --addprefix m
+```
+
 
 #### Swarp
 Run swarp
