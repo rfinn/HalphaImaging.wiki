@@ -70,9 +70,9 @@ mkdir allnights
 mv 2014042?/hz*.fits allnights/.
 ```
 
-### Create combined images
+## Create combined images
 
-#### Source Extractor
+### Source Extractor
 Then run Source Extractor:
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --se --filestring hz
@@ -82,13 +82,13 @@ python ~/github/HalphaImaging/processHDI.py --uat --se --filestring hz
 TODO - update SE config files to make sure all parameters that PSFex needs are measured.  See list [here](https://psfex.readthedocs.io/en/latest/GettingStarted.html). 
 -->
 
-#### Run Scamp
+### Run Scamp
 
 ```
 python ~/github/HalphaImaging/processHDI.py --uat --scamp --filestring hz
 ```
 
-#### Subtract median sky
+### Subtract median sky
 NOTE: Creates images with an `m` prefix.
 
 ```
@@ -97,13 +97,13 @@ python ~/github/HalphaImaging/processHDI.py --uat --submed
 
 *** NOTE: 8/18/24 having problems running the convolution program!
 
-#### Run Source Extractor with config files for PSFEX
+### Run Source Extractor with config files for PSFEX
 
 ```
 python ~/github/HalphaImaging/python3/uat_astr_mosaic.py --filestring mhz --s --psfex
 ```
 
-#### Measure PSF and Convolve Images to a Common PSF
+### Measure PSF and Convolve Images to a Common PSF
 
 The routine below will:
 * gather the source extractor catalogs for all hzdb*.cat
@@ -145,7 +145,7 @@ hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
 
 ```
 
-#### Copy Scamp headers
+### Copy Scamp headers
 When running after convolution:
 ```
 python ~/github/HalphaImaging/python3/cphead.py --addprefix g
@@ -157,8 +157,7 @@ python ~/github/HalphaImaging/python3/cphead.py --addprefix m
 ```
 
 
-#### Swarp
-Run swarp
+### Run Swarp
 
 Skipping median subtraction for now, just to get a first look at the combined images.
 
