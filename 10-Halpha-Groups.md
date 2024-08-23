@@ -158,13 +158,17 @@ python ~/github/HalphaImaging/python3/cphead.py --addprefix m
 
 
 ### Run Swarp
-
-Skipping median subtraction for now, just to get a first look at the combined images.
-
-```
-ls N_R > swarp_input
+First, group the new files
 
 ```
+python ~/github/HalphaImaging/python3/uat_HDIsortobjects.py --filestring gmh
+```
+
+Then run swarp on each filegroup
+```
+python ~/github/HalphaImaging/processHDI.py --uat --swarp
+```
+
 ## 2014 run notes (Becky)
 * need to standardize file names
 * some files were taken for photometric calibration of MOSAIC images, including N1: file hzdbtrc6771t0054o00; NRGb301-03, N2: files hzdbtrc6772t0035o0035,36: NRGb032-02. We can dispose of these.
