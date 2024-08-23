@@ -90,6 +90,12 @@ python ~/github/HalphaImaging/processHDI.py --uat --submed
 
 *** NOTE: 8/18/24 having problems running the convolution program!
 
+#### Run Source Extractor with config files for PSFEX
+
+```
+python ~/github/HalphaImaging/python3/uat_astr_mosaic.py --filestring mhz --s --psfex
+```
+
 #### Measure PSF and Convolve Images to a Common PSF
 
 The routine below will:
