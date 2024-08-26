@@ -92,10 +92,9 @@ python ~/github/HalphaImaging/processHDI.py --uat --scamp --filestring hz
 NOTE: Creates images with an `m` prefix.
 
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --submed
+python ~/github/HalphaImaging/processHDI.py --uat --submed --filestring hz
 ```
 
-*** NOTE: 8/18/24 having problems running the convolution program!
 
 ### Run Source Extractor with config files for PSFEX
 
@@ -113,12 +112,15 @@ The routine below will:
 * run psfex on the convolved images to confirm that the images have uniform FWHM
 * print out the results.
 
-
+First check whether we need to do any convolution:
 ```
-python ~/github/HalphaImaging/python3/uat_convolve_images.py 
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz
 ```
+If the FWHMs are within a few tenths of pixels of each other, do not convolve. If convolution is needed, remove any image that is much worse than the others. 
 
-Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument. The cthreshold flag sets the threshold for applying convolution to image to avoid convolving images that are sufficiently within range of the target FWHM. Images with fwhm within cthreshold pixels of fwhm_max will not have convolution applied. default value is 0.5 pixels.  For example:
+If convolution is needed, there are two adjustments that can be made:
+* Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument. 
+*The cthreshold flag sets the threshold for applying convolution to image to avoid convolving images that are sufficiently within range of the target FWHM. Images with fwhm within cthreshold pixels of fwhm_max will not have convolution applied. default value is 0.5 pixels.  For example:
 ```
 python ~/github/HalphaImaging/python3/uat_convolve_images.py --gscale 0.92 --cthreshold 0.4
 ```
@@ -148,7 +150,7 @@ hzdbtrc7688t0051o00.fits: 3.03 3.06 ratio=0.927
 ### Copy Scamp headers
 When running after convolution:
 ```
-python ~/github/HalphaImaging/python3/cphead.py --addprefix g
+python ~/github/HalphaImaging/python3/cphead.py --addprefix gm
 ```
 
 If not running after convolution but you have done the median subtraction:
@@ -158,15 +160,32 @@ python ~/github/HalphaImaging/python3/cphead.py --addprefix m
 
 
 ### Run Swarp
-First, group the new files
+First, group the new files, choosing filestring appropriately, e.g., for images that have been convolved:
 
 ```
 python ~/github/HalphaImaging/python3/uat_HDIsortobjects.py --filestring gmh
 ```
 
 Then run swarp on each filegroup
+
 ```
-python ~/github/HalphaImaging/processHDI.py --uat --swarp
+ls *_R > swarp_input
+```
+
+```
+python ~/github/HalphaImaging/processHDI.py --uat --swarp --filelist swarp_input
+```
+
+* Check to see if swarp reports a reasonable saturation limit for each image.
+
+```
+gethead SATURATE *coadd.fits 
+```
+
+*If this is a problem, and it was for 2015, update the SATURATE keyword in the header as follows:
+
+```
+sethead *coadd.fits SATURATE='30000'
 ```
 
 ## 2014 run notes (Becky)
@@ -257,7 +276,7 @@ Made junkfiles. Some images had focus problems. Only one pair of HCG 079 and inc
 ### Notes on targets for 2015a
 * Standardized naming on files (GroupName-h0*)
 * NRGs076-h01 extra dither to match to 2014
-* 20150420 had a note that the NRGb004 fields were "mostly bad data"
+* 20150420 had a note that the NRGb004 fields were "mostly bad data" -removed these files
 * 20150421 files have to be vetted - not completely clear from log which files are worthless.
 * HCG 79 and Abell 1367-h03 are incomplete.
 * Dispose of files 76-80 from n6 hzdbtrc7133t0076o-78 - poor psf and note that data mostly bad
@@ -272,82 +291,8 @@ cp 2015041?/hz*.fits allnights/.
 
 Checked all headers and found two pointing images that strayed in from 20150419. Corrected junkfiles and removed those files from all directories. Moved all standard stars to a standards directory. Standardized group names.
 
+Moved extra dithers from 2016 into coadds. 
 
-### Create combined images:
-
-### Run Source Extractor
-
-```
-
-```
-
-This will produce the FWHMs for each set of images. Proceed with those that do not need further convolution. For those that do, need to decide if we want separate directory. cphead.py (see below) will also need fixing for g prefix. After convolution proceed with same steps below.
-
-### Run Scamp
-```
-python ~/github/HalphaImaging/processHDI.py --uat --scamp
-```
-
-This will group fields according to the center. Review diagnostic plots to check that fields are identified properly. Look good for 2015 set. Still need to move in 2 extra dithers from 2016.
-
-### Subtract median from images
-
-```
-python ~/github/HalphaImaging/processHDI.py --uat --submed -filestring hz
-```
-
-You need to then copy the scamp headers to they match the mh* prefix of the median-subtracted images so that swarp knows which header files to use. This script just copies all of the h*.head files to mh*.head. NOTE: this script needs to be edited to include the 'g' if you are using convolved images!
-
-```
-python ~/github/HalphaImaging/python3/cphead.py
-```
-
-### Run swarp to combine images:
-
-*Be sure to use R-band as the refimage (The refimage is the reference image that the other filters should be centered on).
-
-*get all lists of input R images into a list. For example:
-
-```
-ls *_Rm > swarp_input
-```
-
-* Make sure all of the files have images in them!
-
-```
- wc -l *_Rm
-```
-* run processHDI.py with the swarp flag set
-
-```
-python ~/github/HalphaImaging/processHDI.py --uat --swarp --filelist swarp_input
-```
-
-* Check to see if swarp reports a reasonable saturation limit for each image.
-
-```
-gethead SATURATE *coadd.fits 
-```
-
-*If this is a problem, and it was for 2015, update the SATURATE keyword in the header as follows:
-
-```
-sethead *coadd.fits SATURATE='30000'
-```
-
-### Collect co-adds (for now, operating in same directory)
-
-
-The following command will run getzp.py on each *coadd.fits image.
-```
-python ~/github/HalphaImaging/processHDI.py --uat --zp 
-```
-However this program needs adjustment for the HDI filters!
-
-
-###TODO: 
-* take care of issues with cphead.py, missing B filter, crashing getzp
-* Did this: Move extra dithers from other nights into coadds. This should be done before running SE so that we take care of any convolution. 
 
 ## 2016a Data
 
