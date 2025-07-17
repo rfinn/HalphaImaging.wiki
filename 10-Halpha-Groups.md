@@ -122,7 +122,7 @@ If convolution is needed, there are two adjustments that can be made:
 * Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument. 
 *The cthreshold flag sets the threshold for applying convolution to image to avoid convolving images that are sufficiently within range of the target FWHM. Images with fwhm within cthreshold pixels of fwhm_max will not have convolution applied. default value is 0.5 pixels.  For example:
 ```
-python ~/github/HalphaImaging/python3/uat_convolve_images.py --gscale 0.92 --cthreshold 0.4
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz --convolve --gscale 0.92 --cthreshold 0.4
 ```
 
 This will output `psfex.xml`, which contains output from `psfex` for the original images, and `gpsfex.xml`, the output from `psfex` for the convolved images.
