@@ -96,12 +96,12 @@ Run `batch_getzp.py` in parallel to run `getzp.py` on all of the coadds.
 
 First, start with a test sample:
 ```
-parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-coadds-test.csv 
+parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-test.csv 
 ```
 
 If that works ok, then run on the full sample:
 ```
-parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-coadds.csv 
+parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv z
 ```
 
 On draco, run:
