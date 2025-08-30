@@ -79,7 +79,8 @@ python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo
 
 ## Run getzp for all galaxies
 
-Get the list of coadd names
+Get the list of coadd names.  
+On draco, run:
 ```
 cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/Virgo/programs/get_coadd_names.py
@@ -101,18 +102,17 @@ parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-
 
 If that works ok, then run on the full sample:
 ```
-parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv z
-```
-
-On draco, run:
-```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
-python ~/github/HalphaImaging/python3/batch_getzp.py
+parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv 
 ```
-Rerunning on 2025-08-30 so I can use the SE catalogs to determine offsets WRT panstarrs or between R and r filters.  
+
+Timing information:
+```
+ETA: 0s Left: 0 AVG: 3.78s  local:0/225/100%/3.8s 
+```
 
 
-start time: 8:30 am
+
 
 To run on BOK images only (like after I rebuilt the coadds a second time...)
 ```
