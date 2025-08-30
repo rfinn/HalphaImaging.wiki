@@ -151,7 +151,7 @@ mv *.cat SEcats_getzp/.
 Get filter ratio, and save plot in plots/ subdirectory.
 
 *As of 2024-05-22, we have 225 coadds.*
-*As of 2025-08-29, we have 237 coadds.*
+
 
 ### Run using gnu parallel
 
