@@ -79,11 +79,23 @@ python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo
 
 ## Run getzp for all galaxies
 
-Wrote batch_getzp.py to run this on all of the coadds.
-
+Get the list of coadd names
 ```
 cd /media/rfinn/hdata/coadds/all-virgo-coadds/
-python ~/github/HalphaImaging/python3/batch_getzp.py
+python ~/github/Virgo/programs/get_coadd_names.py
+```
+This creates the list of local path names in `virgo-coadds.csv', and this can be used as the input filelist for `gnu parallel`.
+
+Remove any existing cat files that are in the directory (note: these should be moved to either SEcats_filterratio or SEcats_getzp after running that step).
+
+```
+rm VF*.cat
+```
+
+Run `batch_getzp.py` in parallel to run `getzp.py` on all of the coadds.
+
+```
+parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-coadds.csv 
 ```
 
 On draco, run:
@@ -93,16 +105,14 @@ python ~/github/HalphaImaging/python3/batch_getzp.py
 ```
 Rerunning on 2025-08-30 so I can use the SE catalogs to determine offsets WRT panstarrs or between R and r filters.  
 
->[!NOTE]
->`batch_getzp.py` uses multiprocessing within the python script
 
 start time: 8:30 am
 
 To run on BOK images only (like after I rebuilt the coadds a second time...)
 ```
-cd /data-pool/Halpha/coadds/all-virgo-coadds/
-mv *BOK*.cat BOK_SEcats/.
-python ~/github/HalphaImaging/python3/batch_getzp.py BOK
+cd /media/rfinn/hdata/coadds/all-virgo-coadds/
+python ~/github/Virgo/programs/get_coadd_names.py --bokonly
+parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-bok-coadds.csv 
 ```
 NOTE: This took quite a while to rerun on the BOK images, and I'm not sure why.  In part this is because it was remeasuring the ZP for the `r.fits` and `r-shifted.fits`, but I still think it should have run faster.  I should rewrite to use `parallel`.  Duh - I was running on `CS.fits` images as well.
 
