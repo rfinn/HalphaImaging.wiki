@@ -85,7 +85,13 @@ On draco, run:
 cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/Virgo/programs/get_coadd_names.py
 ```
-This creates the list of local path names in `virgo-coadds.csv', and this can be used as the input filelist for `gnu parallel`.
+This creates the list of local path names of the r-band images in `virgo-coadds.csv', and this can be used as the input filelist for `gnu parallel`.
+This also creates the list of local path names of the halpha images in `virgo-coadds-ha.csv', and this can be used as the input filelist for `gnu parallel`.
+
+> [!NOTE]
+> There are 225 r-band images and 226 halpha images.  It must be that one field was taken in two different INT halpha filters.
+
+
 
 Remove any existing cat files that are in the directory (note: these should be moved to either SEcats_filterratio or SEcats_getzp after running that step).
 
@@ -100,6 +106,10 @@ First, start with a test sample:
 parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-test.csv 
 ```
 
+```
+parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha-test.csv 
+```
+
 If that works ok, then run on the full sample:
 ```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
@@ -111,6 +121,10 @@ Timing information:
 ETA: 0s Left: 0 AVG: 3.78s  local:0/225/100%/3.8s 
 ```
 
+```
+cd /data-pool/Halpha/coadds/all-virgo-coadds/
+parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha.csv 
+```
 
 
 
