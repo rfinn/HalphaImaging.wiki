@@ -116,11 +116,12 @@ cd /data-pool/Halpha/coadds/all-virgo-coadds/
 parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv 
 ```
 
-Timing information:
+Timing information for r-band images:
 ```
 ETA: 0s Left: 0 AVG: 3.78s  local:0/225/100%/3.8s 
 ```
 
+Run on full list of halpha images:
 ```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
 parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha.csv 
@@ -136,7 +137,7 @@ parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-bok-c
 ```
 NOTE: This took quite a while to rerun on the BOK images, and I'm not sure why.  In part this is because it was remeasuring the ZP for the `r.fits` and `r-shifted.fits`, but I still think it should have run faster.  I should rewrite to use `parallel`.  Duh - I was running on `CS.fits` images as well.
 
-I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
+I then move all SE catalogs (451 in total) to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 
 ```
 mv *.cat SEcats_getzp/.
