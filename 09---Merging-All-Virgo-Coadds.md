@@ -94,6 +94,12 @@ rm VF*.cat
 
 Run `batch_getzp.py` in parallel to run `getzp.py` on all of the coadds.
 
+First, start with a test sample:
+```
+parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-coadds-test.csv 
+```
+
+If that works ok, then run on the full sample:
 ```
 parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-coadds.csv 
 ```
