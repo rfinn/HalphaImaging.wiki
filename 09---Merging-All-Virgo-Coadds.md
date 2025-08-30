@@ -139,8 +139,7 @@ NOTE: This took quite a while to rerun on the BOK images, and I'm not sure why. 
 I then move all SE catalogs to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 
 ```
-mkdir SE_ZP_cats
-mv *BOK*cat SE_ZP_cats
+mv *.cat SEcats_getzp/.
 ```
 ## Get Filter Ratios
 
