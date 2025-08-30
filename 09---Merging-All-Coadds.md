@@ -91,6 +91,13 @@ On draco, run:
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
 python ~/github/HalphaImaging/python3/batch_getzp.py
 ```
+Rerunning on 2025-08-30 so I can use the SE catalogs to determine offsets WRT panstarrs or between R and r filters.  
+
+<!--NOTE
+this uses multiprocessing within the python script
+-->
+
+start time: 8:30 am
 
 To run on BOK images only (like after I rebuilt the coadds a second time...)
 ```
