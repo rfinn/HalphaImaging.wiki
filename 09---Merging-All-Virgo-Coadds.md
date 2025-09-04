@@ -135,7 +135,7 @@ cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/Virgo/programs/get_coadd_names.py --bokonly
 parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-bok-coadds.csv 
 ```
-NOTE: This took quite a while to rerun on the BOK images, and I'm not sure why.  In part this is because it was remeasuring the ZP for the `r.fits` and `r-shifted.fits`, but I still think it should have run faster.  I should rewrite to use `parallel`.  Duh - I was running on `CS.fits` images as well.
+
 
 I then move all SE catalogs (451 in total) to a subdirectory.  These are the catalogs run on each image, but to measure the filter ratio, SE is run in two-image mode.
 
