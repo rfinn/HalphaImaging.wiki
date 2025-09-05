@@ -79,6 +79,9 @@ python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo
 
 ## Run getzp for all galaxies
 
+> [!NOTE]
+> When trying to run getzp.py on Bok images in parallel, 3 images got corrupted.  This might be due to the part where the code normalizes each quadrant in the image.  I replace the images from the external drive 
+
 Get the list of coadd names.  
 On draco, run:
 ```
