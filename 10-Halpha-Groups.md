@@ -108,13 +108,14 @@ The routine below will:
 * gather the source extractor catalogs for all hzdb*.cat
 * run psfex on the images to measure the FWHM; default is to simply measure the FWHM and printout the results
 * if convolve flag set, determine the convolution kernel needed to transform each image to have the max FWHM. There are two flags, gscale and cthreshold that can be adjusted to tune the convolution; see below.
+* if cleanup flag set, diagnostic images will be deleted.
 * convolve the images
 * run psfex on the convolved images to confirm that the images have uniform FWHM
 * print out the results.
 
 First check whether we need to do any convolution:
 ```
-python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz --cleanup
 ```
 If the FWHMs are within a few tenths of pixels of each other, do not convolve. If convolution is needed, remove any image that is much worse than the others. 
 
@@ -122,7 +123,7 @@ If convolution is needed, there are two adjustments that can be made:
 * Currently we are scaling the `FWHM_MAX` by 0.95 because without this factor, the convolved images end up with a FWHM that is too large.  This factor can be controlled with the `--gscale `` command-line argument. 
 *The cthreshold flag sets the threshold for applying convolution to image to avoid convolving images that are sufficiently within range of the target FWHM. Images with fwhm within cthreshold pixels of fwhm_max will not have convolution applied. default value is 0.5 pixels.  For example:
 ```
-python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz --convolve --gscale 0.92 --cthreshold 0.4
+python ~/github/HalphaImaging/python3/uat_convolve_images.py --filestring mhz --convolve --gscale 0.92 --cthreshold 0.4 --cleanup
 ```
 
 This will output `psfex.xml`, which contains output from `psfex` for the original images, and `gpsfex.xml`, the output from `psfex` for the convolved images.
@@ -185,18 +186,18 @@ gethead SATURATE *coadd.fits
 *If this is a problem, and it was for 2015, update the SATURATE keyword in the header as follows:
 
 ```
-sethead *coadd.fits SATURATE='30000'
+sethead *coadd.fits SATURATE='30000' _Careful - the number should be counts per second, not absolute counts!_
 ```
 
 ## 2014 run notes (Becky)
 * need to standardize file names
 * some files were taken for photometric calibration of MOSAIC images, including N1: file hzdbtrc6771t0054o00; NRGb301-03, N2: files hzdbtrc6772t0035o0035,36: NRGb032-02. We can dispose of these.
 * NRGb151-h01 imaged on n3 and n4. n3 data is logged as poor, so we may want to cut those images: hzdbtrc6773t0030o00-hzdbtrc6773t0047o00
+* NRGb206-h01 imaged on n4 and n5. n4 data is poorer.
 * NRGb385-h02 probably should be named NRGb385-h01 for consistency (?) -check
 * N3: Files c6773t0045,46,47. had wrong field name: should be NRGb331 rather than NRGb151-h01
 * 3 nights contain repeated observation of NRGs331 field that contained a spot with halpha emission and no R in mosaic imaging. N1: c6771t0069o00.fits, c6771t0070o00.fits, R, Ha (These were removed via junkfiles because coordinates were lost - we could add back in) N2: hzdbtrc6772t0073o00- hzdbtrc6772t0079o00: 4 R, 3 Ha N3: 6773t0045-59, BVR
 * N3: files 48, 49, 56-59 disappeared. In bias and trim directories, but not in flattened! Also, no B,V domeflats that night - use the ones from N4. 
-* Need to add B filter to codes!
 
 
 ## 2015a Data 
