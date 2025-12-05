@@ -253,6 +253,10 @@ So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to
 
 
 ### Aligning Images
+> [!NOTE]
+> NOTE: While working through the reduction of the Halpha Groups HDI and Mosaic images with Becky Koopmann, I found a bug in how I have been using swarp.  We figured out that I was not using the swarp keywords correctly. Before this fix, I provided a pixel scale but didn't set `PIXSCALE_TYPE MANUAL`, so swarp just ignored the pixel scale command.
+in addition, I was providing a center coordinate and image size, but I did not set ` -CENTER_TYPE MANUAL` so the following was ignored:  -`CENTER '+center+' -IMAGE_SIZE '+mosaic_image_size`.  I should remake the coadds.
+
 
 > [!WARNING]
 > This does not work in parallel - skip to the next section.
