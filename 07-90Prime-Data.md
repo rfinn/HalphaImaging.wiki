@@ -244,9 +244,14 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --scam
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
 
+
+
 > [!NOTE]
 > This take a long time (about an hour)! Can rewrite to use gnu parallel, but I think swarp is already multithreaded, so it's not clear to me how
 > much we will gain from gnu parallel.  Probably can't be worse...
+
+> [!NOTE]
+> I am rerunning this 2025-12-06 with correct way of calling swarp to fix the pixel scale, and then to use a reference image (and correctly set the pixel scale, center, and image size).  The resulting coadds should be correctly align, alleviating the need to reproject the r-band images.  Will check alignment of coadds and confirm.
 
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
