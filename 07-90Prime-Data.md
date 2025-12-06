@@ -268,11 +268,11 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 ```
 
 
+<!--
 
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
 
-<!--
 
 ### Aligning Images
 > [!NOTE]
