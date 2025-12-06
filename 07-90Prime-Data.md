@@ -240,6 +240,13 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --scam
 > DONE I did not remove the coadds from 2023 before rerunning swarp in 2024.  Need to check the results b/c the names might be different (slight offset in positions) and there could be duplicates.  When swarp is finished, check for remaining coadds from 2023 and remove them.
 -->
 
+If starting fresh on draco:
+```
+screen -r virgo
+conda activate virgo (if not already activated)
+cd /data-pool/Halpha/processed/BOK2021-22/
+```
+
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
@@ -253,9 +260,19 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 > [!NOTE]
 > I am rerunning this 2025-12-06 with correct way of calling swarp to fix the pixel scale, and then to use a reference image (and correctly set the pixel scale, center, and image size).  The resulting coadds should be correctly align, alleviating the need to reproject the r-band images.  Will check alignment of coadds and confirm.
 
+2025-12-06: after rerunning swarp, I get 66 coadded r-band images `VF*-r.fits`, and 66 coadded Ha4nm images `VF*Ha4nm.fits`.
+
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/BOK2021-22$ ls VF*Ha4.fits |wc -l
+66
+```
+
+
+
 So `BOK_run_swarp.py` already has a `onetarget` argument, and we can use this to run `swarp` using parallel rather than using python's multiprocessing module.
 
 
+<!--
 
 ### Aligning Images
 > [!NOTE]
@@ -346,6 +363,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'VF-266.477+58.350-BOK-2
 
 ```
 
+-->
 
 
 
@@ -356,6 +374,11 @@ In draco
 ```
 cd /data-pool/Halpha/processed/BOK2021-22
 cp VF*Ha4*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
+cp VF*r*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
+```
+
+outdated:
+```
 cp VF*r*shifted*.fits /data-pool/Halpha/coadds/all-virgo-coadds/.
 ```
 
