@@ -247,6 +247,12 @@ conda activate virgo (if not already activated)
 cd /data-pool/Halpha/processed/BOK2021-22/
 ```
 
+To run on one field to test:
+```
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp --onetarget VFID4796_r
+```
+
+To run on all fields:
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swarp
 ```
