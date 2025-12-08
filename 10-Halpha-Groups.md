@@ -164,7 +164,7 @@ python ~/github/HalphaImaging/python3/cphead.py --addprefix m
 First, group the new files, choosing filestring appropriately, e.g., for images that have been convolved:
 
 ```
-python ~/github/HalphaImaging/python3/uat_HDIsortobjects.py --filestring gmh
+python ~/github/HalphaImaging/python3/uat_sortobjects.py --filestring gmh
 ```
 
 Then run swarp on each filegroup
