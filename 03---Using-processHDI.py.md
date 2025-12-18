@@ -288,8 +288,29 @@ If this is a problem, you can update the SATURATE keyword in the header as follo
 ```
 sethead *coadd.fits SATURATE='40000'
 ```
+
+### Notes/Changes when making coadds in December 2025
 > [!NOTE]
-> I am redoing swarp coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`. For the 2017 data, I added the 2 out of 3 pointing*_r filelists to swarp_input, just in case these are useful.  I did not add pointing-13_r because it contained only one image.  Certainly I would prefer if all the HDI broadband data were in `r` instead of `R`.
+> I am redoing swarp coaddition in December 2025 after finding a bug in how I was using swarp.  
+
+- In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: 
+
+```
+mv *coadd*.fits coadds_pre_2025/.
+``` 
+
+- For the 2017 data, I added the 2 out of 3 pointing*_r filelists to swarp_input, just in case these are useful.  I did not add pointing-13_r because it contained only one image.  Certainly I would prefer if all the HDI broadband data were in `r` instead of `R`!
+
+- I removed the `.noback.` from the coadd name because this is standard now.  Background subtraction was done with `subtract_median.py`.
+
+- getting the following warnings when trying to propagate header information, and wondering if this is an issue for Becky when running UAT file.  I understand that SKYMED and SKYSTD were added in `subtract_median.py`, so I could rerun this.  It could be that we added additional steps.  Will check with Becky.
+```
+WARNING: Keyword OBSDATE not found
+WARNING: Keyword AIRMASS not found
+WARNING: Keyword SKYMED not found
+WARNING: Keyword SKYSTD not found
+```
+
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
