@@ -258,7 +258,7 @@ Make sure all of the files have images in them!
 ```
 
 > [!NOTE]
-> 2017 data have only 3 R-band pointings.  This was before we updated the procedure to take more dithers so that we get better coaddition.
+> 2017 data have only 3 R-band images per pointing.  This was before we updated the procedure to take more dithers so that we get better coaddition.
 
 Then run processHDI.py with the swarp flag set
 
@@ -285,7 +285,7 @@ If this is a problem, you can update the SATURATE keyword in the header as follo
 sethead *coadd.fits SATURATE='40000'
 ```
 > [!NOTE]
-> I am redoing coaddition in December 2025 after finding a bug in how I was using swarp.
+> I am redoing coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
