@@ -209,7 +209,8 @@ sethead hdztrc8193t00{87..96}o00.fits OBJECT="pointing-57"
 
 this will run ~/github/HalphaImaging/python3/subtract_median.py to subtract a constant median sky level before sending this to swarp. (Actually calls routine  subtract_median_sky in imutils.py).  This routine masks out objects, and then grows the mask, so the median *should* be reliable...
 
-NOTE: you can have subtract_median.py overwrites the input files, rather than creating a "m"+filename.  just to save disk space, by setting --overwrite flag.
+> [!NOTE] 
+> You can have subtract_median.py overwrites the input files, rather than creating a "m"+filename.  just to save disk space, by setting --overwrite flag.
 
 ```
 python ~/github/HalphaImaging/processHDI.py --submed
@@ -256,7 +257,9 @@ Make sure all of the files have images in them!
  wc -l pointing*_Rm
 ```
 
-NOTE: 2017 data have only 3 R-band pointings.  This was before we updated the procedure to take more dithers so that we get better coaddition.
+> [!NOTE]
+> 2017 data have only 3 R-band pointings.  This was before we updated the procedure to take more dithers so that we get better coaddition.
+
 Then run processHDI.py with the swarp flag set
 
 ```
@@ -274,7 +277,8 @@ On the Feb 2020 data, I was getting some *crazy* small numbers for this, and thi
 * files with wrong object names (weren't entered correctly at the telescope)
 * files with wrong CMMTOBS (although I changed fixheader to look at the filter wheel positions - this will need to be updated for each run to make sure the filter wheel assignments are correctly mapped to our filter...)
 
-Note to self: **BE CAREFUL**
+> [!WARNING]
+> Note to self: **BE CAREFUL**
 
 If this is a problem, you can update the SATURATE keyword in the header as follows:
 ```
