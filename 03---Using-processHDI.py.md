@@ -289,7 +289,7 @@ If this is a problem, you can update the SATURATE keyword in the header as follo
 sethead *coadd.fits SATURATE='40000'
 ```
 > [!NOTE]
-> I am redoing swarp coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`
+> I am redoing swarp coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`. For the 2017 data, I added the 2 out of 3 pointing*_r filelists to swarp_input, just in case these are useful.  I did not add pointing-13_r because it contained only one image.  Certainly I would prefer if all the HDI broadband data were in `r` instead of `R`.
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
