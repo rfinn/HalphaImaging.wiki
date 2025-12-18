@@ -90,7 +90,9 @@ mv 20170520/hd*.fits virgo-allfiles-2017
 ```
 
 ## Run Source Extractor, Scamp, and Group Files ##
-- NOTE: when running on the virtual machine virgo, I keep getting weird display issues that seem to be remedied by logging out and then logging back in.  When in this funky mode, scamp seems to NOT generate any diagnostic plots.  Therefore, I recommend logging out and back in BEFORE running this step.
+> [!NOTE]
+> NOTE: when running on the virtual machine virgo, I keep getting weird display issues that seem to be remedied by logging out and then logging back in.  When in this funky mode, scamp seems to NOT generate any diagnostic plots.  Therefore, I recommend logging out and back in BEFORE running this step.
+
 
 ### Need to do some checking here.  
 
