@@ -214,7 +214,6 @@ this will run ~/github/HalphaImaging/python3/subtract_median.py to subtract a co
 
 ```
 python ~/github/HalphaImaging/processHDI.py --submed
-
 ```
 
 This will also sort the filenames into groups for each pointing, using the "mh" files rather than the h files.
@@ -224,7 +223,6 @@ You need to then copy the scamp headers to they match the mh* prefix of the medi
 
 ```
 python ~/github/HalphaImaging/python3/cphead.py
-
 ```
 
 ## Combine pointing with significant overlap
@@ -266,6 +264,12 @@ Then run processHDI.py with the swarp flag set
 python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
 ```
 
+On draco, I first load the correct conda environment.
+```
+cd /mnt/qnap_home/rfinn/halpha-processed/raw/HDI/virgo-allfiles-2017
+conda activate virgo
+python ~/github/HalphaImaging/processHDI.py --swarp --filelist swarp_input
+```
 When you are finished, check to see if swarp reports a reasonable saturation limit for each image.
 
 ```
@@ -285,7 +289,7 @@ If this is a problem, you can update the SATURATE keyword in the header as follo
 sethead *coadd.fits SATURATE='40000'
 ```
 > [!NOTE]
-> I am redoing coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`
+> I am redoing swarp coaddition in December 2025 after finding a bug in how I was using swarp.  In each directory like `virgo-allfiles-2017`, I made a directory `coadds_pre_2025` and moved the old coadds there: `mv *coadd*.fits coadds_pre_2025/.`
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
