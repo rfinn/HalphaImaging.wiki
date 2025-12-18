@@ -284,6 +284,8 @@ If this is a problem, you can update the SATURATE keyword in the header as follo
 ```
 sethead *coadd.fits SATURATE='40000'
 ```
+> [!NOTE]
+> I am redoing coaddition in December 2025 after finding a bug in how I was using swarp.
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
@@ -309,7 +311,7 @@ python ~/github/HalphaImaging/python3/vf_hdi_rename_coadds.py
 
 I moved all of the HDI coadds to
 ```
-/mnt/qnap_home/rfinn/Halpha/reduced/virgo-coadds-HDI/
+/mnt/qnap_home/rfinn/halpha-processed/reduced/virgo-coadds-HDI/
 ```
 
 The following command will run getzp.py on each *coadd.fits image.
