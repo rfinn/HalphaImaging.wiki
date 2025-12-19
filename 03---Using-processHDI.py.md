@@ -348,11 +348,11 @@ pointing-7_R.coadd.fits      206.1224951517 35.17781238374 4610 4665
 ```
 
 ## Gather Coadded Images ##
-After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
+After this step, I like to create a subdirectory called coadds, and move the coadded images there.
 
 ```
-mkdir MOSAICS
-mv *coadd*.fits MOSAICS/.
+mkdir coadds-2025DEC
+mv *coadd*.fits coadds-2025DEC/.
 ```
 
 ## Rename the coadd files to something more descriptive
