@@ -276,6 +276,8 @@ When you are finished, check to see if swarp reports a reasonable saturation lim
 gethead SATURATE *coadd.fits 
 ```
 
+Swarp divides the coadd by the exposure time, so the new `SATURATE` values should be around 30-40k/exptime.  
+
 On the Feb 2020 data, I was getting some *crazy* small numbers for this, and this caused problems when trying to fit the zeropoint.  Specifically, the getzp.py program runs sextractor, and sextractor will use the saturation limit in the header, even if an alternative value is given in the command line and/or default file.  The result was that the FWHM_IMAGE for all objects is zero, and of course they are all flagged as saturated.  The program getzp.py then throws all of these out because they are saturated, and nothing is left to match with the panstarrs catalog.  The reason for all this craziness is that I was feeding some crap to swarp.  Basically, I didn't go through the logs carefully enough, so I had some issues like:
 * focus frames not moved to junk
 * files with wrong object names (weren't entered correctly at the telescope)
@@ -284,9 +286,9 @@ On the Feb 2020 data, I was getting some *crazy* small numbers for this, and thi
 > [!WARNING]
 > Note to self: **BE CAREFUL**
 
-If this is a problem, you can update the SATURATE keyword in the header as follows:
+If this is a problem, you can update the `SATURATE` keyword in the header as follows, but replace the value of 100 with 40000/exptime:
 ```
-sethead *coadd.fits SATURATE='40000'
+sethead *coadd.fits SATURATE=`100`
 ```
 
 ### Notes/Changes when making coadds in December 2025
