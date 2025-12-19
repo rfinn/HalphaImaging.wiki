@@ -356,6 +356,21 @@ mv *coadd*.fits coadds-2025DEC/.
 ```
 
 ## Rename the coadd files to something more descriptive
+
+### December 2025
+I am renaming and moving the images before running getzp.py and build_psf.py
+
+From /mnt/qnap_home/rfinn/halpha-processed/raw/HDI/virgo-allfiles-2017/coadds-2025DEC
+
+```
+python ~/github/HalphaImaging/python3/VF_hdi_rename_coadd_2025.py --test --outdir /data-pool/Halpha/coadds-2025DEC/
+```
+
+When the output name and directory looks ok, then remove the `--test` flag.
+```
+python ~/github/HalphaImaging/python3/VF_hdi_rename_coadd_2025.py --outdir /data-pool/Halpha/coadds-2025DEC/
+```
+### Older Procedure
 This is specific to the Virgo Filaments project.  The coadd names will include the year, instrument, date, pointing and filter.  This is necessary because I used the same pointing number to refer to different fields during different runs, meaning that for each run, I remade the finding charts starting pointing001, pointing002, etc.  We don't want to overwrite coadds, to the title needs to be unique.
 
 ```
