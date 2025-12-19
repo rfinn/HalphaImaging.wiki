@@ -310,7 +310,42 @@ WARNING: Keyword AIRMASS not found
 WARNING: Keyword SKYMED not found
 WARNING: Keyword SKYSTD not found
 ```
-
+* check that images are aligned after making the coadds.  For example, for the 2017 data:
+```
+(virgo) rfinn@draco:/mnt/qnap_home/rfinn/halpha-processed/raw/HDI/virgo-allfiles-2017$ gethead CRVAL1 CRVAL2 NAXIS1 NAXIS2 *coadd.fits
+pointing-10_ha4.coadd.fits   210.0065548131 38.34933963768 4516 4517
+pointing-10_R.coadd.fits     210.0065548131 38.34933963768 4516 4517
+pointing-1213_ha4.coadd.fits 208.1131845678 39.59534916760 6950 5026
+pointing-1213_R.coadd.fits   208.1131845678 39.59534916760 6950 5026
+pointing-12_ha4.coadd.fits   207.9419520530 39.56509508691 4608 4489
+pointing-12_R.coadd.fits     207.9419520530 39.56509508691 4608 4489
+pointing-13_ha4.coadd.fits   208.2856821601 39.61844913980 4587 4616
+pointing-13_R.coadd.fits     208.2856821601 39.61844913980 4587 4616
+pointing-14_ha4.coadd.fits   207.4411093101 39.89327126566 4817 4380
+pointing-14_R.coadd.fits     207.4411093101 39.89327126566 4817 4380
+pointing-16_ha4.coadd.fits   208.6250903164 40.32926655944 4380 4408
+pointing-16_R.coadd.fits     208.6250903164 40.32926655944 4380 4408
+pointing-19_ha4.coadd.fits   207.3792237088 41.52883365288 4584 4376
+pointing-19_R.coadd.fits     207.3792237088 41.52883365288 4584 4376
+pointing-1_ha4.coadd.fits    196.9545391985 21.14585054876 4502 4952
+pointing-1_r.coadd.fits      196.9545391985 21.14585054876 4502 4952
+pointing-1_R.coadd.fits      196.9542575354 21.14581638486 4502 4948
+pointing-23_ha4.coadd.fits   202.2598074279 46.47430121677 4563 4372
+pointing-23_R.coadd.fits     202.2598074279 46.47430121677 4563 4372
+pointing-27_ha4.coadd.fits   200.7340660502 23.29622021049 4497 4506
+pointing-27_R.coadd.fits     200.7340660502 23.29622021049 4497 4506
+pointing-28_ha4.coadd.fits   200.6903385578 26.96391730423 4551 4718
+pointing-28_R.coadd.fits     200.6903385578 26.96391730423 4551 4718
+pointing-3_ha4.coadd.fits    198.0535993480 22.96996162414 4574 4614
+pointing-3_R.coadd.fits      198.0535993480 22.96996162414 4574 4614
+pointing-4_ha4.coadd.fits    200.6036225376 28.47104863724 4667 4666
+pointing-4_r.coadd.fits      200.6036225376 28.47104863724 4667 4666
+pointing-4_R.coadd.fits      200.6033982462 28.47100176809 4669 4663
+pointing-6_ha4.coadd.fits    204.2318359224 31.95630460047 4598 4611
+pointing-6_R.coadd.fits      204.2318359224 31.95630460047 4598 4611
+pointing-7_ha4.coadd.fits    206.1224951517 35.17781238374 4610 4665
+pointing-7_R.coadd.fits      206.1224951517 35.17781238374 4610 4665
+```
 
 ## Gather Coadded Images ##
 After this step, I like to create a subdirectory called MOSAICS, and move the coadded images there.
