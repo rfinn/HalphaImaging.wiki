@@ -72,7 +72,7 @@ Then run
 > [!NOTE]
 > Becky and I finally tracked down a bug in how I was calling swarp such that the reference image option never worked correctly.  As a result, I am remaking the coadds so that they are aligned and we don't need to do the extra shifting of the rband image.
 
-### Locating Data
+## Locating Data
 
 * data files were in several different locations.  These data were reduced before I got draco, so I was constantly shifting data between multiple backup drives, VMS, linux laptop, ... ugh
 * found all of the files in some form on draco and other drives
@@ -83,4 +83,32 @@ Then run
 | 2019 Feb04-Feb11 | 2019febINT-all | 82|
 | 2019 May 29 - Jun 03 | 2019nelvy-all |9 |
 | 2022 May 01 - May 05 | 2022MayINT-allfiles-v2 |38 |
+
+## Steps to Create Coadds
+
+### All images for a pointing in one directory
+
+* for 2019Feb and 2022, the data were split by target and filter, but we want all the files for a given target in one folder.  This was already set up correctly for 2019nelvy-all.
+
+```
+cd 2019febINT-all
+python ~/github/HalphaImaging/python3/INT_gather_pointing_images.py --testing
+```
+
+when ready to run
+```
+python ~/github/HalphaImaging/python3/INT_gather_pointing_images.py
+```
+
+I had to make a different script for the 2022 data because: (1) the data in each folder was _PAS, so sky was already subtracted; (2) the folders were named, e.g. `target-Halpha_0`.
+
+```
+cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2/
+python ~/github/HalphaImaging/python3/INT_gather_pointing_images_2022.py --testing
+```
+
+when ready to pull the trigger:
+```
+python ~/github/HalphaImaging/python3/INT_gather_pointing_images_2022.py
+```
 
