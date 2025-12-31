@@ -69,6 +69,18 @@ Then run
 
 # Reconstructing coadds in December 2025
 
->!NOTE
+> [!NOTE]
 > Becky and I finally tracked down a bug in how I was calling swarp such that the reference image option never worked correctly.  As a result, I am remaking the coadds so that they are aligned and we don't need to do the extra shifting of the rband image.
+
+### Locating Data
+
+* data files were in several different locations.  These data were reduced before I got draco, so I was constantly shifting data between multiple backup drives, VMS, linux laptop, ... ugh
+* found all of the files in some form on draco and other drives
+* moved them all to `draco:/data-pool/Halpha/processed/`
+
+| Observing Run | Folder |N Pointings |
+|---|---|---|
+| 2019 Feb04-Feb11 | 2019febINT-all | 82|
+| 2019 May 29 - Jun 03 | 2019nelvy-all |9 |
+| 2022 May 01 - May 05 | 2022MayINT-allfiles-v2 |38 |
 
