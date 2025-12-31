@@ -161,11 +161,16 @@ parallel --eta  python ~/github/HalphaImaging/python3/INT_add_inst_header_parall
 ```
 
 #### Running in serial
+Make sure you are in the parent directory that contains the merged files for each pointing.
+```
+cd /data-pool/Halpha/processed/2019febINT-all
+```
 
 ```
 python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alldir_list 
 ```
-getting a lot of errors:
+
+NOTE: getting a lot of errors on first attempt:
 
 ```
 Working on directory pointing073
