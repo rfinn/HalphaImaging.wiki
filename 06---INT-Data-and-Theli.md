@@ -257,3 +257,14 @@ python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_
 ```
 > [!NOTE]
 > No corrupted files in 2022 data!
+
+## Running Source Extractor
+more to come...
+
+## Running Scamp
+
+## Running Swarp
+
+## Renaming Coadds
+
+## Inspecting Coadds
