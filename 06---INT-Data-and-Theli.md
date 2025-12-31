@@ -161,4 +161,39 @@ chip  4  updating  15  files
 parallel --eta  python ~/github/HalphaImaging/python3/INT_add_inst_header_parallel.py :::: alldir_list 
 ```
 
+#### Running in serial
+
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alldir_list 
+```
+getting a lot of errors:
+
+```
+ctual file length (24772608) is smaller than the expected size (33431040) [astropy.io.fits.file]
+Traceback (most recent call last):
+  File "/home/siena.edu/rfinn/github/HalphaImaging/python3/INT_add_inst_header.py", line 35, in <module>
+    hdu.writeto(f,overwrite=True,output_verify='ignore')
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/hdulist.py", line 950, in writeto
+    hdu._writeto(hdulist._file)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/base.py", line 681, in _writeto
+    self._writeto_internal(fileobj, inplace, copy)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/base.py", line 687, in _writeto_internal
+    data_offset, data_size = self._writedata(fileobj)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/base.py", line 633, in _writedata
+    size += self._writedata_direct_copy(fileobj)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/base.py", line 663, in _writedata_direct_copy
+    raw = self._get_raw_data(self._data_size, 'ubyte', self._data_offset)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/hdu/base.py", line 522, in _get_raw_data
+    return self._file.readarray(offset=offset, dtype=code, shape=shape)
+  File "/home/rfinn/anaconda3/envs/virgo/lib/python3.10/site-packages/astropy/io/fits/file.py", line 324, in readarray
+    return np.ndarray(shape=shape, dtype=dtype, offset=offset,
+TypeError: buffer is too small for requested array
+
+Working on directory pointing028
+chip  1  updating  15  files
+chip  2  updating  15  files
+chip  3  updating  15  files
+chip  4  up
+```
+
 
