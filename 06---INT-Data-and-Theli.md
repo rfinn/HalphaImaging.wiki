@@ -111,4 +111,39 @@ when ready to pull the trigger:
 ```
 python ~/github/HalphaImaging/python3/INT_gather_pointing_images_2022.py
 ```
+### Add CCD as the INSTRMNT in the image headers
+
+This will allow scamp to treat each CCD separately.  I already had a program `INT_add_inst_header.py` that adds a field called `INSTRMNT` to the header.
+
+```
+matchstrings = ['WFC*1PA.fits','WFC*2PA.fits','WFC*3PA.fits','WFC*4PA.fits']
+instruments = ['INTWFC1','INTWFC2','INTWFC3','INTWFC4']
+```
+
+The `default.scamp.INT` then has the instrument set to group by filter and ccd. 
+
+```
+ASTRINSTRU_KEY         FILTER,INSTRMNT        # FITS keyword(s) defining the astrom
+STABILITY_TYPE         INSTRUMENT      # EXPOSURE, PRE-DISTORTED or INSTRUMENT
+```
+
+I also changed the `MOSAIC_TYPE` to
+```
+MOSAIC_TYPE            FIX_FOCALPLANE       # UNCHANGED, SAME_CRVAL, SHARE_PROJAXIS,
+                                       # FIX_FOCALPLANE or LOOSE
+```
+because this worked better for the 90Prime coadds.
+
+A second program, `INT_add_inst_header_parallel.py` is a wrapper for `INT_add_inst_header.py` that set up to use with gnu parallel.
+
+First, create a list of all the target directories.
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ ls -d pointing??? > alldir_list
+```
+
+Then run with gnu parallel:
+```
+
+```
+
 
