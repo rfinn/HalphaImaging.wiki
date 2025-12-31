@@ -133,6 +133,7 @@ MOSAIC_TYPE            FIX_FOCALPLANE       # UNCHANGED, SAME_CRVAL, SHARE_PROJA
 ```
 because this worked better for the 90Prime coadds.
 
+#### 2019 Feb Data
 A second program, `INT_add_inst_header_parallel.py` is a wrapper for `INT_add_inst_header.py` that set up to use with gnu parallel.
 
 First, create a list of all the target directories.
@@ -155,6 +156,7 @@ chip  3  updating  15  files
 chip  4  updating  15  files
 ```
 
+#### Running Parallel Does Not Work - skip this!
 (doesn't seem to like this - maybe too much disk I/O?) If that looks good, then run with gnu parallel:
 ```
 parallel --eta  python ~/github/HalphaImaging/python3/INT_add_inst_header_parallel.py :::: alldir_list 
