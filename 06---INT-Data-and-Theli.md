@@ -141,9 +141,23 @@ First, create a list of all the target directories.
 (virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ ls -d pointing??? > alldir_list
 ```
 
-Then run with gnu parallel:
+To test on one pointing:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_header_parallel.py pointing001
 ```
 
+This gives the following output:
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ python ~/github/HalphaImaging/python3/INT_add_inst_header_parallel.py pointing001
+chip  1  updating  15  files
+chip  2  updating  15  files
+chip  3  updating  15  files
+chip  4  updating  15  files
+```
+
+(doesn't seem to like this - maybe too much disk I/O?) If that looks good, then run with gnu parallel:
+```
+parallel --eta  python ~/github/HalphaImaging/python3/INT_add_inst_header_parallel.py :::: alldir_list 
 ```
 
 
