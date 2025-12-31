@@ -219,3 +219,37 @@ Updated `INT_add_inst_header.py` to look for an older version of the file in
 ```
 
 Tested for `pointing001` and it seems to work.  restarting program...
+
+### 2022 Data
+
+```
+cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
+ls -d target_* > alltargets_list
+```
+
+Test on one directory:
+```
+cd target_0
+python ~/github/HalphaImaging/python3/INT_add_inst_header.py 
+```
+
+This results in the following output:
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0$ python ~/github/HalphaImaging/python3/INT_add_inst_header.py 
+
+Working on directory /data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0
+chip  1  updating  15  files
+chip  2  updating  15  files
+chip  3  updating  15  files
+chip  4  updating  15  files
+```
+
+Now ready to try the full sample.
+```
+cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
+```
+
+call program:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_list
+```
