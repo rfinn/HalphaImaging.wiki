@@ -255,3 +255,5 @@ call program:
 ```
 python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_list
 ```
+> [!NOTE]
+> No corrupted files in 2022 data!
