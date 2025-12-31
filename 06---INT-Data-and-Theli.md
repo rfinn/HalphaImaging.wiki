@@ -205,6 +205,12 @@ made one comparison:
 ```
 so the file is in fact corrupted!  
 
-taking break to assess...
+Updated `INT_add_inst_header.py` to look for an older version of the file in 
+```
+                    if 'WFC.r.' in f:
+                        altfile = f"/data-pool/Halpha/processed/2019febINT-all/allimages/rband/{f}"
+                    else:
+                        altfile = f"/data-pool/Halpha/processed/2019febINT-all/allimages/Halpha/{f}"
+```
 
-
+Tested for `pointing001` and it seems to work.  restarting program...
