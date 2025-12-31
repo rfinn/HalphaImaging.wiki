@@ -222,7 +222,7 @@ Updated `INT_add_inst_header.py` to look for an older version of the file in
 
 Tested for `pointing001` and it seems to work.  restarting program...
 
-### 2022 Data
+#### 2022 Data
 
 ```
 cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
