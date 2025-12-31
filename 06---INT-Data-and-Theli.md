@@ -196,4 +196,16 @@ Working on directory pointing075
 
 ```
 
+made one comparison:
+
+```
+(virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ ls -l allimages/rband/WFC.r.2019-02-05T21:31:41.6_4PA.fits
+-rw-rw-rw- 1 rfinn domain users 33431040 Jan  2  2021 allimages/rband/WFC.r.2019-02-05T21:31:41.6_4PA.fits
+(virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ ls -l pointing001/WFC.r.2019-02-05T21:31:41.6_4PA.fits
+-rw-rw-r-- 1 rfinn domain users 5760 Dec 31 17:16 pointing001/WFC.r.2019-02-05T21:31:41.6_4PA.fits
+```
+so the file is in fact corrupted!  
+
+taking break to assess...
+
 
