@@ -169,7 +169,9 @@ python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alldir_list
 getting a lot of errors:
 
 ```
-ctual file length (24772608) is smaller than the expected size (33431040) [astropy.io.fits.file]
+Working on directory pointing073
+chip  1  updating  16  files
+WARNING: File may have been truncated: actual file length (17432576) is smaller than the expected size (33431040) [astropy.io.fits.file]
 Traceback (most recent call last):
   File "/home/siena.edu/rfinn/github/HalphaImaging/python3/INT_add_inst_header.py", line 35, in <module>
     hdu.writeto(f,overwrite=True,output_verify='ignore')
@@ -189,11 +191,9 @@ Traceback (most recent call last):
     return np.ndarray(shape=shape, dtype=dtype, offset=offset,
 TypeError: buffer is too small for requested array
 
-Working on directory pointing028
-chip  1  updating  15  files
-chip  2  updating  15  files
-chip  3  updating  15  files
-chip  4  up
+Working on directory pointing075
+
+
 ```
 
 
