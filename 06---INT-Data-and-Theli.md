@@ -139,6 +139,7 @@ A second program, `INT_add_inst_header_parallel.py` is a wrapper for `INT_add_in
 First, create a list of all the target directories.
 ```
 (virgo) rfinn@draco:/data-pool/Halpha/processed/2019febINT-all$ ls -d pointing??? > alldir_list
+ls -d pointing???? >> alldir_list
 ```
 
 To test on one pointing:
