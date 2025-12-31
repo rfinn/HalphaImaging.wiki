@@ -67,3 +67,8 @@ Then run
   - Process SCIENCE with BIAS/DARK and FLAT
   - Binned preview
 
+# Reconstructing coadds in December 2025
+
+>!NOTE
+> Becky and I finally tracked down a bug in how I was calling swarp such that the reference image option never worked correctly.  As a result, I am remaking the coadds so that they are aligned and we don't need to do the extra shifting of the rband image.
+
