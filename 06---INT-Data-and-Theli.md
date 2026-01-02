@@ -259,7 +259,27 @@ python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_
 > No corrupted files in 2022 data!
 
 ## Running Source Extractor
-more to come...
+Despite the biased name, `INT_scamp_swarp.py` handles the remaining steps needed to make coadds of the INT data.
+
+First, reattach to virgo screen.
+```
+screen -r virgo
+```
+
+And if necessary, load the virgo conda environment:
+```
+conda activate virgo
+```
+
+Move to directory that contains all the pointing folders for a given run:
+```
+cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
+```
+
+Test on one pointing:
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --help
+```
 
 ## Running Scamp
 
