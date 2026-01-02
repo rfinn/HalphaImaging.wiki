@@ -295,6 +295,11 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scam
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --submedian --testing
 ```
+
+You can check that values are reasonable and consistent using:
+```
+gethead SKYMED SKYSTD target_0/mWFC*.fits
+```
 ## Running Swarp
 
 ## Renaming Coadds
