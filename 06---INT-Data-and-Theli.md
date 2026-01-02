@@ -281,8 +281,20 @@ Test on one pointing:
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --help
 ```
 
-## Running Scamp
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se --testing
+```
 
+This hangs - not sure why - but it seemed to run SE on every image.
+
+## Running Scamp
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp --testing
+```
+## Subtract Median from Each Image
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --submedian --testing
+```
 ## Running Swarp
 
 ## Renaming Coadds
