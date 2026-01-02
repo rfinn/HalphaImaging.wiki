@@ -301,7 +301,15 @@ You can check that values are reasonable and consistent using:
 gethead SKYMED SKYSTD target_0/mWFC*.fits
 ```
 ## Running Swarp
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --swarp --testing
+```
 
+Inspecting result by copying coadds to macbook.
+
+```
+rsync -avz draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0/"*"coadd"*".fits
+```
 ## Renaming Coadds
 
 ## Inspecting Coadds
