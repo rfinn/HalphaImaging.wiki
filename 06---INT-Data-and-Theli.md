@@ -319,6 +319,10 @@ Inspecting result by copying coadds to macbook.
 cd /Users/rfinn/research/Virgo/Halpha/remaking-int-coadds-2025Dec/2022MayINT-allfiles-v2/target_0
 rsync -avz draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0/"*"coadd"*".fits
 ```
+
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --swarp > int_scamp_swarp.swarp.output
+```
 ## Renaming Coadds
 
 ## Inspecting Coadds
