@@ -295,6 +295,10 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se >
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp --testing
 ```
+
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp > int_scamp_swarp.scamp.output
+```
 ## Subtract Median from Each Image
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --submedian --testing
