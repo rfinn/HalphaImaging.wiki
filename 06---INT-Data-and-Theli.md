@@ -285,7 +285,11 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --help
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se --testing
 ```
 
-This hangs - not sure why - but it seemed to run SE on every image.
+This hangs - not sure why - but it seemed to run SE on every image.  Updated program to run SE in serial.
+
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se > int_scamp_swarp.se.output
+```
 
 ## Running Scamp
 ```
