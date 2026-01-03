@@ -321,7 +321,7 @@ rsync -avz draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0/"*"
 ```
 
 ```
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --swarp > int_scamp_swarp.swarp.output
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp > int_scamp_swarp.swarp.output
 ```
 ## Renaming Coadds
 
