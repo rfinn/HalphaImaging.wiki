@@ -259,6 +259,9 @@ python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_
 > No corrupted files in 2022 data!
 
 ## Running Source Extractor
+> [!NOTE]
+> When rebuilding the coadds in DEC2025/JAN2026, I created 3 different screen sessions to process each run.  Most of the code is running in serial, so this helps speed it up a bit.
+
 Despite the biased name, `INT_scamp_swarp.py` handles the remaining steps needed to make coadds of the INT data.
 
 First, reattach to virgo screen.
@@ -308,6 +311,14 @@ You can check that values are reasonable and consistent using:
 ```
 gethead SKYMED SKYSTD target_0/mWFC*.fits
 ```
+
+Then run the full sample
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --submedian > int_scamp_swarp.submedian.output
+```
+
+
+ 
 ## Running Swarp
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --swarp --testing
