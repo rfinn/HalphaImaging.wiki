@@ -321,7 +321,7 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --subm
  
 ## Running Swarp
 ```
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --swarp --testing
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp --testing
 ```
 
 Inspecting result by copying coadds to macbook.
