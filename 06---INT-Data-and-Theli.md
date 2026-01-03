@@ -320,6 +320,7 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --subm
 
  
 ## Running Swarp
+To run/test on the first subdir:
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp --testing
 ```
@@ -334,6 +335,9 @@ rsync -avz draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0/"*"
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp > int_scamp_swarp.swarp.output
 ```
+
+## Run getzp to flatten images
+
 ## Renaming Coadds
 
 ## Inspecting Coadds
