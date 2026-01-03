@@ -295,6 +295,9 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se >
 ```
 
 ## Running Scamp
+> [!WARNING]
+> Scamp will not generate the diagnostic plots when run inside a `screen` session.  Need to detach from session, run scamp command, and then reattach.
+
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp --testing
 ```
