@@ -372,6 +372,9 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copy
 ```
 
 ## Get offsets among ccds
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --getoffsets --testing
+```
 
 ```
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
