@@ -338,11 +338,6 @@ If that looks ok, run on the full sample:
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp > int_scamp_swarp.scamp.output
 ```
 
-Then reattach to screen session.  e.g.
-```
-screen -R virgo
-```
-
 ## Subtract Median from Each Image
 
 > [!NOTE]
@@ -372,8 +367,14 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copy
 ```
 
 ## Get offsets among ccds
+To run on the first directory only:
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --getoffsets --testing
+```
+
+To run on the full sample: 
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --getoffsets 
 ```
 
 ```
