@@ -317,12 +317,28 @@ python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py
 > [!WARNING]
 > Scamp will not generate the diagnostic plots when run inside a `screen` session.  Need to detach from session, run scamp command, and then reattach.
 
+Detach from screen session
+
+```
+Cntrl-a d
+```
+
+then move to directory and load virgo environment
+```
+cd /data-pool/Halpha/processed/2019nelvy-all
+conda activate virgo
+```
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp --testing
 ```
 
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scamp > int_scamp_swarp.scamp.output
+```
+
+Then reattach to screen session.  e.g.
+```
+screen -R virgo
 ```
 
 ## Subtract Median from Each Image
