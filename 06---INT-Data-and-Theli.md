@@ -304,12 +304,13 @@ ls -d pointing* > dirlist
 
 Test on one directory:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --testing
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --testing
 ```
 
 Then run on all:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  
+
 ```
 
 
