@@ -294,6 +294,25 @@ This hangs - not sure why - but it seemed to run SE on every image.  Updated pro
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --se > int_scamp_swarp.se.output
 ```
 
+## Add the instrument to the SE catalogs
+We need to have the instrument in the SE catalog headers so that scamp can group by filter and ccd.  I tried to do this automatically with SE by putting INSTRMNT and FILTER in the default.param file, but this didn't work.  Instead, I am adding the instrument manually to the hdu[2] header in the SE cats.
+
+create a list of directories
+```
+ls -d pointing* > dirlist
+```
+
+Test on one directory:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --testing
+```
+
+Then run on all:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py
+```
+
+
 ## Running Scamp
 > [!WARNING]
 > Scamp will not generate the diagnostic plots when run inside a `screen` session.  Need to detach from session, run scamp command, and then reattach.
@@ -334,6 +353,11 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --subm
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copyscampheader
 ```
 
+## Get offsets among ccds
+
+```
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
+```
 ## Running Swarp
 To run/test on the first subdir:
 ```
