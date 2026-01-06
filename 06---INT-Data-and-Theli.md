@@ -344,6 +344,13 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --scam
 > [!NOTE]
 > You don't need to run this again if you have to rerun source extractor.  Just copy the updated headers (see next section).
 
+Go back to virgo environment
+```
+conda deactivate
+conda activate virgo
+```
+
+Then test one directory
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --submedian --testing
 ```
