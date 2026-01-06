@@ -377,12 +377,12 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copy
 ## Get offsets among ccds
 To run on the first directory only:
 ```
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --getoffsets --testing
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --getoffsets --testing
 ```
 
 To run on the full sample: 
 ```
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --getoffsets 
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --getoffsets 
 ```
 
 ```
