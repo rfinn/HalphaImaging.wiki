@@ -386,8 +386,14 @@ Then clear the panstarrs catalogs (if running a second time...)
 rm pointing*/*pan*.csv
 ```
 
-Then get offsets: 
+Then get offsets.
 
+Test one directory:
+```
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets_wrapper.py --filestring mWFC --dirlist dirlist --testing
+``` 
+
+Then run on all the targets/pointings:
 ```
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets_wrapper.py --filestring mWFC --dirlist dirlist > get_ccd_offsets.out
 ```
