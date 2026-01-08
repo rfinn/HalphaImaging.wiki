@@ -381,7 +381,10 @@ First run SE on the `mWFC` images:
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --se 
 ```
 
-
+Then clear the panstarrs catalogs (if running a second time...)
+```
+rm pointing*/*pan*.csv
+```
 
 Then get offsets: 
 
