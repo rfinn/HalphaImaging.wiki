@@ -389,7 +389,7 @@ rm pointing*/*pan*.csv
 Then get offsets: 
 
 ```
-python ~/github/HalphaImaging/python3/INT_get_ccd_offsets_wrapper.py --filestring mWFC --dirlist alltargets_list
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets_wrapper.py --filestring mWFC --dirlist dirlist > get_ccd_offsets.out
 ```
 
 which calls the following program in each directory in alltargets_list
