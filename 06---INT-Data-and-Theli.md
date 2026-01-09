@@ -317,12 +317,12 @@ During the 2022 run, we took some 15 sec exposures in r-band, probably just for 
 
 Test on one directory:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --moveshort --testing
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --moveshort --testing
 ```
 
 Run on full sample:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --moveshort > int_scamp_swarp.moveshort.out
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --moveshort  > int_scamp_swarp.moveshort.out
 ```
 ## Running Scamp
 > [!WARNING]
