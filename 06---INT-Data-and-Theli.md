@@ -476,9 +476,11 @@ then make a new cell in jupyter notebook and plot SE catalogs with panstarrs cat
 
 ### redo get offsets
 ```
+conda activate scamp
+```
+
+```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
-conda deactivate
-conda activate virgo
 cd pointing004
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
 ```
