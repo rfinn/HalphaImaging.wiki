@@ -437,6 +437,19 @@ scp draco:/data-pool/Halpha/processed/2019febINT-all/pointing005/"*"png pointing
 open pointing005/*.png
 ```
 
+### view SE catalogs in jupyter notebook
+rerun se to get catalogs that take new scamp headers into account
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --se
+```
+from laptop:
+```
+scp draco:/data-pool/Halpha/processed/2019febINT-all/pointing005/WFC"*"cat pointing005/.
+scp draco:/data-pool/Halpha/processed/2019febINT-all/pointing005/mWFC"*"csv pointing005/.
+```
+then make a new cell in jupyter notebook and plot SE catalogs with panstarrs catalog to make sure alignment is ok.
+
+### redo get offsets
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
 conda deactivate
