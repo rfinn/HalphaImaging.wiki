@@ -425,16 +425,7 @@ rerun se and scamp (if adjusting scamp parameters)
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --se
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --scamp
-rm pointing005/mWFC*.csv
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copyscampheader --onedir pointing005
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
 ```
-
-```
-cd pointing005 
-python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
-```
-
 From laptop:
 ```
 cd /Users/rfinn/research/Virgo/Halpha/remaking-int-coadds-2025Dec/2019febINT-all
@@ -444,6 +435,30 @@ check scamp plots:
 scp draco:/data-pool/Halpha/processed/2019febINT-all/pointing005/"*"png pointing005/.
 open pointing005/*.png
 ```
+
+If results look good, rerun se to use the new headers:
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --se
+```
+
+If the first solution was really bad, you may need to redownload the panstarrs catalog
+```
+rm pointing005/*WFC*.csv
+cd pointing005 
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring WFC
+```
+
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copyscampheader --onedir pointing005
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
+```
+
+```
+cd pointing005 
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
+```
+
+
 
 ### view SE catalogs in jupyter notebook
 rerun se to get catalogs that take new scamp headers into account
