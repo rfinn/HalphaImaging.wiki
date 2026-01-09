@@ -413,6 +413,17 @@ which calls the following program in each directory in alltargets_list
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 ```
 
+## Fixing Scamp Failures
+
+```
+conda deactivate
+conda activate scamp
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing004 --se
+conda deactivate
+conda activate virgo
+cd pointing004
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
+```
 ## Running Swarp
 To run/test on the first subdir:
 ```
