@@ -425,6 +425,14 @@ rerun se and scamp (if adjusting scamp parameters)
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --se
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --scamp
+rm pointing005/mWFC*.csv
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --copyscampheader --onedir pointing005
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
+```
+
+```
+cd pointing005 
+python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
 ```
 
 From laptop:
