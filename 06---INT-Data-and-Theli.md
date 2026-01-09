@@ -414,6 +414,8 @@ python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 ```
 
 ## Fixing Scamp Failures
+> [!TIP]
+> Running scamp more than once can fix bad results in the first pass!!!
 
 ```
 conda deactivate
