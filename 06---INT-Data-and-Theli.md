@@ -418,7 +418,27 @@ python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 ```
 conda deactivate
 conda activate scamp
-python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing004 --se
+rm pointing005/WFC.r.*cat
+rm pointing005/WFC.r.*head
+```
+rerun se and scamp (if adjusting scamp parameters)
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --se
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring WFC --onedir pointing005 --scamp
+```
+
+From laptop:
+```
+cd /Users/rfinn/research/Virgo/Halpha/remaking-int-coadds-2025Dec/2019febINT-all
+```
+check scamp plots:
+```
+scp draco:/data-pool/Halpha/processed/2019febINT-all/pointing005/"*"png pointing005/.
+open pointing005/*.png
+```
+
+```
+python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --onedir pointing005 --se
 conda deactivate
 conda activate virgo
 cd pointing004
