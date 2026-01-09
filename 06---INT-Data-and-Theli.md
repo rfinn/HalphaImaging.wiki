@@ -417,6 +417,17 @@ python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 > [!TIP]
 > Running scamp more than once can fix bad results in the first pass!!!
 
+First, check headers to look for any images with bad wcs:
+```
+gethead CRVAL1 CRVAL2 CRPIX1 CRPIX2 pointing022/WFC.H*.fits |less
+```
+
+Then check scamp plots:
+```
+rsync -avz draco:/data-pool/Halpha/processed/2019febINT-all/pointing022/"*"png pointing022/.
+open pointing022/*.png
+```
+
 ```
 conda deactivate
 conda activate scamp
