@@ -310,10 +310,20 @@ python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist a
 Then run on all:
 ```
 python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  
-
 ```
 
+## Move Short Exposure Time Images
+During the 2022 run, we took some 15 sec exposures in r-band, probably just for alignment purposes.  Need to move these out of the way so they don't interfere with the downstream steps.
 
+Test on one directory:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --moveshort --testing
+```
+
+Run on full sample:
+```
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --moveshort > int_scamp_swarp.moveshort.out
+```
 ## Running Scamp
 > [!WARNING]
 > Scamp will not generate the diagnostic plots when run inside the `virgo` conda environment.  I made a `scamp` environment that has just the min required python modules and will create the plots.
