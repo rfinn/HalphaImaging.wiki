@@ -495,6 +495,18 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --one
 cd pointing004
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py --filestring mWFC
 ```
+
+## Create Constant Weight Images
+To test on one directory
+```
+python ~/github/HalphaImaging/python3/INT_make_constant_weights_wrapper.py --filestring mWFC --dirlist dirlist --testing
+```
+
+To run on the full sample:
+To test on one directory
+```
+python ~/github/HalphaImaging/python3/INT_make_constant_weights_wrapper.py --filestring mWFC --dirlist dirlist > int_make_contant_weights.out
+```
 ## Running Swarp
 To run/test on the first subdir:
 ```
