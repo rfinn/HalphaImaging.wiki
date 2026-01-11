@@ -417,7 +417,9 @@ python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 > [!TIP]
 > Running scamp more than once can fix bad results in the first pass!!!
 
-First, check headers to look for any images with bad wcs:
+When checking the output from `INT_get_ccd_offsets.py`, the resulting scale factor for some pointings are nans or significantly different from the rest (see [Halpha Analysis Notes](https://docs.google.com/document/d/1qKDtfDgGn0Hdb6YGFTZNuHf0JhhdqjsYYen2AYpP5Ck/edit?usp=sharing) for more details).  I examined each case individually to identify and rectify the problem.
+
+When starting the debugging process for a pointing, first, check headers to look for any images with bad wcs:
 ```
 gethead CRVAL1 CRVAL2 CRPIX1 CRPIX2 pointing022/WFC.H*.fits |less
 ```
