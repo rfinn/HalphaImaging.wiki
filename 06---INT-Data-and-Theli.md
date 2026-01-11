@@ -226,7 +226,7 @@ Tested for `pointing001` and it seems to work.  restarting program...
 
 ```
 cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
-ls -d target_* > alltargets_list
+ls -d target_* > dirlist
 ```
 
 Test on one directory:
@@ -253,7 +253,7 @@ cd /data-pool/Halpha/processed/2022MayINT-allfiles-v2
 
 call program:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py alltargets_list
+python ~/github/HalphaImaging/python3/INT_add_inst_header_wrapper.py dirlist
 ```
 > [!NOTE]
 > No corrupted files in 2022 data!
@@ -304,12 +304,12 @@ ls -d pointing* > dirlist
 
 Test on one directory:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  --testing
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist dirlist  --testing
 ```
 
 Then run on all:
 ```
-python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist alltargets_list  
+python ~/github/HalphaImaging/python3/INT_add_inst_se_cat_wrapper.py --dirlist dirlist  
 ```
 
 ## Move Short Exposure Time Images
@@ -408,7 +408,7 @@ Then run on all the targets/pointings:
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets_wrapper.py --filestring mWFC --dirlist dirlist > get_ccd_offsets.out
 ```
 
-which calls the following program in each directory in alltargets_list
+which calls the following program in each directory in dirlist
 ```
 python ~/github/HalphaImaging/python3/INT_get_ccd_offsets.py
 ```
