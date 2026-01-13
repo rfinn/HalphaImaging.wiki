@@ -505,11 +505,15 @@ python ~/github/HalphaImaging/python3/INT_make_constant_weights_wrapper.py --fil
 ```
 
 To run on the full sample:
-To test on one directory
 ```
 python ~/github/HalphaImaging/python3/INT_make_constant_weights_wrapper.py --filestring mWFC --dirlist dirlist > int_make_contant_weights.out
 ```
 ## Running Swarp
+Make sure you are in the right conda environment:
+```
+conda activate virgo
+```
+
 To run/test on the first subdir:
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp --testing
