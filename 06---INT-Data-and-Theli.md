@@ -540,7 +540,7 @@ python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py pointing060
 ```
 
 ```
-parallel --eta ~/github/HalphaImaging/python3/batch_getzp_INT2026.py :::: dirlist
+parallel --eta python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py :::: dirlist
 ```
 
 
