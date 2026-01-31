@@ -535,7 +535,13 @@ python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swa
 > Jan 2026: Made updates to filter transformations in `getzp.py`, and incorporated BOTH INT halpha images (previously only had the `Halpha197` filter.  Now ready to rerun on INT images.
 
 
+```
+python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py pointing060
+```
 
+```
+parallel --eta ~/github/HalphaImaging/python3/batch_getzp_INT2026.py :::: dirlist
+```
 
 
 ## Renaming Coadds
