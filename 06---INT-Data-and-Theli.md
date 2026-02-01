@@ -545,5 +545,15 @@ parallel --eta python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py ::::
 
 
 ## Renaming Coadds
+Move to the top-level directory that contains subdirs for each run: `draco:/data-pool/Halpha/processed`
 
+Test the renaming program and inspect output directory/names
+```
+python ~/github/HalphaImaging/python3/INT_gathercoadds_2026remake.py --testing
+```
+
+If the output names look ok, then run
+```
+python ~/github/HalphaImaging/python3/INT_gathercoadds_2026remake.py --testing
+```
 ## Inspecting Coadds
