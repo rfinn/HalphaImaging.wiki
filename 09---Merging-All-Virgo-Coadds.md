@@ -171,6 +171,17 @@ parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: vi
 ```
 
 ### Results 2025 Rebuild
+Last one took a LONG time...
+```
+ETA: 2s Left: 1 AVG: 2.95s  local:1/227/100%/3.0s 
+```
+
+Ending timing:
+```
+ETA: 0s Left: 0 AVG: 3.99s  local:0/228/100%/4.0s 
+```
+
+
 
 ### Prior Results
 Results 2024-05-22: got 225 plots in the `plots-filterratio` directory.  So all images are accounted for!
