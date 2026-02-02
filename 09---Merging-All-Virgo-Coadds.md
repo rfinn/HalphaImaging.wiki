@@ -154,18 +154,25 @@ python ~/github/HalphaImaging/python3/uat_add_haimage_to_rheader.py --filestring
 > If the SE catalogs from getzp are still in the directory, filterratio will try to use those and the program will fail.
 
 
-Get filter ratio, and save plot in plots/ subdirectory.
+Get filter ratio, and save plot in `plots-filterratio/` subdirectory.
 
 *As of 2024-05-22, we have 225 coadds.*
 
+### Testing on One Image
+
+```
+python ~/github/halphagui/batch_filterratio.py --oneimage VF-126.626+28.211-BOK-20210417-VFID3106-r.fits
+```
 
 ### Run using gnu parallel
 
 ```
-parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-bok-coadds.csv
+parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-coadds.csv
 ```
 
+### Results 2025 Rebuild
 
+### Prior Results
 Results 2024-05-22: got 225 plots in the `plots-filterratio` directory.  So all images are accounted for!
 
 
