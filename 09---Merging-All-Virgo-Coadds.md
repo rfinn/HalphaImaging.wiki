@@ -2,27 +2,27 @@
 
 Prior to ingesting MOSAIC imaging, we have 215 r/R pointings
 
-| Telescope | Filter | Nimage | 
-|----|----|---|
-| HDI | R | 20 |  
-| HDI | r| 12 | 
-| HDI | ha4 | 32 |
-| INT | r | 117 |
-| INT | r-shifted | 116 ** |
-| INT | Halpha | 107*** | 
-| INT |  Ha6657 |11*** |
-| BOK | r| 66 |
-| BOK | Ha4 | 66 |
+| Telescope | Filter | Nimage | N 2026 |
+|----|----|---|--|
+| HDI | R | 20 | 18 |
+| HDI | r| 12 | 14 |
+| HDI | ha4 | 32 | 32 |
+| INT | r | 117 | 123 |
+| INT | r-shifted | 116 ** |NA |
+| INT | Halpha | 107*** |113 |
+| INT |  Ha6657 |11*** |10 |
+| BOK | r| 66 | 66|
+| BOK | Ha4 | 66 | 66|
 
-** missing one r-band that is not shifted :(
 
-*** It must be that some INT pointings have both Halpha and Ha6657. 
 
 | TODO: Need to check on this INT pointings.  |
 | --- |
 
   
 ## Create a directory containing all of the coadds
+> [!NOTE]
+> 2025/2026 rebuild of coadds are stored in `/data-pool/Halpha/coadds-2025DEC/`
 
 On draco, I am copying all of the coadds to the all-virgo-coadds directory, rather than creating symbolic links.
 
@@ -37,13 +37,7 @@ cp ../virgo-coadds-HDI/*.fits .
 cp ../virgo-coadds-BOK-all/*.fits .
 ```
 
-```
-ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2022/*.fits .
-ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Jun/*.fits .
-ln -s /media/rfinn/hdata/coadds/virgo-coadds-INT-2019-Feb/*.fits .
-ln -s /media/rfinn/hdata/coadds/virgo-coadds-HDI/*.fits .
-ln -s /media/rfinn/hdata/coadds/virgo-coadds-BOK-2021-pipeline/*.fits .
-```
+
 ## Build PSF images
 
 ```
@@ -96,7 +90,7 @@ This also creates the list of local path names of the halpha images in `virgo-co
 
 
 
-Remove any existing cat files that are in the directory (note: these should be moved to either SEcats_filterratio or SEcats_getzp after running that step).
+Remove any existing cat files that are in the directory (note: these should be moved to either `SEcats_filterratio` or `SEcats_getzp` after running that step).
 
 ```
 rm VF*.cat
