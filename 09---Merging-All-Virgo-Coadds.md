@@ -139,6 +139,15 @@ I then move all SE catalogs (451 in total) to a subdirectory.  These are the cat
 ```
 mv *.cat SEcats_getzp/.
 ```
+
+## Add Halpha Imaging to R-band Image Header
+
+For 2025 Coadds:
+```
+cd /data-pool/Halpha/coadds-2025DEC
+python ~/github/HalphaImaging/python3/uat_add_haimage_to_rheader.py --filestring VF --vfs
+```
+
 ## Get Filter Ratios
 
 > [!NOTE]
