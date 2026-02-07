@@ -244,7 +244,11 @@ python ~/github/havirgo/python/build_web_coadds2.py
 ```
 
 ```
-parallel --eta python ~/github/havirgo/python/build_web_coadds2.py --coadddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
+python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage /data-pool/Halpha/coadds-2025DEC/VF-118.185+20.985-INT-20190205-p001-r.fits
+```
+
+```
+parallel --eta python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
 ```
 
 ### Build BOK Pages only
