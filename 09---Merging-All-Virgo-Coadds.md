@@ -232,14 +232,20 @@ cp virgo*fullpath.txt /data-pool/Halpha/html_dev/.
 ### Build All Pages
 
 
+> [!NOTE]
+> When rebuilding coadds in Dec 2025 - Feb 2026, I first moved previous version of `html-dev` to `html-dev-pre2025`.  Building 
+> new version of web pages in `html-dev`.
 
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 
 ```
-python ~/github/Virgo/programs/build_web_coadds2.py 
+python ~/github/havirgo/python/build_web_coadds2.py 
 
 ```
 
+```
+parallel --eta python ~/github/havirgo/python/build_web_coadds2.py --coadddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
+```
 
 ### Build BOK Pages only
 I remade the bok coadds and so just want to rebuild their pages:
