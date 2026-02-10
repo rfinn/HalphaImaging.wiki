@@ -243,12 +243,19 @@ python ~/github/havirgo/python/build_web_coadds2.py
 
 ```
 
+To build one page:
 ```
 python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage /data-pool/Halpha/coadds-2025DEC/VF-118.185+20.985-INT-20190205-p001-r.fits
 ```
 
+To build all the pages in parallel:
 ```
 parallel --eta python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
+```
+
+Timing information for running full sample in parallel:
+```
+ETA: 0s Left: 0 AVG: 5.16s  local:0/227/100%/5.2s
 ```
 
 ### Build BOK Pages only
