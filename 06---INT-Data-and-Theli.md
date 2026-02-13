@@ -269,6 +269,7 @@ screen -r virgo
 ```
 > [!NOTE]
 > When rebuilding the coadds in DEC2025/JAN2026, I created 3 different screen sessions to process each run.  Most of the code is running in serial, so this helps speed it up a bit.
+
 And if necessary, load the virgo conda environment:
 ```
 conda activate virgo
