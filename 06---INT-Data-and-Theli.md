@@ -557,6 +557,6 @@ python ~/github/HalphaImaging/python3/INT_gathercoadds_2026remake.py --testing
 
 If the output names look ok, then run
 ```
-python ~/github/HalphaImaging/python3/INT_gathercoadds_2026remake.py --testing
+python ~/github/HalphaImaging/python3/INT_gathercoadds_2026remake.py
 ```
 ## Inspecting Coadds
