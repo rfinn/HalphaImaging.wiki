@@ -541,11 +541,11 @@ python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py pointing060
 ```
 
 ```
-parallel --eta python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py :::: dirlist
+parallel --eta python ~/github/HalphaImaging/python3/batch_getzp_INT2026.py :::: dirlist > getzp.output
 ```
 
 > [!NOTE]
-> the eta line does not update when running within the thinlinc window, but the jobs are in fact running.
+> the eta line seems like it's not updating, but it just takes a while!  
 
 ## Renaming Coadds
 Move to the top-level directory that contains subdirs for each run: `draco:/data-pool/Halpha/processed`
