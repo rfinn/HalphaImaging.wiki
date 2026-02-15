@@ -515,17 +515,35 @@ Make sure you are in the right conda environment:
 conda activate virgo
 ```
 
+Run in the directories for each run.  So for the 2025/2026 rebuild, the directories are:
+
+```python
+/data-pool/Halpha/processed/2019febINT-all
+/data-pool/Halpha/processed/2019nelvy-all
+/data-pool/Halpha/processed/2022MayINT-allfiles-v2
+```
+
 To run/test on the first subdir:
+```
+cd /data-pool/Halpha/processed/2019febINT-all
+```
+
+Then run the python command:
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp --testing
 ```
 
-Inspecting result by copying coadds to macbook.
+> [!NOTE]
+> I installed thinlinc on draco and macbook in Feb 2026, so I can run ds9 and inspect images within thinlinc window.  This is SOOOO much easier than copying files!
+
+
+If not running thinlinc, then you can inspect the result by copying coadds to macbook.
 
 ```
 cd /Users/rfinn/research/Virgo/Halpha/remaking-int-coadds-2025Dec/2022MayINT-allfiles-v2/target_0
 rsync -avz draco:/data-pool/Halpha/processed/2022MayINT-allfiles-v2/target_0/"*"coadd"*".fits
 ```
+
 
 ```
 python ~/github/HalphaImaging/python3/INT_scamp_swarp.py --filestring mWFC --swarp > int_scamp_swarp.swarp.output
