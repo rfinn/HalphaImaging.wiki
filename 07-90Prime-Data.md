@@ -206,10 +206,29 @@ I took one mosaic all the way through, and solved for the ZP.  I get a ZP of 20.
 
 ## Running step by step
 
-Updating after doing median subtraction and zeropoint adjustments
+Updating after doing median subtraction and zeropoint adjustments.
+
+
+### Combine weight and mask images
+
+The weight `oow` and mask `ood` images have the ksb prefix, so you need to use `--filestring ksb`.  The program will write out `zmksb*weight.fits` to match the prefix of the zapped and median-subtracted images that will be fed into swarp.
+
+To test for one image:
 ```
-python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb  --combinemasks
+python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb  --combinemasks --onetarget ksb_210417_082553_ooi_r_v1.fits
 ```
+
+
+To run on all images:
+```
+parallel --eta python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring ksb  --combinemasks --onetarget :::: all_ksb_images
+```
+
+This will take about 10 min.  Exact timing information:
+```
+ETA: 401s Left: 523 AVG: 0.82s  local:48/417/100%/0.8s
+```
+### Sort files
 
 ```
 python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --sortfiles
