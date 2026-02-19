@@ -228,6 +228,11 @@ This will take about 10 min.  Exact timing information:
 ```
 ETA: 401s Left: 523 AVG: 0.82s  local:48/417/100%/0.8s
 ```
+
+Final timing information:
+```
+ETA: 0s Left: 0 AVG: 0.82s  local:0/940/100%/0.8s
+```
 ### Sort files
 
 ```
