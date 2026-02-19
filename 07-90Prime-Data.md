@@ -266,6 +266,9 @@ python ~/github/HalphaImaging/python3/BOK_run_swarp.py --filestring zmksb --swar
 > [!NOTE]
 > I am rerunning this 2025-12-06 with correct way of calling swarp to fix the pixel scale, and then to use a reference image (and correctly set the pixel scale, center, and image size).  The resulting coadds should be correctly align, alleviating the need to reproject the r-band images.  Will check alignment of coadds and confirm.
 
+> [!NOTE]
+> In Feb 2026, I realized that the `default.scamp.BOK` has `WEIGHT_TYPE NONE`, so the coadds were made without using the weight images.  This is not correct, and I need to rebuild coadds.  Also, when combining the `oow` and `ood` images, the masked pixels in the `ood` image should be set to zero.  These will be ignored when making the coadded image in swarp.  This means I also need to remake the .weight.fits files.
+
 2025-12-06: after rerunning swarp, I get 66 coadded r-band images `VF*-r.fits`, and 66 coadded Ha4nm images `VF*Ha4nm.fits`.
 
 ```
