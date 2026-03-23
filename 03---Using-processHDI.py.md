@@ -301,7 +301,7 @@ sethead *coadd.fits SATURATE=`100`
 mv *coadd*.fits coadds_pre_2025/.
 ``` 
 
-- For the 2017 data, I added the 2 out of 3 pointing*_r filelists to swarp_input, just in case these are useful.  I did not add pointing-13_r because it contained only one image.  Certainly I would prefer if all the HDI broadband data were in `r` instead of `R`!
+- **WRONG!: r-band images are out of focus.  Had to go back and remove these and rebuild R and Ha4 coadds in Mar 2026.** For the 2017 data, I added the 2 out of 3 pointing*_r filelists to swarp_input, just in case these are useful.  I did not add pointing-13_r because it contained only one image.  Certainly I would prefer if all the HDI broadband data were in `r` instead of `R`!
 
 - I removed the `.noback.` from the coadd name because this is standard now.  Background subtraction was done with `subtract_median.py`.
 
