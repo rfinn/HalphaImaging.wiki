@@ -97,7 +97,7 @@ Run `batch_getzp.py` in parallel to run `getzp.py` on all of the coadds.
 
 First, start with a test sample:
 ```
-parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-test.csv 
+parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py "{}" :::: virgo-coadds-test.csv 
 ```
 
 ```
