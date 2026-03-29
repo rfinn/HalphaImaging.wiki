@@ -85,32 +85,29 @@ python ~/github/Virgo/programs/get_coadd_names.py
 This creates the list of local path names of the r-band images in `virgo-coadds.csv', and this can be used as the input filelist for `gnu parallel`.
 This also creates the list of local path names of the halpha images in `virgo-coadds-ha.csv', and this can be used as the input filelist for `gnu parallel`.
 
-> [!NOTE]
-> There are 225 r-band images and 226 halpha images.  It must be that one field was taken in two different INT halpha filters.
-
-
 
 Remove any existing cat files that are in the directory (note: these should be moved to either `SEcats_filterratio` or `SEcats_getzp` after running that step).
 
+
 ```
-rm VF*.cat
+rm SEcats_getzp/VF*.cat
 ```
 
 Run `batch_getzp.py` in parallel to run `getzp.py` on all of the coadds.
 
 First, start with a test sample:
 ```
-parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-test.csv 
+parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-test.csv 
 ```
 
 ```
-parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha-test.csv 
+parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha-test.csv 
 ```
 
 If that works ok, then run on the full sample:
 ```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
-parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv 
+parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds.csv 
 ```
 
 Timing information for r-band images:
@@ -121,7 +118,7 @@ ETA: 0s Left: 0 AVG: 3.78s  local:0/225/100%/3.8s
 Run on full list of halpha images:
 ```
 cd /data-pool/Halpha/coadds/all-virgo-coadds/
-parallel --eta  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha.csv 
+parallel --bar --j 20 --memfree 60G --joblog getzp.joblog --results getzp_logs  python ~/github/HalphaImaging/python3/batch_getzp.py :::: virgo-coadds-ha.csv 
 ```
 
 
@@ -130,7 +127,7 @@ To run on BOK images only (like after I rebuilt the coadds a second time...)
 ```
 cd /media/rfinn/hdata/coadds/all-virgo-coadds/
 python ~/github/Virgo/programs/get_coadd_names.py --bokonly
-parallel --eta  python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-bok-coadds.csv 
+parallel --bar --j 16 --memfree 60G --joblog getzp_BOK.joblog --results getzp_logs python ~/github/havirgo/python/rebatch_getzp.py :::: virgo-bok-coadds.csv 
 ```
 
 
@@ -167,7 +164,7 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-126.626+28.211-BOK-
 ### Run using gnu parallel
 
 ```
-parallel --eta python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-coadds.csv
+parallel --bar --j 16 --memfree 60G --joblog getzp.joblog --results getzp_logs python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-coadds.csv
 ```
 
 ### Results 2025 Rebuild
@@ -250,7 +247,7 @@ python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/
 
 To build all the pages in parallel:
 ```
-parallel --eta python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
+parallel --bar --j 20 --memfree 60G --joblog build_web_coadds.joblog --results build_web_coadds_logs python ~/github/havirgo/python/build_web_coadds2.py --coaddir /data-pool/Halpha/coadds-2025DEC/ --psfdir /data-pool/Halpha/psf-images/ --oneimage :::: virgo-coadds-fullpath.txt
 ```
 
 Timing information for running full sample in parallel:
@@ -263,7 +260,7 @@ I remade the bok coadds and so just want to rebuild their pages:
 
 From html directory (```/data-pool/Halpha/html-dev/```), run the following:
 ```
-parallel --eta python ~/github/Virgo/programs/build_web_coadds2.py --oneimage :::: virgo-bok-coadds-fullpath.txt
+parallel --bar --j 20 --memfree 60G --joblog build_web_coadds.joblog --results build_web_coadds_logs python ~/github/Virgo/programs/build_web_coadds2.py --oneimage :::: virgo-bok-coadds-fullpath.txt
 ```
 
 Timing information:
