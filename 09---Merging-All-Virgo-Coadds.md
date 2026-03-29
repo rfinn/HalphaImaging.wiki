@@ -67,7 +67,7 @@ python ~/github/halphagui/buildpsf.py --image /data-pool/Halpha/coadds/all-virgo
 
 ```
 
-| TODO: Rebuilding PSF images failed on BOK the second time through.  Need to figure out why.  |
+| TODONE: Rebuilding PSF images failed on BOK the second time through.  Need to figure out why.   Answer: I wasn't using the weight images, so it was getting bogged down in finding sources near the edges or in zero exposure areas. |
 | --- |
 
 
