@@ -164,7 +164,7 @@ python ~/github/halphagui/batch_filterratio.py --oneimage VF-126.626+28.211-BOK-
 ### Run using gnu parallel
 
 ```
-parallel --bar -j 16 --memfree 60G --joblog getzp.joblog --results getzp_logs python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-coadds.csv
+parallel --bar -j 16 --memfree 60G --joblog batch_filterratio.joblog --results batch_filterratio_logs python ~/github/halphagui/batch_filterratio.py --oneimage :::: virgo-coadds.csv
 ```
 
 ### Results 2025 Rebuild
